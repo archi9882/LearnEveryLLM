@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 技術應用與系統部署</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目一 L213 的線上課程頁，分兩章以生成式 AI 為例講數據準備與模型選擇、AI 技術系統集成與部署：資料準備六任務、選型考量、系統架構、部署方式、模型壓縮、上線策略與監控。每章附考點速記與情境練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L213">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目一 人工智慧技術應用與規劃・L213</div>
+<h1>AI 技術應用與系統部署</h1>
+<p class="lede">以生成式 AI 為例，從資料準備、模型選擇、快速原型，一路走到系統整合、部署與上線後的維運。兩章對應官方評鑑內容 L21301 與 L21302。</p>
+<div class="kpis"><div><b>2</b>章</div><div><b>10</b>個小節</div><div><b>7</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#data"><span class="no">1</span><span><b>數據準備與模型選擇：以生成式 AI 為例</b><small>L21301・課本 篇1 第8章</small></span><span class="ck">未讀</span></a><a href="#deploy"><span class="no">2</span><span><b>AI 技術系統集成與部署：以生成式 AI 為例</b><small>L21302・課本 篇1 第9章</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#data">L21301 數據準備與模型選擇</a><a href="#deploy">L21302 系統集成與部署</a><a href="#sources">來源</a></nav>
+<section class="ch" id="data"><div class="w">
+<div class="chhead"><div><div class="code">L21301・第 1 章</div><h2>數據準備與模型選擇：以生成式 AI 為例</h2></div><span class="bk">對照課本 篇1 第8章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說出資料準備的六項關鍵任務</li><li>指出生成式 AI 專案資料準備的特殊注意事項</li><li>依需求比較並選擇模型</li><li>用原型快速驗證選型</li></ul></div>
+<div class="body"><h3>8-1 數據準備（Data Preparation）的涵意</h3><p>資料準備是把原始資料變成「模型可以使用、而且品質可靠」的過程。在傳統機器學習專案中，資料準備常占整體工時的一半以上。生成式 AI 專案雖然多半不從零訓練，但 RAG 的知識庫、微調用的範例、評估用的測試集，一樣需要細心準備。</p><h3>8-2 數據準備的六項關鍵任務</h3><div class="steps"><div><h4>收集</h4>從資料庫、文件、API、日誌等來源取得資料，確認權限。</div><div><h4>清理</h4>處理缺失、重複、錯誤、雜訊與格式不一致。</div><div><h4>整合</h4>合併多個來源，統一欄位定義與編碼。</div><div><h4>轉換</h4>正規化、編碼類別、文件切段、轉成向量。</div><div><h4>標註</h4>加上標籤或撰寫理想回答，建立微調與評估資料。</div><div><h4>切分</h4>分成訓練、驗證、測試集，避免資料洩漏。</div></div><div class="scroll"><table><thead><tr><th>問題</th><th>常見處理</th></tr></thead><tbody><tr><td>缺失值</td><td>刪除、平均數或中位數補值、模型預測補值</td></tr><tr><td>離群值</td><td>確認是否為錯誤，再決定刪除、截斷或保留</td></tr><tr><td>重複資料</td><td>去重，避免模型過度學習某些樣本</td></tr><tr><td>類別不平衡</td><td>過採樣、欠採樣、調整類別權重</td></tr><tr><td>格式不一致</td><td>統一日期、單位、編碼與命名</td></tr></tbody></table></div><h3>8-3 數據準備實施中的注意事項</h3><div class="cards"><div><h4>品質優先</h4>RAG 知識庫裡過期或互相矛盾的文件，會直接變成錯誤答案。要先整理版本與權威來源。</div><div><h4>切段策略</h4>切太小失去上下文、切太大檢索不準。常依段落或標題切，並讓相鄰段落部分重疊。</div><div><h4>個資與機密</h4>去識別化、遮罩敏感欄位、依權限控管誰能檢索哪些文件。</div><div><h4>避免資料洩漏</h4>測試資料不能出現在訓練或範例中，否則評估結果會過度樂觀。</div><div><h4>建立評估集</h4>準備一組有標準答案的問題，作為選型與改版時的比較基準。</div><div><h4>持續更新</h4>建立資料更新流程，知識庫和現實保持同步。</div></div><h3>8-4 模型選擇（Model Selection）</h3><div class="scroll"><table><thead><tr><th>考量</th><th>要問的問題</th></tr></thead><tbody><tr><td>任務效果</td><td>在自己的評估集上表現如何？</td></tr><tr><td>成本</td><td>每百萬 token 的價格，或自建所需的硬體成本</td></tr><tr><td>延遲與吞吐量</td><td>回應要多快、同時要服務多少人？</td></tr><tr><td>上下文長度</td><td>要放進多少文件內容？</td></tr><tr><td>隱私與部署</td><td>資料能否送到外部雲端？需不需要地端部署？</td></tr><tr><td>模態</td><td>只要文字，還是需要影像或語音？</td></tr><tr><td>授權與生態</td><td>開源授權條款、能否商用、是否容易微調與整合</td></tr></tbody></table></div><p>實務原則：<b>先用能力最強的模型確認任務做得到，再試著換成更小、更便宜的模型</b>，在品質與成本之間取得平衡。</p><div class="mmref"><b>延伸閱讀　</b>完整的模型分類維度、選型決策樹、成本試算與企業選模八步流程，請見跨課程專題 <a href="../../model-matrix/">模型分類矩陣</a>。</div><h3>8-5 開發原型，快速驗證</h3><p>選型不要只看排行榜。用 2 到 3 個候選模型，在同一組評估題上比較，並請使用者實際試用。生成式 AI 的評估可結合<b>人工評分</b>、<b>自動指標</b>與<b>以 LLM 評分（LLM-as-a-judge）</b>。</p><div class="tip"><b>考點提醒　</b>評估要同時看品質、成本、延遲三件事。品質最好但慢 10 倍、貴 20 倍的模型，不一定是最佳選擇。</div><h3>8-6 實務應用</h3><div class="scroll"><table><thead><tr><th>情境</th><th>資料準備重點</th><th>選型方向</th></tr></thead><tbody><tr><td>法務合約問答</td><td>合約版本整理、條款切段、權限控管</td><td>長上下文、可地端部署的模型加 RAG</td></tr><tr><td>電商商品描述生成</td><td>整理商品屬性與品牌語氣範例</td><td>中小型模型，可用範例微調</td></tr><tr><td>內部程式碼助理</td><td>程式庫索引、排除機密設定檔</td><td>擅長程式碼的模型</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>資料準備六任務：收集、清理、整合、轉換、標註、切分。</li><li>RAG 知識庫的品質直接決定回答品質。</li><li>切段太小失去上下文，太大檢索不準。</li><li>測試資料不可混入訓練資料（避免資料洩漏）。</li><li>選型看效果、成本、延遲、上下文、隱私、模態、授權。</li><li>先用強模型驗證可行，再嘗試換小模型降成本。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. 團隊發現模型在測試集表現異常好，上線後卻很差，最可能的原因是？</p><label><input type="radio" name="dataq0">A. 測試資料混入訓練資料</label><label><input type="radio" name="dataq0">B. 模型太小</label><label><input type="radio" name="dataq0">C. 溫度設太低</label><label><input type="radio" name="dataq0">D. 用了 RAG</label><div class="ex"><b>答案 A</b>　資料洩漏會讓評估過度樂觀，上線後才露出真實表現。</div></div><div class="q" data-a="1"><p>2. RAG 系統常回答出已廢止的舊規定，最該優先處理的是？</p><label><input type="radio" name="dataq1">A. 換更大的模型</label><label><input type="radio" name="dataq1">B. 整理知識庫版本，移除或標示過期文件</label><label><input type="radio" name="dataq1">C. 提高 Temperature</label><label><input type="radio" name="dataq1">D. 增加 GPU</label><div class="ex"><b>答案 B</b>　知識庫中過期文件會被檢索並當成依據，資料品質是根本原因。</div></div><div class="q" data-a="1"><p>3. 選擇生成式 AI 模型時，下列哪一項做法最恰當？</p><label><input type="radio" name="dataq2">A. 只看公開排行榜分數</label><label><input type="radio" name="dataq2">B. 用自己的評估集比較候選模型的品質、成本與延遲</label><label><input type="radio" name="dataq2">C. 一律選參數最多的模型</label><label><input type="radio" name="dataq2">D. 一律選最便宜的模型</label><div class="ex"><b>答案 B</b>　排行榜不一定反映自身任務，應以自家評估集綜合比較。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#deploy">下一章：AI 技術系統集成與部署：以生成式 AI 為例</a></div>
+</div></section><section class="ch" id="deploy"><div class="w">
+<div class="chhead"><div><div class="code">L21302・第 2 章</div><h2>AI 技術系統集成與部署：以生成式 AI 為例</h2></div><span class="bk">對照課本 篇1 第9章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>畫出生成式 AI 應用的系統架構</li><li>比較雲端、地端、邊緣與混合部署</li><li>說出部署流程、上線策略與監控項目</li><li>認識模型壓縮與推論優化方法</li></ul></div>
+<div class="body"><h3>9-1 AI 系統整合（集成）架構</h3><div class="steps"><div><h4>使用者介面</h4>網頁、App、聊天工具、既有系統的按鈕。</div><div><h4>API 閘道</h4>身分驗證、流量限制、紀錄。</div><div><h4>應用與編排層</h4>組合提示、呼叫檢索、串接工具，處理對話流程。</div><div><h4>模型服務</h4>雲端 LLM API 或自行部署的模型。</div><div><h4>資料與知識層</h4>向量資料庫、關聯式資料庫、文件庫、企業系統 API。</div><div><h4>防護與監控</h4>輸入輸出過濾、日誌、成本與品質監控。</div></div><p>AI 很少單獨存在，價值來自和既有系統（ERP、CRM、客服系統）的整合。整合時多半透過 <b>API</b> 串接，讓 AI 能讀取資料、也能把結果寫回業務流程。</p><h3>9-2 AI 部署與挑戰</h3><div class="scroll"><table><thead><tr><th>部署方式</th><th>優點</th><th>缺點</th><th>適合</th></tr></thead><tbody><tr><td>公有雲 API</td><td>快速、免維護、隨用隨付</td><td>資料外送、依賴廠商、長期成本</td><td>一般任務、快速上線</td></tr><tr><td>地端（On-premise）</td><td>資料不出門、可完全控制</td><td>硬體投資、需維運人才</td><td>金融、醫療、政府</td></tr><tr><td>邊緣（Edge）</td><td>低延遲、離線可用</td><td>運算資源有限，需小模型</td><td>工廠設備、手機、攝影機</td></tr><tr><td>混合</td><td>依資料敏感度分流</td><td>架構較複雜</td><td>大型企業</td></tr></tbody></table></div><div class="cards"><div><h4>成本</h4>token 用量隨使用者成長，要設預算上限與快取。</div><div><h4>延遲</h4>長提示與大模型讓回應變慢，可用串流輸出、較小模型。</div><div><h4>品質不穩</h4>輸出機率性，需要防護機制與持續評估。</div><div><h4>資安</h4>提示注入、資料外洩、權限控管。</div><div><h4>擴展性</h4>尖峰流量時能否承受。</div><div><h4>維運</h4>模型改版、知識庫更新、監控。</div></div><div class="scroll"><table><thead><tr><th>推論優化</th><th>做法</th></tr></thead><tbody><tr><td>量化（Quantization）</td><td>把權重從 32 或 16 位元降到 8 或 4 位元，減少記憶體與加快推論</td></tr><tr><td>剪枝（Pruning）</td><td>移除不重要的權重或神經元</td></tr><tr><td>知識蒸餾（Distillation）</td><td>用大模型（教師）教小模型（學生）</td></tr><tr><td>快取</td><td>相同或相似問題直接回傳先前答案</td></tr><tr><td>批次處理</td><td>不需即時的任務集中批次執行，降低成本</td></tr></tbody></table></div><h3>9-3 AI 部署的流程：以 GenAI 為例</h3><div class="steps"><div><h4>環境準備</h4>開發、測試、正式環境分離；容器化（Docker）與編排（Kubernetes）。</div><div><h4>整合測試</h4>功能、效能、資安與紅隊測試。</div><div><h4>漸進上線</h4>金絲雀發布或 A/B 測試，先給少數使用者。</div><div><h4>正式上線</h4>全面開放，準備回滾機制。</div><div><h4>監控</h4>品質、延遲、成本、錯誤率、使用者回饋。</div><div><h4>持續改善</h4>更新提示、知識庫或模型，重新評估。</div></div><div class="scroll"><table><thead><tr><th>上線策略</th><th>做法</th></tr></thead><tbody><tr><td>藍綠部署</td><td>新舊兩套環境並存，一次切換流量，出問題可立即切回</td></tr><tr><td>金絲雀發布</td><td>先讓少量流量使用新版本，沒問題再逐步擴大</td></tr><tr><td>A/B 測試</td><td>隨機分組比較兩個版本的業務指標</td></tr><tr><td>影子模式</td><td>新模型在背景處理真實請求但不回傳給使用者，只比較結果</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>監控不只看系統是否正常運作，還要看<b>回答品質</b>與<b>資料漂移</b>。生成式 AI 常記錄使用者的讚、倒讚回饋作為品質訊號。</div><h3>9-4 實務應用</h3><div class="scroll"><table><thead><tr><th>情境</th><th>部署選擇</th><th>理由</th></tr></thead><tbody><tr><td>銀行內部文件助理</td><td>地端或私有雲部署開源模型加 RAG</td><td>客戶與交易資料不可外送</td></tr><tr><td>新創的行銷文案工具</td><td>公有雲 API</td><td>要快速上線、流量不確定</td></tr><tr><td>工廠產線即時檢測</td><td>邊緣裝置加量化小模型</td><td>需毫秒級反應、網路不穩</td></tr><tr><td>每月報表自動摘要</td><td>批次處理</td><td>不需即時，可降低成本</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>架構：介面 → API 閘道 → 編排層 → 模型 → 資料層，外加防護與監控。</li><li>部署四選項：公有雲、地端、邊緣、混合。</li><li>量化、剪枝、蒸餾可縮小模型、加快推論。</li><li>漸進上線：金絲雀、A/B、藍綠、影子模式。</li><li>監控品質、延遲、成本、漂移與使用者回饋。</li><li>容器化（Docker）＋編排（Kubernetes）是常見部署基礎。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 想把 LLM 部署在工廠設備上即時運作，但設備記憶體有限，最直接的技術是？</p><label><input type="radio" name="deployq0">A. 增加上下文長度</label><label><input type="radio" name="deployq0">B. 模型量化</label><label><input type="radio" name="deployq0">C. 提高 Temperature</label><label><input type="radio" name="deployq0">D. 改用更大的模型</label><div class="ex"><b>答案 B</b>　量化降低權重精度，可大幅減少記憶體並加速推論，適合邊緣裝置。</div></div><div class="q" data-a="1"><p>2. 新版模型先只開放給 5% 的使用者，觀察沒問題再逐步擴大，這是？</p><label><input type="radio" name="deployq1">A. 藍綠部署</label><label><input type="radio" name="deployq1">B. 金絲雀發布</label><label><input type="radio" name="deployq1">C. 影子模式</label><label><input type="radio" name="deployq1">D. 批次處理</label><div class="ex"><b>答案 B</b>　先以小比例流量試行再逐步擴大，就是金絲雀發布。</div></div><div class="q" data-a="2"><p>3. 用大型模型的輸出訓練一個小模型，使小模型接近大模型的表現，稱為？</p><label><input type="radio" name="deployq2">A. 剪枝</label><label><input type="radio" name="deployq2">B. 量化</label><label><input type="radio" name="deployq2">C. 知識蒸餾</label><label><input type="radio" name="deployq2">D. 資料增強</label><div class="ex"><b>答案 C</b>　教師模型教學生模型，是知識蒸餾。</div></div><div class="q" data-a="1"><p>4. 醫院希望導入病歷摘要 AI，資料不可離開院內，最適合的部署方式是？</p><label><input type="radio" name="deployq3">A. 公有雲 API</label><label><input type="radio" name="deployq3">B. 地端部署</label><label><input type="radio" name="deployq3">C. 邊緣部署在病患手機</label><label><input type="radio" name="deployq3">D. 不需部署</label><div class="ex"><b>答案 B</b>　敏感資料不能外送時，地端或私有環境部署是常見選擇。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L21301、L21302。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>Google Cloud, MLOps: Continuous delivery and automation pipelines in machine learning。<a href="https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning">Google Cloud</a></li><li>Hinton et al., 2015, Distilling the Knowledge in a Neural Network。<a href="https://arxiv.org/abs/1503.02531">arXiv</a></li><li>Zheng et al., 2023, Judging LLM-as-a-Judge。<a href="https://arxiv.org/abs/2306.05685">arXiv</a></li><li>OWASP Top 10 for LLM Applications。<a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP</a></li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

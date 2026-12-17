@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 應用規劃師中級課程總覽</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級考試的課程總入口：依三個考科與十一個評鑑主題排列的線上課程目錄，另有跨課程專題「模型分類矩陣」，每個主題一門課，已完成的課可直接進入，其餘標示製作中。頁首用路線圖說明科目一必考、科目二或三擇一與兩種證書，可依證書路線篩選課程並記錄自己的讀完進度。分成「考綱課程」與「漣漪學習」兩個書架：漣漪學習有可縮放的概念星圖、搜尋與標籤篩選，從考綱章節連到 agent 迴圈、LangGraph 等延伸節點。像 MOOC 課程平台的課程目錄頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f);--ochbg:light-dark(#f6e7c6,#3d3014)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:8px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 10px}
+h3{font:700 19px/1.35 "Noto Sans TC",sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:18px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:18px;max-width:52ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+.pnote{font-size:14px;color:var(--mute);margin-top:6px}
+/* route map */
+.map{background:var(--card);border-radius:14px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);gap:10px;align-items:center}
+.map .col{display:grid;gap:12px}
+.node{border-radius:10px;padding:14px;color:#fff;text-decoration:none;display:block}
+.node small{display:block;font-size:13px;opacity:.9;font-weight:500}
+.node b{font:700 17px/1.3 "Noto Sans TC",sans-serif}
+.n1{background:var(--teal)}.n2{background:var(--claret)}.n3{background:var(--ochre)}
+.cert{border:2px solid var(--line);border-radius:10px;padding:12px;font-size:14px;background:var(--bg)}
+.cert b{display:block;font-size:16px}
+.arr{color:var(--mute);font-size:24px;text-align:center}
+.or{text-align:center;font-size:13px;font-weight:700;color:var(--mute)}
+.maphead{grid-column:1/-1;font-size:14px;color:var(--mute);margin-bottom:4px}
+@media(max-width:560px){.map{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg)}}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap;align-items:center}
+nav.scroll a,nav.scroll button{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font:600 14px "Noto Sans TC",sans-serif;min-height:40px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+nav .sep{flex:none;width:1px;height:24px;background:var(--line);margin:0 6px}
+nav button{border:1px solid var(--line);background:var(--card);cursor:pointer;flex:none}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section{padding:44px 0}
+section+section{border-top:1px solid var(--line)}
+.subj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end;margin-bottom:18px}
+.subj .code{font:800 14px "Libre Franklin";color:var(--c)}
+.subj .rule{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--cb);font-weight:700;white-space:nowrap}
+.subj p{grid-column:1/-1;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.course{background:var(--card);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.course .band{background:var(--c);color:#fff;padding:14px 18px 12px}
+.course .band .k{font:800 13px "Libre Franklin";opacity:.9}
+.course .band h3{margin:2px 0 0;font-size:20px}
+.course .body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.course ol{margin:0;padding:0;list-style:none;font-size:15px}
+.course li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.course li:last-child{border-bottom:0}
+.course li code{font:600 13px "Libre Franklin";color:var(--c);padding-top:2px}
+.bk{display:inline-block;margin-inline-start:6px;font-size:13px;font-style:normal;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 6px;white-space:nowrap}
+.mm{display:inline-block;margin-inline-start:6px;font-size:13px;font-weight:600;color:var(--claret);white-space:nowrap}
+.topic{background:var(--card);border-radius:12px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);overflow:hidden}
+.topic .band{background:var(--claret);color:#fff;padding:22px}
+.topic .band .k{font:800 13px "Libre Franklin";opacity:.9}
+.topic .band h3{font-size:24px;margin:4px 0 8px}
+.topic .band p{font-size:15px;margin:0 0 14px}
+.topic .band a{background:#fff;color:#990f3d}
+.topic ul{margin:0;padding:18px 22px;list-style:none;display:grid;gap:8px;font-size:15px}
+.topic li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.topic li:last-child{border-bottom:0}
+.topic li b{color:var(--teal);font-size:14px}
+@media(max-width:760px){.topic{grid-template-columns:minmax(0,1fr)}}
+.tch{font-size:14px;border-top:1px dashed var(--line);padding-top:6px}.tch summary{cursor:pointer;font-weight:700;min-height:36px;padding-top:6px}
+.tch ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.tch li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px}.tch li b{color:var(--teal);font-size:13px}
+.tdir{margin-bottom:22px}
+.tcard .body p{margin:0;font-size:15px}
+.tcard .meta{font-size:14px;color:var(--mute);font-weight:600}
+.tcard .nodes{font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.afold{background:var(--card);border-radius:12px;padding:6px 16px}
+.afold>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;font-size:17px}
+.afold>summary small{font-weight:500;font-size:14px;color:var(--mute)}
+.afold[open]>summary{margin-bottom:10px}
+.extra{font-size:14px;background:var(--tealbg);border-radius:8px;padding:10px 12px}
+.extra a{font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.st{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
+.st.wip{background:var(--warn)}.st.live{background:var(--tealbg);color:var(--teal)}
+.go{font:600 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;background:var(--c);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.go[aria-disabled=true]{background:var(--line);color:var(--mute);pointer-events:none}
+.done{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:44px;cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--claret)}
+.course.hide{display:none}
+.s1{--c:var(--teal);--cb:var(--tealbg)}.s2{--c:var(--claret);--cb:var(--clbg)}.s3{--c:var(--ochre);--cb:var(--ochbg)}.sx{--c:var(--ink);--cb:var(--warn)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.facts div{background:var(--card);border-radius:10px;padding:16px 18px}
+.facts b{display:block;font:800 24px/1.2 "Noto Sans TC",sans-serif;color:var(--teal);margin-bottom:4px}
+.warnbox{background:var(--warn);border-radius:10px;padding:14px 18px;font-size:15px;margin:16px 0;max-width:none}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.shelves{display:flex;gap:12px;flex-wrap:wrap;padding-block:4px 20px}
+.shelves button{flex:1 1 260px;text-align:start;font:900 21px/1.3 "Noto Sans TC",sans-serif;padding:14px 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:68px}
+.shelves button small{display:block;font:500 14px "Noto Sans TC",sans-serif;color:var(--mute);margin-top:2px}
+.shelves button[aria-selected=true]{border-color:var(--teal);background:var(--tealbg)}
+.shelves button[aria-selected=true] small{color:var(--ink)}
+@ATLAS_CSS@
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#top">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="#s1">科目一</a><a href="#s2">科目二</a><a href="#s3">科目三</a><a href="#ripple">漣漪學習</a><a href="#exam">考試資訊</a><a href="#sources">來源</a></nav></header>
+
+<div class="w hero" id="top">
+<div>
+<h1>三個考科，十一門課，讀完就能上考場</h1>
+<p class="lede">依經濟部 iPAS「AI 應用規劃師」中級能力鑑定的官方評鑑範圍，每個評鑑主題對應一門課。先修完必考的科目一，再依想拿的證書選讀科目二或科目三。</p>
+<div class="kpis"><div><b id="kAll">11</b>門主題課</div><div><b>1</b>個跨課程專題</div><div><b>@NODES@</b>個延伸節點</div><div><b id="kLive">0</b>門已開課</div><div><b id="kDone">0</b>門我已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+<p class="pnote" id="pnote">讀完進度只存在這台裝置的瀏覽器裡。</p>
+</div>
+<div class="map" aria-label="考試路線圖">
+<div class="maphead">考試路線：科目一必考，再從科目二、三擇一</div>
+<div class="col"><a class="node n1" href="#s1"><small>必考・75 分鐘</small><b>科目一<br>人工智慧技術應用與規劃</b></a></div>
+<div class="arr" aria-hidden="true">＋</div>
+<div class="col">
+<a class="node n2" href="#s2"><small>擇一・90 分鐘</small><b>科目二<br>大數據處理分析與應用</b></a>
+<div class="or">或</div>
+<a class="node n3" href="#s3"><small>擇一・90 分鐘</small><b>科目三<br>機器學習技術與應用</b></a>
+</div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="col">
+<div class="cert"><b>數據分析</b>科目一＋科目二皆達 70 分</div>
+<div class="cert"><b>機器學習</b>科目一＋科目三皆達 70 分</div>
+</div>
+</div>
+</div>
+
+<div class="w shelves" role="tablist" aria-label="書架">
+<button type="button" role="tab" id="tab-exam" aria-controls="shelf-exam" aria-selected="true">考綱課程<small>三個考科的主題課、跨課程專題與補充課</small></button>
+<button type="button" role="tab" id="tab-ripple" aria-controls="shelf-ripple" aria-selected="false" tabindex="-1">漣漪學習<small>@NODES@ 個延伸節點、@HZ@ 個地平線概念，超出考綱的自由探索</small></button>
+</div>
+<div id="shelf-exam" role="tabpanel" aria-labelledby="tab-exam">
+<nav class="scroll" aria-label="課程篩選">
+<a href="#s1">科目一</a><a href="#s2">科目二</a><a href="#s3">科目三</a><a href="#topics">跨課程專題</a><a href="#sx">補充課</a><span class="sep"></span>
+<button type="button" data-r="all" aria-pressed="true">全部課程</button>
+<button type="button" data-r="da" aria-pressed="false">數據分析路線</button>
+<button type="button" data-r="ml" aria-pressed="false">機器學習路線</button>
+</nav>
+
+<section id="topics"><div class="w">
+<div class="subj" style="--c:var(--claret);--cb:var(--clbg)"><div><div class="code">跨課程專題</div><h2>專題目錄</h2></div><span class="rule">已開課</span><p>專題不屬於單一評鑑內容，而是把散在不同課程裡的同一件事集中講透。讀到相關章節時可以隨時跳過來。</p></div>
+<div class="grid tdir"><article class="course tcard" style="--c:var(--claret)"><div class="band"><div class="k">跨課程專題</div><h3>模型分類矩陣</h3></div><div class="body"><p>依開放程度、定位層級、模態、推理能力、部署方式與架構替 AI 模型分類，再用選型決策樹、成本試算與企業選模八步流程，練習「這個情境該選哪類模型」。</p><details class="tch"><summary>對應的考綱章節（5 處）</summary><ul><li><b>L21103・篇1 第3章</b><span>3-2 大型語言模型：開源與閉源、推理模型與一般模型的差異</span></li>
+<li><b>L21104・篇1 第4章</b><span>4-2 流行的多模態 AI 模型：依模態分類</span></li>
+<li><b>L21202・篇1 第6章</b><span>6-4 模型選擇：專案規劃中怎麼挑模型</span></li>
+<li><b>L21301・篇1 第8章</b><span>8-4 模型選擇：依資料、成本與部署條件選型</span></li>
+<li><b>L23302・篇2</b><span>模型選擇與架構設計：模型架構的分類基礎</span></li></ul></details><div class="foot"><a class="go" id="mmgo">進入專題</a></div></div></article></div>
+</div></section>
+<main id="cat"></main>
+</div>
+<div id="shelf-ripple" role="tabpanel" aria-labelledby="tab-ripple" hidden>
+<section id="ripple"><div class="w">
+<div class="subj" style="--c:var(--teal);--cb:var(--tealbg)"><div><div class="code">漣漪學習</div><h2>專題目錄</h2></div><span class="rule">超出考綱・自由探索</span><p>每個專題從考點出發往外擴散，自成一頁：故事引子、網頁內可執行的範例、三級練習、往下挖的地基與來龍去脈。選一個專題進入。</p></div>
+<div class="grid tdir">@TOPICS@</div>
+<details class="afold" id="atlas-fold"><summary>星圖：所有專題怎麼相連<small>@NODES@ 個節點、@HZ@ 個地平線概念。金色是考綱章節，藍綠色是可以動手玩的節點，虛線圈是還沒展開的概念</small></summary>
+@ATLAS_HTML@
+</details>
+</div></section>
+</div>
+
+<section id="exam"><div class="w">
+<h2>考試怎麼考</h2>
+<p>課程卡上的「課本」標籤對照中級教科書目錄：第 1 篇為科目一、第 2 篇為科目三，章次與官方評鑑內容一對一；第 2 篇第 4 章以後依官方範圍排列。以下考試規則依 115 年度（2026）簡章整理。116 年度簡章公布後，日期與規則以新簡章為準。</p>
+<div class="facts">
+<div><b>單選題・電腦測驗</b>每科滿分 100 分，達 70 分及格（四捨五入取整數）。</div>
+<div><b>科目一 75 分鐘</b>科目二或科目三 90 分鐘，兩科同一天考。</div>
+<div><b>每年兩梯次</b>115 年為 5 月 23 日與 11 月 14 日；初級則每年四梯次。</div>
+<div><b>約四分之一程式題</b>科目二、三自 114 年第二梯次起加入 Python 語法、程式邏輯與程式片段判讀。</div>
+</div>
+<p class="warnbox">程式題比重（約 25%）出自考生整理的備考文章，官方簡章未列題數與題型比例；考前請到 iPAS 官網確認最新公告。</p>
+</div></section>
+
+<section id="sources"><div class="w">
+<h2>來源</h2>
+<ol class="src">
+<li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉（114.12 版），評鑑主題與內容、考試時間、及格與授證規則。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li>
+<li>iPAS 經濟部產業人才能力鑑定官網：<a href="https://www.ipas.org.tw/">www.ipas.org.tw</a></li>
+<li>中央社，AI 應用規劃師報考與通過人數、每年場次：<a href="https://www.cna.com.tw/news/afe/202607040017.aspx">報導</a></li>
+<li>方格子 iPAS 備考文章，中級科目二、三加入程式題型：<a href="https://vocus.cc/article/69cb83fefd897800010606bb">文章</a></li>
+<li>數位時代，中級題型與及格分數整理：<a href="https://www.bnext.com.tw/article/82484/ai-master-2025">文章</a></li>
+</ol>
+</div></section>
+
+<footer><div class="w">各課程內容為讀書筆記與教學整理，非官方教材。評鑑範圍以 iPAS 官方最新簡章為準。</div></footer>
+
+<script>
+{
+const MM='https://claude.ai/artifact/CzMj9z639Y8LSC448jLLeE';
+const S=[
+{id:'s1',cls:'s1',code:'L21',name:'科目一　人工智慧技術應用與規劃',rule:'必考',routes:['da','ml'],
+ desc:'從 AI 技術能做什麼，到企業怎麼評估、規劃、部署與管控風險。兩種證書都要考。',
+ c:[
+ {k:'L211',url:'https://claude.ai/artifact/KDTdBxTD6oePTz2LU57cz5',t:'AI 相關技術應用',it:[['L21101','自然語言處理技術與應用','篇1・第1章'],['L21102','電腦視覺技術與應用','篇1・第2章'],['L21103','生成式 AI 技術與應用（LLM、幻覺、RAG、微調、提示工程）','篇1・第3章',1],['L21104','多模態人工智慧應用','篇1・第4章',1]]},
+ {k:'L212',url:'https://claude.ai/artifact/YcMFz8MqqpUv5svtF2pZdg',t:'AI 導入評估規劃',it:[['L21201','AI 導入評估（POC、快速原型驗證）','篇1・第5章'],['L21202','AI 導入規劃（目標、用例、模型、資料、團隊、訓練部署）','篇1・第6章',1],['L21203','AI 風險管理','篇1・第7章']]},
+ {k:'L213',url:'https://claude.ai/artifact/HkE5qh8eYSJaXm5EXKj9ur',t:'AI 技術應用與系統部署',it:[['L21301','數據準備與模型選擇（以生成式 AI 為例）','篇1・第8章',1],['L21302','AI 技術系統集成與部署（以生成式 AI 為例）','篇1・第9章']],
+  x:`跨課程專題 <a href="${MM}">模型分類矩陣</a>：選型決策樹與企業選模八步流程，對應 L21301 模型選擇。`}
+ ]},
+{id:'s2',cls:'s2',code:'L22',name:'科目二　大數據處理分析與應用',rule:'擇一・數據分析證書',routes:['da'],
+ desc:'統計基礎、資料處理流程、分析方法與視覺化，以及大數據如何餵養鑑別式與生成式 AI。對照課本只收錄科目一與科目三，本科內容依官方評鑑範圍編寫。',
+ c:[
+ {k:'L221',url:'https://claude.ai/artifact/DFUo6G71RzjoXUpzKiEUo9',t:'機率統計基礎',it:[['L22101','敘述性統計與資料摘要技術'],['L22102','機率分佈與資料分佈模型'],['L22103','假設檢定與統計推論']]},
+ {k:'L222',url:'https://claude.ai/artifact/DxTRGZAVARB9UidPPaJtUt',t:'大數據處理技術',it:[['L22201','數據收集與清理'],['L22202','數據儲存與管理'],['L22203','數據處理技術與工具']]},
+ {k:'L223',url:'https://claude.ai/artifact/MzmQ9rfUAof2WCB6t6s61C',t:'大數據分析方法與工具',it:[['L22301','統計學在大數據中的應用'],['L22302','常見的大數據分析方法'],['L22303','數據可視化工具']]},
+ {k:'L224',url:'https://claude.ai/artifact/K4hvvRuov67xS8MEWwHXm2',t:'大數據在人工智慧之應用',it:[['L22401','大數據與機器學習'],['L22402','大數據在鑑別式 AI 中的應用'],['L22403','大數據在生成式 AI 中的應用'],['L22404','大數據隱私保護、安全與合規']]}
+ ]},
+{id:'s3',cls:'s3',code:'L23',name:'科目三　機器學習技術與應用',rule:'擇一・機器學習證書',routes:['ml'],
+ desc:'機器學習背後的數學、主流模型與深度學習、建模調參的完整流程，以及治理與公平性。',
+ c:[
+ {k:'L231',url:'https://claude.ai/artifact/HxSKnruT5S9YynApJtXd4D',t:'機器學習基礎數學',it:[['L23101','機率／統計之機器學習基礎應用','篇2・第1章'],['L23102','線性代數之機器學習基礎應用','篇2・第2章'],['L23103','數值優化技術與方法（優化器、反向傳播）','篇2・第3章']]},
+ {k:'L232',url:'https://claude.ai/artifact/JaSXRny9HZttWj9YHSQ93r',t:'機器學習與深度學習',it:[['L23201','機器學習原理與技術','篇2・第4章'],['L23202','常見機器學習演算法','篇2・第5章'],['L23203','深度學習原理與框架','篇2・第6章']]},
+ {k:'L233',url:'https://claude.ai/artifact/4hejgUg5Ue1vHFnSdoYnu2',t:'機器學習建模與參數調校',it:[['L23301','數據準備與特徵工程','篇2・第7章'],['L23302','模型選擇與架構設計','篇2・第8章',1],['L23303','模型訓練、評估與驗證','篇2・第9章'],['L23304','模型調整與優化','篇2・第10章']]},
+ {k:'L234',url:'https://claude.ai/artifact/LeXfcaok9zY9aJben8bcF6',t:'機器學習治理',it:[['L23401','數據隱私、安全與合規','篇2・第11章'],['L23402','演算法偏見與公平性','篇2・第12章']]}
+ ]},
+{id:'sx',cls:'sx',code:'補充',name:'補充課　Python 程式題',rule:'科目二、三適用',routes:['da','ml'],
+ desc:'非獨立評鑑主題。科目二、三試題約四分之一為程式題，這門課集中練習讀懂程式片段。',
+ c:[
+ {k:'PY',url:'https://claude.ai/artifact/YaHzWhoxdko18S4xBoDRwW',t:'Python 程式判讀',it:[['語法','基本語法與資料結構'],['邏輯','程式邏輯判斷與輸出推算'],['套件','NumPy、pandas、scikit-learn 常見片段']]}
+ ]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem('aiap-mid-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('aiap-mid-done',JSON.stringify(done))}catch(e){}};
+document.getElementById('mmgo').href=MM;
+document.getElementById('cat').innerHTML=S.map(s=>`
+<section id="${s.id}" class="${s.cls}" data-routes="${s.routes.join(' ')}"><div class="w">
+<div class="subj"><div><div class="code">${s.code}</div><h2>${s.name}</h2></div><span class="rule">${s.rule}</span><p>${s.desc}</p></div>
+<div class="grid">${s.c.map(c=>`
+<article class="course">
+<div class="band"><div class="k">${c.k}</div><h3>${c.t}</h3></div>
+<div class="body">
+<ol>${c.it.map(i=>`<li><code>${i[0]}</code><span>${i[1]}${i[2]?`<em class="bk">課本 ${i[2]}</em>`:''}${i[3]?`<a class="mm" href="${MM}">專題：模型分類矩陣</a>`:''}</span></li>`).join('')}</ol>
+${c.x?`<div class="extra">${c.x}</div>`:''}
+<div class="foot">
+${c.url?`<span class="st live">已開課</span><a class="go" href="${c.url}">進入課程</a>`:`<span class="st wip">製作中</span><a class="go" aria-disabled="true">尚未開課</a>`}
+<label class="done"><input type="checkbox" data-k="${c.k}" ${done[c.k]?'checked':''}>我已讀完</label>
+</div></div></article>`).join('')}</div>
+</div></section>`).join('');
+const main=S.filter(s=>s.id!=='sx').flatMap(s=>s.c);
+const all=S.flatMap(s=>s.c);
+document.getElementById('kAll').textContent=main.length;
+document.getElementById('kLive').textContent=main.filter(c=>c.url).length;
+function upd(){
+ const n=all.filter(c=>done[c.k]).length;
+ document.getElementById('kDone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/all.length)+'%';
+}
+upd();
+document.getElementById('cat').addEventListener('change',e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ if(e.target.checked)done[k]=1;else delete done[k];save();upd();
+});
+const btns=[...document.querySelectorAll('nav.scroll button')];
+function route(r){
+ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+ document.querySelectorAll('#cat>section').forEach(sec=>{sec.hidden=r!=='all'&&!sec.dataset.routes.split(' ').includes(r)});
+ try{localStorage.setItem('aiap-mid-route',r)}catch(e){}
+}
+btns.forEach(b=>b.addEventListener('click',()=>route(b.dataset.r)));
+let r0='all';try{r0=localStorage.getItem('aiap-mid-route')||'all'}catch(e){}
+route(r0);
+}
+</script>
+<script>@ATLAS_JS@</script>
+<script>
+{
+const tabs=[...document.querySelectorAll('.shelves [role=tab]')];
+function shelf(id,store){
+ tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+ if(store)try{localStorage.setItem('aiap-shelf',id)}catch(e){}
+}
+function reveal(id){
+ const el=id&&document.getElementById(id);if(!el)return false;
+ for(let d=el.closest('details:not([open])');d;d=d.parentElement.closest('details:not([open])'))d.open=true;
+ const p=el.matches('[role=tabpanel]')?el:el.closest('[role=tabpanel]');
+ if(p&&p.hidden)shelf(p.id,false);
+ requestAnimationFrame(()=>el.scrollIntoView());return true;
+}
+tabs.forEach((t,i)=>{
+ t.addEventListener('click',()=>shelf(t.getAttribute('aria-controls'),true));
+ t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click()});
+});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)reveal(a.getAttribute('href').slice(1))});
+addEventListener('hashchange',()=>reveal(location.hash.slice(1)));
+if(!reveal(location.hash.slice(1))){let s='shelf-exam';try{s=localStorage.getItem('aiap-shelf')||s}catch(e){}if(document.getElementById(s))shelf(s,false)}
+}
+</script>
+</body>
+</html>

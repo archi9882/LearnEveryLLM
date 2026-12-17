@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大數據處理技術</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目二 L222 的線上課程頁，分三章講數據收集與清理（大數據 5V、資料來源、ETL 與 ELT、資料品質）、數據儲存與管理（關聯式與 NoSQL、資料倉儲、資料湖、湖倉、CAP 定理、資料治理）與數據處理技術與工具（Hadoop、MapReduce、Spark、批次與串流、Kafka）。附考點速記與練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600;white-space:pre-wrap}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L222">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目二 大數據處理分析與應用・L222</div>
+<h1>大數據處理技術</h1>
+<p class="lede">資料從哪裡來、怎麼清乾淨、存在哪裡、用什麼工具大規模處理。三章對應官方評鑑內容 L22201 到 L22203。</p>
+<div class="kpis"><div><b>3</b>章</div><div><b>9</b>個小節</div><div><b>9</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#collect"><span class="no">1</span><span><b>數據收集與清理</b><small>L22201</small></span><span class="ck">未讀</span></a><a href="#store"><span class="no">2</span><span><b>數據儲存與管理</b><small>L22202</small></span><span class="ck">未讀</span></a><a href="#proc"><span class="no">3</span><span><b>數據處理技術與工具</b><small>L22203</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#collect">L22201 收集與清理</a><a href="#store">L22202 儲存與管理</a><a href="#proc">L22203 處理技術與工具</a><a href="#sources">來源</a></nav>
+<section class="ch" id="collect"><div class="w">
+<div class="chhead"><div><div class="code">L22201・第 1 章</div><h2>數據收集與清理</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>用 5V 描述大數據的特性</li><li>分辨結構化、半結構化與非結構化資料</li><li>比較 ETL 與 ELT</li><li>用資料品質維度檢查資料</li></ul></div>
+<div class="body"><h3>大數據的特性</h3><div class="cards"><div><h4>Volume 量</h4>資料量從 TB 到 PB 以上。</div><div><h4>Velocity 速度</h4>資料產生與需要處理的速度很快，例如感測器、交易。</div><div><h4>Variety 多樣</h4>文字、影像、日誌、表格等多種格式。</div><div><h4>Veracity 真實性</h4>資料品質與可信度參差不齊。</div><div><h4>Value 價值</h4>最終要能轉換成商業價值。</div></div><div class="scroll"><table><thead><tr><th>資料型態</th><th>特徵</th><th>例子</th></tr></thead><tbody><tr><td>結構化</td><td>固定欄位，可放進表格</td><td>訂單、會員資料表</td></tr><tr><td>半結構化</td><td>有標籤或鍵值但結構彈性</td><td>JSON、XML、日誌</td></tr><tr><td>非結構化</td><td>沒有預先定義的結構</td><td>文件、影像、影片、音訊</td></tr></tbody></table></div><h3>資料收集</h3><div class="scroll"><table><thead><tr><th>來源</th><th>方式</th></tr></thead><tbody><tr><td>內部系統</td><td>資料庫匯出、變更資料擷取（CDC）</td></tr><tr><td>網站與 App</td><td>埋點追蹤、日誌</td></tr><tr><td>外部資料</td><td>公開資料、API、網路爬蟲（須遵守網站條款與法規）</td></tr><tr><td>物聯網</td><td>感測器串流</td></tr><tr><td>問卷與人工</td><td>表單、訪談、標註</td></tr></tbody></table></div><div class="vs"><div><h4>ETL</h4>先<b>擷取</b>、在進入目的地前<b>轉換</b>、再<b>載入</b>。適合傳統資料倉儲、結構固定的報表。</div><div><h4>ELT</h4>先擷取並<b>載入</b>原始資料，再利用目的地（雲端倉儲、資料湖）的運算能力<b>轉換</b>。適合大量、多樣的資料與雲端環境。</div></div><h3>資料清理與品質</h3><div class="scroll"><table><thead><tr><th>品質維度</th><th>檢查問題</th></tr></thead><tbody><tr><td>完整性</td><td>有沒有缺值或缺漏記錄？</td></tr><tr><td>正確性</td><td>數值是否符合事實（年齡 200 歲）？</td></tr><tr><td>一致性</td><td>不同系統的同一欄位是否一致（男／M／1）？</td></tr><tr><td>時效性</td><td>資料是否夠新？</td></tr><tr><td>唯一性</td><td>是否有重複記錄？</td></tr><tr><td>有效性</td><td>是否符合格式與規則（電話格式、日期範圍）？</td></tr></tbody></table></div><p>常見清理步驟：去重、補缺值、修正格式與單位、統一類別寫法、處理離群值、合併多來源時做實體對應（同一位客戶在不同系統的編號）。</p></div>
+<div class="keys"><h4>考點速記</h4><ul><li>大數據 5V：量、速度、多樣、真實性、價值。</li><li>JSON、XML、日誌是半結構化資料。</li><li>ETL 先轉換再載入；ELT 先載入再轉換，適合雲端與大量資料。</li><li>資料品質六維度：完整、正確、一致、時效、唯一、有效。</li><li>爬蟲要遵守網站條款與個資法規。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 伺服器輸出的 JSON 格式日誌屬於？</p><label><input type="radio" name="collectq0">A. 結構化資料</label><label><input type="radio" name="collectq0">B. 半結構化資料</label><label><input type="radio" name="collectq0">C. 非結構化資料</label><label><input type="radio" name="collectq0">D. 中繼資料</label><div class="ex"><b>答案 B</b>　JSON 有鍵值結構但欄位彈性，屬於半結構化資料。</div></div><div class="q" data-a="1"><p>2. 先把原始資料全部載入雲端資料倉儲，再用倉儲的運算能力轉換，這種流程稱為？</p><label><input type="radio" name="collectq1">A. ETL</label><label><input type="radio" name="collectq1">B. ELT</label><label><input type="radio" name="collectq1">C. OLTP</label><label><input type="radio" name="collectq1">D. CDC</label><div class="ex"><b>答案 B</b>　先載入再轉換是 ELT。</div></div><div class="q" data-a="1"><p>3. 同一欄位在 A 系統記為「男」、B 系統記為「M」，屬於哪個資料品質問題？</p><label><input type="radio" name="collectq2">A. 完整性</label><label><input type="radio" name="collectq2">B. 一致性</label><label><input type="radio" name="collectq2">C. 時效性</label><label><input type="radio" name="collectq2">D. 唯一性</label><div class="ex"><b>答案 B</b>　同一意義在不同系統記法不同，是一致性問題。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#store">下一章：數據儲存與管理</a></div>
+</div></section><section class="ch" id="store"><div class="w">
+<div class="chhead"><div><div class="code">L22202・第 2 章</div><h2>數據儲存與管理</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>比較關聯式資料庫與各類 NoSQL</li><li>分辨資料倉儲、資料湖與湖倉</li><li>說明 CAP 定理與 ACID</li><li>認識資料治理與中繼資料管理</li></ul></div>
+<div class="body"><h3>資料庫類型</h3><div class="scroll"><table><thead><tr><th>類型</th><th>特性</th><th>代表</th><th>適合</th></tr></thead><tbody><tr><td>關聯式（SQL）</td><td>表格、固定綱要、支援 ACID 交易</td><td>MySQL、PostgreSQL</td><td>訂單、帳務</td></tr><tr><td>文件式 NoSQL</td><td>儲存 JSON 文件、綱要彈性</td><td>MongoDB</td><td>內容管理、商品目錄</td></tr><tr><td>鍵值式</td><td>以鍵快速存取值</td><td>Redis</td><td>快取、工作階段</td></tr><tr><td>欄式（寬欄）</td><td>依欄儲存，適合大量寫入與分析</td><td>Cassandra、HBase</td><td>時間序列、日誌</td></tr><tr><td>圖形資料庫</td><td>節點與關係</td><td>Neo4j</td><td>社群網路、詐欺關聯分析</td></tr><tr><td>向量資料庫</td><td>儲存嵌入向量並做相似度搜尋</td><td>Milvus、pgvector</td><td>RAG、推薦系統</td></tr></tbody></table></div><div class="vs"><div><h4>ACID（關聯式交易）</h4><b>原子性</b>（全做或全不做）、<b>一致性</b>、<b>隔離性</b>、<b>持久性</b>。確保交易正確。</div><div><h4>CAP 定理</h4>分散式系統在<b>一致性、可用性、分區容錯</b>三者中，發生網路分區時只能在一致性與可用性之間取捨。</div></div><h3>倉儲、資料湖與湖倉</h3><div class="scroll"><table><thead><tr><th></th><th>資料倉儲</th><th>資料湖</th><th>湖倉（Lakehouse）</th></tr></thead><tbody><tr><td>資料</td><td>清理過的結構化資料</td><td>原始、各種格式</td><td>兩者皆可</td></tr><tr><td>綱要</td><td>寫入時定義（Schema-on-write）</td><td>讀取時定義（Schema-on-read）</td><td>開放表格格式加交易支援</td></tr><tr><td>使用者</td><td>業務分析、報表</td><td>資料科學、機器學習</td><td>兩者</td></tr><tr><td>風險</td><td>彈性較低、成本較高</td><td>管理不善會變成「資料沼澤」</td><td>技術較新</td></tr></tbody></table></div><p><b>OLTP</b>（線上交易處理）處理大量小型讀寫，例如下單；<b>OLAP</b>（線上分析處理）處理大量彙總查詢，例如年度銷售分析。資料倉儲屬於 OLAP。</p><p>分散式儲存：<b>HDFS</b> 把大檔切成區塊分散存放並複製多份；雲端物件儲存（如 Amazon S3）是資料湖常見的底層。</p><h3>資料治理</h3><div class="cards"><div><h4>中繼資料與資料目錄</h4>記錄資料的定義、來源、擁有者，讓人找得到、看得懂。</div><div><h4>資料血緣</h4>追蹤資料從哪來、經過哪些轉換。</div><div><h4>存取控管</h4>依角色給予最小必要權限，敏感欄位遮罩。</div><div><h4>主資料管理</h4>客戶、產品等核心資料維持單一可信版本。</div></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>關聯式支援 ACID；NoSQL 有文件、鍵值、欄式、圖形。</li><li>向量資料庫用於嵌入相似度搜尋（RAG）。</li><li>CAP：網路分區時，一致性與可用性只能二選一。</li><li>倉儲寫入時定義綱要；資料湖讀取時定義綱要。</li><li>OLTP 處理交易，OLAP 處理分析。</li><li>管理不善的資料湖會變成資料沼澤。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="2"><p>1. 要分析「誰和誰之間有可疑的轉帳關係網」，最適合哪種資料庫？</p><label><input type="radio" name="storeq0">A. 關聯式</label><label><input type="radio" name="storeq0">B. 鍵值式</label><label><input type="radio" name="storeq0">C. 圖形資料庫</label><label><input type="radio" name="storeq0">D. 欄式</label><div class="ex"><b>答案 C</b>　節點與關係的查詢是圖形資料庫的強項。</div></div><div class="q" data-a="1"><p>2. 資料湖與資料倉儲的主要差別之一是？</p><label><input type="radio" name="storeq1">A. 資料湖只存結構化資料</label><label><input type="radio" name="storeq1">B. 資料湖在讀取時才定義綱要</label><label><input type="radio" name="storeq1">C. 資料倉儲存原始影像</label><label><input type="radio" name="storeq1">D. 兩者沒有差別</label><div class="ex"><b>答案 B</b>　資料湖保存原始資料，Schema-on-read；倉儲是 Schema-on-write。</div></div><div class="q" data-a="0"><p>3. 銀行轉帳需確保扣款與入帳「全部成功或全部失敗」，對應 ACID 的哪一項？</p><label><input type="radio" name="storeq2">A. 原子性</label><label><input type="radio" name="storeq2">B. 隔離性</label><label><input type="radio" name="storeq2">C. 持久性</label><label><input type="radio" name="storeq2">D. 可用性</label><div class="ex"><b>答案 A</b>　原子性確保交易不會只完成一半。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#proc">下一章：數據處理技術與工具</a></div>
+</div></section><section class="ch" id="proc"><div class="w">
+<div class="chhead"><div><div class="code">L22203・第 3 章</div><h2>數據處理技術與工具</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明 MapReduce 的運作方式</li><li>比較 Hadoop 與 Spark</li><li>分辨批次處理與串流處理</li><li>認識常見大數據工具的角色</li></ul></div>
+<div class="body"><h3>Hadoop 與 MapReduce</h3><div class="steps"><div><h4>Split</h4>把大資料切成區塊分給各節點。</div><div><h4>Map</h4>各節點平行處理，輸出鍵值對，例如（詞, 1）。</div><div><h4>Shuffle & Sort</h4>把相同鍵的資料送到同一節點。</div><div><h4>Reduce</h4>彙總同一鍵的值，例如加總次數。</div></div><p>Hadoop 生態的三個核心：<b>HDFS</b>（分散式儲存）、<b>MapReduce</b>（分散式運算）、<b>YARN</b>（資源管理）。核心理念是「<b>把運算搬到資料旁邊</b>」，而不是把大量資料搬來搬去。</p><pre class="code"><code># 用 Python 模擬 MapReduce 字數統計
+from collections import defaultdict
+docs = [&quot;ai data&quot;, &quot;data ai ai&quot;]
+mapped = [(w, 1) for d in docs for w in d.split()]   # Map
+groups = defaultdict(list)
+for k, v in mapped:                                  # Shuffle
+    groups[k].append(v)
+print({k: sum(v) for k, v in groups.items()})        # Reduce → {&#x27;ai&#x27;: 3, &#x27;data&#x27;: 2}</code></pre><h3>Spark</h3><div class="vs"><div><h4>MapReduce</h4>每個階段的中間結果寫入磁碟，反覆運算（如機器學習迭代）很慢。</div><div><h4>Spark</h4>以<b>記憶體運算</b>為主，迭代與互動式分析快很多。提供 Spark SQL、MLlib（機器學習）、Structured Streaming（串流）、GraphX（圖運算）。</div></div><p>Spark 的核心抽象是 <b>RDD</b>（彈性分散式資料集）與 <b>DataFrame</b>。轉換（transformation，如 filter、map）是<b>惰性求值</b>，直到遇到動作（action，如 count、collect）才真正執行。</p><h3>批次與串流處理</h3><div class="scroll"><table><thead><tr><th></th><th>批次處理</th><th>串流處理</th></tr></thead><tbody><tr><td>資料</td><td>累積一段時間再處理</td><td>資料一到就處理</td></tr><tr><td>延遲</td><td>分鐘到小時</td><td>毫秒到秒</td></tr><tr><td>例子</td><td>每日報表、月結</td><td>詐欺即時偵測、即時推薦</td></tr><tr><td>工具</td><td>MapReduce、Spark</td><td>Kafka、Flink、Spark Streaming</td></tr></tbody></table></div><p><b>Kafka</b> 是分散式訊息佇列，負責接收與傳遞大量即時事件；<b>Flink</b> 擅長低延遲的串流運算。同時做批次與串流的架構稱為 <b>Lambda 架構</b>；只用串流的稱為 <b>Kappa 架構</b>。</p><div class="scroll"><table><thead><tr><th>工具</th><th>角色</th></tr></thead><tbody><tr><td>Hive</td><td>用類 SQL 查詢 Hadoop 上的資料</td></tr><tr><td>Airflow</td><td>排程與管理資料管線</td></tr><tr><td>Kafka</td><td>即時事件訊息佇列</td></tr><tr><td>Spark</td><td>批次、串流、機器學習的統一運算引擎</td></tr><tr><td>雲端倉儲（BigQuery、Snowflake 等）</td><td>免管理的大規模 SQL 分析</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>MapReduce：Map → Shuffle → Reduce。</li><li>Hadoop 核心：HDFS、MapReduce、YARN；把運算搬到資料旁。</li><li>Spark 記憶體運算，適合迭代與機器學習。</li><li>Spark 惰性求值：action 才觸發執行。</li><li>批次處理延遲高、串流處理即時。</li><li>Kafka 是訊息佇列；Airflow 排程管線；Hive 類 SQL 查詢。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. MapReduce 中把相同鍵的資料集中到同一節點的階段是？</p><label><input type="radio" name="procq0">A. Map</label><label><input type="radio" name="procq0">B. Shuffle</label><label><input type="radio" name="procq0">C. Reduce</label><label><input type="radio" name="procq0">D. Split</label><div class="ex"><b>答案 B</b>　Shuffle 與 Sort 把相同鍵分組，交給 Reduce 彙總。</div></div><div class="q" data-a="1"><p>2. 需要反覆迭代的機器學習運算，Spark 通常比 MapReduce 快的主因是？</p><label><input type="radio" name="procq1">A. 使用更多硬碟</label><label><input type="radio" name="procq1">B. 以記憶體運算減少磁碟讀寫</label><label><input type="radio" name="procq1">C. 只能處理小資料</label><label><input type="radio" name="procq1">D. 不支援分散式</label><div class="ex"><b>答案 B</b>　Spark 把中間結果留在記憶體，迭代時不必反覆寫入磁碟。</div></div><div class="q" data-a="1"><p>3. 信用卡刷卡後幾百毫秒內要判斷是否為詐欺，應採用？</p><label><input type="radio" name="procq2">A. 每日批次處理</label><label><input type="radio" name="procq2">B. 串流處理</label><label><input type="radio" name="procq2">C. 月結報表</label><label><input type="radio" name="procq2">D. 手動檢查</label><div class="ex"><b>答案 B</b>　需要即時反應，採用串流處理（如 Kafka＋Flink）。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L22201～L22203。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>Dean & Ghemawat, 2004, MapReduce: Simplified Data Processing on Large Clusters。<a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/">Google Research</a></li><li>Apache Spark 官方文件。<a href="https://spark.apache.org/docs/latest/">spark.apache.org</a></li><li>Apache Hadoop 官方文件。<a href="https://hadoop.apache.org/docs/stable/">hadoop.apache.org</a></li><li>Apache Kafka 官方文件。<a href="https://kafka.apache.org/documentation/">kafka.apache.org</a></li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

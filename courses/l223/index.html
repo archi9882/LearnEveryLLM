@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大數據分析方法與工具</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目二 L223 的線上課程頁，分三章講統計學在大數據中的應用（抽樣、大樣本下的顯著性、迴歸、相關與因果）、常見的大數據分析方法（敘述、診斷、預測、處方分析，分群、關聯規則、時間序列、文字探勘、RFM）與數據可視化工具（圖表選擇、儀表板、Matplotlib、Power BI、Tableau）。附練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600;white-space:pre-wrap}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L223">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目二 大數據處理分析與應用・L223</div>
+<h1>大數據分析方法與工具</h1>
+<p class="lede">把統計用在大量資料上、選對分析方法，再用視覺化把結果說清楚。三章對應官方評鑑內容 L22301 到 L22303。</p>
+<div class="kpis"><div><b>3</b>章</div><div><b>9</b>個小節</div><div><b>9</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#stat"><span class="no">1</span><span><b>統計學在大數據中的應用</b><small>L22301</small></span><span class="ck">未讀</span></a><a href="#method"><span class="no">2</span><span><b>常見的大數據分析方法</b><small>L22302</small></span><span class="ck">未讀</span></a><a href="#viz"><span class="no">3</span><span><b>數據可視化工具</b><small>L22303</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#stat">L22301 統計在大數據</a><a href="#method">L22302 分析方法</a><a href="#viz">L22303 可視化工具</a><a href="#sources">來源</a></nav>
+<section class="ch" id="stat"><div class="w">
+<div class="chhead"><div><div class="code">L22301・第 1 章</div><h2>統計學在大數據中的應用</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明大數據情境下抽樣仍然重要的原因</li><li>分辨統計顯著與實務顯著</li><li>用迴歸分析解釋變數關係</li><li>避免相關與因果的混淆</li></ul></div>
+<div class="body"><h3>抽樣與偏差</h3><div class="scroll"><table><thead><tr><th>抽樣方法</th><th>做法</th><th>適合</th></tr></thead><tbody><tr><td>簡單隨機抽樣</td><td>每個樣本被抽中機率相同</td><td>母體同質</td></tr><tr><td>分層抽樣</td><td>依群體分層後在各層抽樣</td><td>各群比例需保留，例如地區</td></tr><tr><td>系統抽樣</td><td>每隔固定間隔抽一個</td><td>名單已排序</td></tr><tr><td>群集抽樣</td><td>隨機抽出整群</td><td>母體自然分群，例如門市</td></tr></tbody></table></div><p>資料量大不代表沒有偏差。只分析 App 使用者的資料，就無法代表不用 App 的顧客，這是<b>選樣偏差</b>。還要小心<b>倖存者偏差</b>：只看到成功留下來的樣本。</p><h3>大樣本下的顯著性</h3><p>樣本數非常大時，極小的差異也會「統計顯著」（p 值很小）。例如兩版網頁轉換率差 0.01%，在千萬筆資料下可能顯著，但對營收幾乎沒影響。因此要同時看<b>效果量</b>與<b>信賴區間</b>，判斷是否具<b>實務顯著性</b>。</p><div class="tip"><b>考點提醒　</b>大數據分析的陷阱：同時檢驗大量變數時，純粹靠運氣也會找到「顯著」結果（多重比較、資料窺探）。</div><h3>迴歸與相關</h3><div class="cards"><div><h4>線性迴歸</h4>用多個變數預測連續數值，係數表示其他條件不變下，該變數增加一單位的影響。</div><div><h4>邏輯迴歸</h4>預測是否發生，例如是否流失。</div><div><h4>多重共線性</h4>自變數彼此高度相關，係數會不穩定，可用 VIF 檢查。</div><div><h4>辛普森悖論</h4>分組時的趨勢與合併後的趨勢相反，要小心混淆變數。</div></div><p>相關不等於因果。要推論因果，最好的方法是<b>隨機對照實驗</b>（如 A/B 測試）；無法做實驗時，可用準實驗方法，例如差異中的差異（DID）、傾向分數配對。</p></div>
+<div class="keys"><h4>考點速記</h4><ul><li>資料量大仍可能有選樣偏差、倖存者偏差。</li><li>分層抽樣保留各群比例。</li><li>大樣本下小差異也顯著，要看效果量與實務意義。</li><li>多重比較會產生假顯著。</li><li>多重共線性用 VIF 檢查。</li><li>因果推論首選隨機實驗。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 擁有一千萬筆交易資料，發現兩組差異 p＜0.001 但差距極小，最恰當的解讀是？</p><label><input type="radio" name="statq0">A. 差異一定很重要</label><label><input type="radio" name="statq0">B. 統計顯著但未必有實務意義</label><label><input type="radio" name="statq0">C. 資料有錯</label><label><input type="radio" name="statq0">D. 應拒絕所有假設</label><div class="ex"><b>答案 B</b>　大樣本使小差異也顯著，需結合效果量判斷實務價值。</div></div><div class="q" data-a="0"><p>2. 只分析「目前仍在營業的店家」來推論成功因素，可能產生？</p><label><input type="radio" name="statq1">A. 倖存者偏差</label><label><input type="radio" name="statq1">B. 多重共線性</label><label><input type="radio" name="statq1">C. 型二錯誤</label><label><input type="radio" name="statq1">D. 過擬合</label><div class="ex"><b>答案 A</b>　忽略已經倒閉的店家，屬於倖存者偏差。</div></div><div class="q" data-a="1"><p>3. 想確認新功能「造成」使用時間增加，最可靠的方法是？</p><label><input type="radio" name="statq2">A. 計算相關係數</label><label><input type="radio" name="statq2">B. 隨機對照的 A/B 測試</label><label><input type="radio" name="statq2">C. 畫散布圖</label><label><input type="radio" name="statq2">D. 看平均數</label><div class="ex"><b>答案 B</b>　隨機分組可排除混淆因素，是推論因果的首選方法。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#method">下一章：常見的大數據分析方法</a></div>
+</div></section><section class="ch" id="method"><div class="w">
+<div class="chhead"><div><div class="code">L22302・第 2 章</div><h2>常見的大數據分析方法</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>分辨敘述、診斷、預測、處方四種分析層次</li><li>依商業問題選擇分析方法</li><li>計算關聯規則的支持度、信賴度與提升度</li></ul></div>
+<div class="body"><h3>四種分析層次</h3><div class="steps"><div><h4>敘述性分析</h4>發生了什麼？例：上月營收報表。</div><div><h4>診斷性分析</h4>為什麼發生？例：下鑽分析營收下降原因。</div><div><h4>預測性分析</h4>未來會發生什麼？例：預測下季需求。</div><div><h4>處方性分析</h4>該怎麼做？例：最佳化定價與庫存。</div></div><h3>常見方法</h3><div class="scroll"><table><thead><tr><th>方法</th><th>回答的問題</th><th>應用</th></tr></thead><tbody><tr><td>分群分析</td><td>顧客可以分成哪幾類？</td><td>市場區隔</td></tr><tr><td>RFM 分析</td><td>誰是最有價值的顧客？（最近一次購買、頻率、金額）</td><td>會員經營</td></tr><tr><td>關聯規則</td><td>哪些商品常一起買？</td><td>購物籃分析、交叉銷售</td></tr><tr><td>分類與迴歸</td><td>會不會流失、會買多少？</td><td>流失預測、銷售預測</td></tr><tr><td>時間序列</td><td>未來趨勢與季節性？</td><td>需求預測、庫存</td></tr><tr><td>文字探勘、情感分析</td><td>顧客在說什麼？</td><td>輿情、客訴分析</td></tr><tr><td>社群網路分析</td><td>誰是關鍵影響者？</td><td>行銷、詐欺網絡</td></tr><tr><td>異常偵測</td><td>哪些行為不尋常？</td><td>詐欺、設備故障</td></tr><tr><td>漏斗與同期群分析</td><td>使用者在哪一步流失？各期留存如何？</td><td>產品優化</td></tr></tbody></table></div><h3>關聯規則指標</h3><div class="scroll"><table><thead><tr><th>指標</th><th>公式</th><th>意思</th></tr></thead><tbody><tr><td>支持度</td><td>P(A 且 B)</td><td>A、B 一起出現的比例</td></tr><tr><td>信賴度</td><td>P(B | A)＝支持度(A,B) ÷ 支持度(A)</td><td>買 A 的人有多少也買 B</td></tr><tr><td>提升度</td><td>信賴度 ÷ P(B)</td><td>大於 1 表示正相關，等於 1 表示獨立</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>例：1,000 筆交易，200 筆有麵包，100 筆同時有麵包與牛奶，牛奶共出現 250 筆。支持度＝10%，信賴度＝50%，提升度＝0.5÷0.25＝2。</div><p>時間序列可拆成<b>趨勢、季節性、循環與隨機</b>成分。常見模型有移動平均、指數平滑、ARIMA，以及機器學習與深度學習模型。</p></div>
+<div class="keys"><h4>考點速記</h4><ul><li>四層次：敘述（什麼）→ 診斷（為何）→ 預測（將會）→ 處方（該做）。</li><li>RFM＝最近一次購買、頻率、金額。</li><li>支持度＝共同出現比例；信賴度＝P(B|A)；提升度＞1 正相關。</li><li>時間序列成分：趨勢、季節、循環、隨機。</li><li>漏斗看流失步驟，同期群看留存。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="3"><p>1. 「依據預測結果自動建議最佳補貨量」屬於哪一層分析？</p><label><input type="radio" name="methodq0">A. 敘述性</label><label><input type="radio" name="methodq0">B. 診斷性</label><label><input type="radio" name="methodq0">C. 預測性</label><label><input type="radio" name="methodq0">D. 處方性</label><div class="ex"><b>答案 D</b>　給出應採取的行動建議，屬於處方性分析。</div></div><div class="q" data-a="1"><p>2. 1,000 筆交易中，A 出現 400 筆、B 出現 200 筆、A 與 B 同時出現 80 筆。A→B 的提升度為？</p><label><input type="radio" name="methodq1">A. 0.2</label><label><input type="radio" name="methodq1">B. 1.0</label><label><input type="radio" name="methodq1">C. 0.4</label><label><input type="radio" name="methodq1">D. 2.0</label><div class="ex"><b>答案 B</b>　信賴度＝80÷400＝0.2；P(B)＝0.2；提升度＝0.2÷0.2＝1，表示兩者獨立。</div></div><div class="q" data-a="0"><p>3. 依「最近一次購買、購買頻率、購買金額」分群顧客的方法是？</p><label><input type="radio" name="methodq2">A. RFM 分析</label><label><input type="radio" name="methodq2">B. 漏斗分析</label><label><input type="radio" name="methodq2">C. ARIMA</label><label><input type="radio" name="methodq2">D. PCA</label><div class="ex"><b>答案 A</b>　R、F、M 分別是 Recency、Frequency、Monetary。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#viz">下一章：數據可視化工具</a></div>
+</div></section><section class="ch" id="viz"><div class="w">
+<div class="chhead"><div><div class="code">L22303・第 3 章</div><h2>數據可視化工具</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>依資料與目的選擇圖表</li><li>設計清楚、不誤導的圖表與儀表板</li><li>認識常用視覺化工具與函式庫</li></ul></div>
+<div class="body"><h3>選對圖表</h3><div class="scroll"><table><thead><tr><th>目的</th><th>建議圖表</th></tr></thead><tbody><tr><td>比較類別大小</td><td>長條圖（橫向適合類別名稱長）</td></tr><tr><td>時間趨勢</td><td>折線圖</td></tr><tr><td>數值分布</td><td>直方圖、箱形圖、小提琴圖</td></tr><tr><td>兩變數關係</td><td>散布圖（可加趨勢線）</td></tr><tr><td>組成比例</td><td>堆疊長條圖；類別少時才用圓餅圖</td></tr><tr><td>多變數相關</td><td>熱圖（相關矩陣）</td></tr><tr><td>地理分布</td><td>地圖、分級著色圖</td></tr><tr><td>流程轉換</td><td>漏斗圖、桑基圖</td></tr><tr><td>單一關鍵數字</td><td>KPI 指標卡</td></tr></tbody></table></div><h3>好的圖表原則</h3><ul><li>長條圖的數值軸要<b>從 0 開始</b>，否則會誇大差異。</li><li>一張圖只說一件事，標題直接寫出結論。</li><li>顏色要有意義，並考慮色盲友善。</li><li>避免 3D 圖與過多裝飾（資料墨水比）。</li><li>儀表板把最重要的指標放左上，依閱讀順序安排。</li></ul><div class="tip"><b>考點提醒　</b>題目常問「哪一種圖表最適合呈現某資料」或「哪一種做法會誤導讀者」，例如截斷 Y 軸、用 3D 圓餅圖比較相近比例。</div><h3>常用工具</h3><div class="scroll"><table><thead><tr><th>工具</th><th>類型</th><th>特色</th></tr></thead><tbody><tr><td>Excel</td><td>試算表</td><td>入門、快速製圖</td></tr><tr><td>Power BI</td><td>商業智慧（BI）</td><td>與 Microsoft 生態整合，互動儀表板</td></tr><tr><td>Tableau</td><td>商業智慧（BI）</td><td>拖拉式探索、視覺化能力強</td></tr><tr><td>Looker Studio</td><td>商業智慧（BI）</td><td>免費、與 Google 服務整合</td></tr><tr><td>Matplotlib</td><td>Python 函式庫</td><td>基礎、可高度客製</td></tr><tr><td>Seaborn</td><td>Python 函式庫</td><td>建立在 Matplotlib 上，統計圖表簡便</td></tr><tr><td>Plotly</td><td>Python 函式庫</td><td>互動式圖表</td></tr><tr><td>D3.js</td><td>JavaScript</td><td>網頁客製化視覺化</td></tr></tbody></table></div><pre class="code"><code>import matplotlib.pyplot as plt
+months = [&quot;1月&quot;, &quot;2月&quot;, &quot;3月&quot;, &quot;4月&quot;]
+sales = [120, 135, 128, 160]
+plt.plot(months, sales, marker=&quot;o&quot;)   # 時間趨勢用折線圖
+plt.title(&quot;4 月營收創新高&quot;)
+plt.ylabel(&quot;營收（萬元）&quot;)
+plt.show()</code></pre></div>
+<div class="keys"><h4>考點速記</h4><ul><li>趨勢用折線、比較用長條、分布用直方或箱形、關係用散布。</li><li>類別少才用圓餅圖。</li><li>長條圖數值軸從 0 開始，避免誤導。</li><li>Power BI、Tableau 是 BI 工具；Matplotlib、Seaborn、Plotly 是 Python 函式庫。</li><li>標題寫結論、一圖一重點。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 要呈現過去 24 個月的營收變化趨勢，最適合？</p><label><input type="radio" name="vizq0">A. 圓餅圖</label><label><input type="radio" name="vizq0">B. 折線圖</label><label><input type="radio" name="vizq0">C. 散布圖</label><label><input type="radio" name="vizq0">D. 熱圖</label><div class="ex"><b>答案 B</b>　時間序列趨勢以折線圖最清楚。</div></div><div class="q" data-a="1"><p>2. 想看「廣告費」與「營收」兩個數值變數的關係，最適合？</p><label><input type="radio" name="vizq1">A. 長條圖</label><label><input type="radio" name="vizq1">B. 散布圖</label><label><input type="radio" name="vizq1">C. 圓餅圖</label><label><input type="radio" name="vizq1">D. 漏斗圖</label><div class="ex"><b>答案 B</b>　兩個數值變數的關係用散布圖。</div></div><div class="q" data-a="1"><p>3. 下列哪種做法最容易誤導讀者？</p><label><input type="radio" name="vizq2">A. 長條圖 Y 軸從 0 開始</label><label><input type="radio" name="vizq2">B. 長條圖 Y 軸從 95 開始放大差異</label><label><input type="radio" name="vizq2">C. 在標題寫出結論</label><label><input type="radio" name="vizq2">D. 使用色盲友善配色</label><div class="ex"><b>答案 B</b>　截斷數值軸會誇大差距，是常見的誤導手法。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L22301～L22303。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>Agrawal & Srikant, 1994, Fast Algorithms for Mining Association Rules（Apriori）。</li><li>Gartner 分析成熟度模型（敘述、診斷、預測、處方）。</li><li>Matplotlib 官方文件。<a href="https://matplotlib.org/stable/">matplotlib.org</a></li><li>Tufte, The Visual Display of Quantitative Information, 2001。</li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

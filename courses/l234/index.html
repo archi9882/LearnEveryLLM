@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機器學習治理</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目三 L234 的線上課程頁，分兩章講數據隱私、安全與合規（個資法、GDPR、去識別化、差分隱私、聯邦學習、對抗攻擊、資料投毒、模型治理文件）與演算法偏見與公平性（偏見來源、公平性指標、前中後處理緩解方法、可解釋 AI 的 SHAP 與 LIME）。附考點速記與練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L234">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目三 機器學習技術與應用・L234</div>
+<h1>機器學習治理</h1>
+<p class="lede">模型做得準還不夠，還要守住資料隱私與資安、符合法規，並確保不會對特定族群不公平。兩章對應官方評鑑內容 L23401 與 L23402。</p>
+<div class="kpis"><div><b>2</b>章</div><div><b>8</b>個小節</div><div><b>8</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#privacy"><span class="no">1</span><span><b>數據隱私、安全與合規</b><small>L23401・課本 篇2 第11章</small></span><span class="ck">未讀</span></a><a href="#fair"><span class="no">2</span><span><b>演算法偏見與公平性</b><small>L23402・課本 篇2 第12章</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#privacy">L23401 隱私安全合規</a><a href="#fair">L23402 偏見與公平</a><a href="#sources">來源</a></nav>
+<section class="ch" id="privacy"><div class="w">
+<div class="chhead"><div><div class="code">L23401・第 1 章</div><h2>數據隱私、安全與合規</h2></div><span class="bk">對照課本 篇2 第11章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說出個資保護的核心原則與相關法規</li><li>比較去識別化、差分隱私、聯邦學習等隱私技術</li><li>辨識機器學習特有的資安攻擊</li><li>建立模型治理所需的文件與流程</li></ul></div>
+<div class="body"><h3>隱私保護的原則與法規</h3><div class="scroll"><table><thead><tr><th>原則</th><th>意思</th></tr></thead><tbody><tr><td>目的限制</td><td>蒐集時說明用途，不得任意挪作他用</td></tr><tr><td>資料最小化</td><td>只蒐集完成目的所需的最少資料</td></tr><tr><td>告知與同意</td><td>讓當事人知道並同意資料如何被使用</td></tr><tr><td>當事人權利</td><td>查詢、更正、刪除、停止使用等權利</td></tr><tr><td>安全維護</td><td>採取適當技術與管理措施防止外洩</td></tr></tbody></table></div><div class="cards"><div><h4>台灣個人資料保護法</h4>規範個資的蒐集、處理與利用，特種個資（如病歷、基因）有更嚴格限制。</div><div><h4>歐盟 GDPR</h4>適用於處理歐盟居民資料的組織，罰則最高可達全球年營業額 4%；包含被遺忘權，以及對完全自動化決策的相關權利。</div><div><h4>歐盟 AI 法</h4>依風險分級規範 AI 系統，高風險系統須符合資料治理、紀錄、透明、人為監督等義務。</div></div><h3>隱私保護技術</h3><div class="scroll"><table><thead><tr><th>技術</th><th>做法</th><th>特性</th></tr></thead><tbody><tr><td>去識別化、假名化</td><td>移除或替換姓名、身分證號等直接識別欄位</td><td>假名化仍可能被還原，仍屬個資</td></tr><tr><td>匿名化</td><td>處理到無法再識別特定個人</td><td>做得到的話可不受個資法拘束，但很難徹底</td></tr><tr><td>K-匿名</td><td>每筆資料至少和 K−1 筆在準識別欄位上無法區分</td><td>防止用年齡、郵遞區號等組合認出個人</td></tr><tr><td>差分隱私</td><td>在資料或結果中加入經過設計的雜訊</td><td>數學上保證單一個人的有無幾乎不影響結果</td></tr><tr><td>聯邦學習</td><td>資料留在各端，只傳模型更新到中央彙整</td><td>醫院、手機等資料不出門的合作訓練</td></tr><tr><td>同態加密、安全多方計算</td><td>在加密狀態下運算</td><td>安全性高，但運算成本大</td></tr><tr><td>合成資料</td><td>用生成模型產生統計特性相似的假資料</td><td>可用於開發測試，但仍需檢查是否洩漏原始資料</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>只刪掉姓名不等於匿名：用「出生日期＋性別＋郵遞區號」的組合，常常就能認出特定個人。</div><h3>機器學習特有的資安威脅</h3><div class="scroll"><table><thead><tr><th>攻擊</th><th>發生在</th><th>說明</th><th>防禦</th></tr></thead><tbody><tr><td>資料投毒</td><td>訓練階段</td><td>在訓練資料中摻入惡意樣本或後門</td><td>資料來源控管、異常偵測</td></tr><tr><td>對抗樣本</td><td>推論階段</td><td>加入人眼看不出的微小擾動讓模型誤判</td><td>對抗訓練、輸入檢查</td></tr><tr><td>模型竊取</td><td>推論階段</td><td>大量查詢 API 來複製模型</td><td>流量限制、查詢監控</td></tr><tr><td>成員推論</td><td>推論階段</td><td>判斷某筆資料是否在訓練集中</td><td>差分隱私、減少過擬合</td></tr><tr><td>模型反演</td><td>推論階段</td><td>從模型輸出還原訓練資料特徵</td><td>限制輸出資訊、差分隱私</td></tr><tr><td>提示注入</td><td>LLM 應用</td><td>以惡意指令劫持模型行為</td><td>輸入輸出過濾、權限最小化</td></tr></tbody></table></div><h3>模型治理與合規文件</h3><div class="steps"><div><h4>資料治理</h4>資料來源、授權、品質、血緣紀錄。</div><div><h4>模型卡（Model Card）</h4>記錄用途、訓練資料、效能、限制與公平性評估。</div><div><h4>資料表（Datasheet）</h4>記錄資料集如何蒐集、組成與適用範圍。</div><div><h4>影響評估</h4>上線前評估對隱私與人權的影響（如 DPIA）。</div><div><h4>稽核與監控</h4>版本控管、決策紀錄、定期審查。</div></div><p>國際標準 <b>ISO/IEC 42001</b>（AI 管理系統）與 <b>ISO/IEC 27001</b>（資訊安全管理）常作為建立治理制度的參考。</p></div>
+<div class="keys"><h4>考點速記</h4><ul><li>個資原則：目的限制、最小化、告知同意、當事人權利、安全維護。</li><li>假名化仍是個資；真正匿名化很難。</li><li>K-匿名：每筆至少與 K−1 筆無法區分。</li><li>差分隱私加雜訊；聯邦學習資料不出門、只傳模型更新。</li><li>資料投毒在訓練期；對抗樣本在推論期。</li><li>模型卡記錄模型用途、效能、限制與公平性。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 多家醫院想合作訓練模型，但病歷不能離開各自醫院，最適合的技術是？</p><label><input type="radio" name="privacyq0">A. 集中上傳到雲端</label><label><input type="radio" name="privacyq0">B. 聯邦學習</label><label><input type="radio" name="privacyq0">C. 資料增強</label><label><input type="radio" name="privacyq0">D. K-means</label><div class="ex"><b>答案 B</b>　聯邦學習讓資料留在原地，只交換模型更新。</div></div><div class="q" data-a="1"><p>2. 在停車標誌上貼幾張小貼紙，讓自駕車模型誤判成限速標誌，屬於？</p><label><input type="radio" name="privacyq1">A. 資料投毒</label><label><input type="radio" name="privacyq1">B. 對抗樣本攻擊</label><label><input type="radio" name="privacyq1">C. 模型竊取</label><label><input type="radio" name="privacyq1">D. 成員推論</label><div class="ex"><b>答案 B</b>　在推論階段以微小擾動造成誤判，是對抗樣本攻擊。</div></div><div class="q" data-a="1"><p>3. 把姓名換成隨機代碼、但保留對照表的處理方式稱為？</p><label><input type="radio" name="privacyq2">A. 匿名化</label><label><input type="radio" name="privacyq2">B. 假名化</label><label><input type="radio" name="privacyq2">C. 差分隱私</label><label><input type="radio" name="privacyq2">D. 同態加密</label><div class="ex"><b>答案 B</b>　可透過對照表還原的是假名化，仍屬個人資料。</div></div><div class="q" data-a="0"><p>4. 記錄模型用途、訓練資料、效能與限制的文件稱為？</p><label><input type="radio" name="privacyq3">A. 模型卡</label><label><input type="radio" name="privacyq3">B. 混淆矩陣</label><label><input type="radio" name="privacyq3">C. 學習曲線</label><label><input type="radio" name="privacyq3">D. 資料字典</label><div class="ex"><b>答案 A</b>　模型卡（Model Card）用於透明說明模型的用途與限制。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#fair">下一章：演算法偏見與公平性</a></div>
+</div></section><section class="ch" id="fair"><div class="w">
+<div class="chhead"><div><div class="code">L23402・第 2 章</div><h2>演算法偏見與公平性</h2></div><span class="bk">對照課本 篇2 第12章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說出演算法偏見的主要來源</li><li>比較常見的公平性指標</li><li>選擇前處理、訓練中、後處理的緩解方法</li><li>用可解釋 AI 檢查模型決策</li></ul></div>
+<div class="body"><h3>偏見從哪裡來</h3><div class="scroll"><table><thead><tr><th>來源</th><th>說明</th><th>例子</th></tr></thead><tbody><tr><td>歷史偏見</td><td>資料反映了過去社會的不公平</td><td>過去招募以男性為主，模型學到偏好男性</td></tr><tr><td>代表性偏見</td><td>某些族群在資料中太少</td><td>人臉辨識對深膚色族群錯誤率較高</td></tr><tr><td>量測偏見</td><td>標籤或特徵的定義有偏差</td><td>用「醫療花費」代表「健康需求」，低估少數族群需求</td></tr><tr><td>代理變數</td><td>看似中立的欄位與敏感屬性高度相關</td><td>郵遞區號可能間接代表種族或收入</td></tr><tr><td>回饋迴圈</td><td>模型決策影響未來資料，強化偏見</td><td>警力集中巡邏的地區登錄更多案件</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b><b>直接刪除性別、種族欄位不能保證公平</b>，因為其他欄位可能是代理變數。</div><h3>公平性指標</h3><div class="scroll"><table><thead><tr><th>指標</th><th>要求</th><th>適合</th></tr></thead><tbody><tr><td>人口統計均等（Demographic Parity）</td><td>各群體獲得正面結果的比例相同</td><td>機會分配，如廣告投放</td></tr><tr><td>機會均等（Equal Opportunity）</td><td>各群體的真陽性率（召回率）相同</td><td>合格者應被同等錄取</td></tr><tr><td>均等化勝算（Equalized Odds）</td><td>各群體的真陽性率與偽陽性率都相同</td><td>信用、司法等高風險決策</td></tr><tr><td>預測同等（Predictive Parity）</td><td>各群體的精確率相同</td><td>預測為正的可信度一致</td></tr><tr><td>個體公平</td><td>相似的個體應得到相似的結果</td><td>個案層級判斷</td></tr></tbody></table></div><p>不同公平性指標在數學上常<b>無法同時滿足</b>（當各群體的基礎比率不同時），必須依情境和利害關係人討論，決定要優先哪一種。</p><p>常見的經驗法則「<b>五分之四規則</b>」：弱勢群體的錄取率若低於優勢群體的 80%，可能構成不利影響。</p><h3>偏見緩解方法</h3><div class="steps"><div><h4>前處理</h4>調整資料：重新抽樣、重新加權、補足少數群體資料、修正標籤。</div><div><h4>訓練中</h4>在損失函數加入公平性限制，或用對抗式去偏。</div><div><h4>後處理</h4>調整不同群體的決策門檻，讓指標達到平衡。</div></div><p>工具：IBM AI Fairness 360、Microsoft Fairlearn、Google What-If Tool 等，可用來計算公平性指標與比較緩解效果。</p><h3>可解釋 AI（XAI）</h3><div class="scroll"><table><thead><tr><th>方法</th><th>範圍</th><th>說明</th></tr></thead><tbody><tr><td>特徵重要度</td><td>全域</td><td>哪些特徵對整體預測影響最大</td></tr><tr><td>SHAP</td><td>全域與個別</td><td>以賽局理論的夏普利值計算每個特徵對單筆預測的貢獻</td></tr><tr><td>LIME</td><td>個別</td><td>在單筆資料附近用簡單模型近似，解釋這次預測</td></tr><tr><td>部分依賴圖（PDP）</td><td>全域</td><td>某特徵改變時預測平均如何變化</td></tr><tr><td>反事實解釋</td><td>個別</td><td>「收入再高 5 萬就會核准」這類說明</td></tr><tr><td>顯著圖（Saliency Map）</td><td>影像</td><td>標出影響判斷的像素區域</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>高風險決策（貸款、招募、醫療）常需要向當事人說明理由，可解釋性與公平性檢查應納入上線前的審查。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>偏見來源：歷史、代表性、量測、代理變數、回饋迴圈。</li><li>刪除敏感欄位不保證公平（代理變數）。</li><li>人口統計均等看正面結果比例；機會均等看真陽性率；均等化勝算看真陽性率與偽陽性率。</li><li>公平性指標常無法同時滿足。</li><li>五分之四規則：弱勢群體比率低於 80% 可能有不利影響。</li><li>緩解：前處理、訓練中、後處理。</li><li>SHAP 用夏普利值；LIME 用局部簡單模型近似。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 某招募模型已移除「性別」欄位，卻仍對女性不利，最可能的原因是？</p><label><input type="radio" name="fairq0">A. 模型過擬合</label><label><input type="radio" name="fairq0">B. 其他欄位成為性別的代理變數</label><label><input type="radio" name="fairq0">C. 學習率太高</label><label><input type="radio" name="fairq0">D. 測試集太小</label><div class="ex"><b>答案 B</b>　如社團、科系等欄位可能與性別高度相關，間接帶入偏見。</div></div><div class="q" data-a="1"><p>2. 要求各群體中「真正合格者被錄取的比例」相同，是哪一種公平性指標？</p><label><input type="radio" name="fairq1">A. 人口統計均等</label><label><input type="radio" name="fairq1">B. 機會均等</label><label><input type="radio" name="fairq1">C. 預測同等</label><label><input type="radio" name="fairq1">D. 個體公平</label><div class="ex"><b>答案 B</b>　機會均等要求各群體的真陽性率相同。</div></div><div class="q" data-a="1"><p>3. A 群錄取率 50%、B 群錄取率 30%，依五分之四規則判斷？</p><label><input type="radio" name="fairq2">A. 沒有問題</label><label><input type="radio" name="fairq2">B. B 群比率只有 A 群的 60%，可能有不利影響</label><label><input type="radio" name="fairq2">C. 需要更多資料才能計算</label><label><input type="radio" name="fairq2">D. 只看整體錄取率即可</label><div class="ex"><b>答案 B</b>　30÷50＝60%，低於 80% 門檻，可能構成不利影響。</div></div><div class="q" data-a="1"><p>4. 想解釋「為什麼這位申請人被拒絕貸款」，最適合的方法是？</p><label><input type="radio" name="fairq3">A. 混淆矩陣</label><label><input type="radio" name="fairq3">B. SHAP 或 LIME 的個別解釋</label><label><input type="radio" name="fairq3">C. K 折交叉驗證</label><label><input type="radio" name="fairq3">D. PCA</label><div class="ex"><b>答案 B</b>　SHAP 與 LIME 可以說明單筆預測中各特徵的貢獻。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L23401、L23402。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>全國法規資料庫，個人資料保護法。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021">law.moj.gov.tw</a></li><li>European Union, General Data Protection Regulation（Regulation (EU) 2016/679）。<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">EUR-Lex</a></li><li>Mitchell et al., 2019, Model Cards for Model Reporting。<a href="https://arxiv.org/abs/1810.03993">arXiv</a></li><li>Dwork & Roth, 2014, The Algorithmic Foundations of Differential Privacy。</li><li>Lundberg & Lee, 2017, A Unified Approach to Interpreting Model Predictions（SHAP）。<a href="https://arxiv.org/abs/1705.07874">arXiv</a></li><li>Ribeiro et al., 2016, “Why Should I Trust You?”（LIME）。<a href="https://arxiv.org/abs/1602.04938">arXiv</a></li><li>Fairlearn 文件。<a href="https://fairlearn.org/">fairlearn.org</a></li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

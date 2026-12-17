@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型分類矩陣</title>
+<meta name="claude:search" content="課程式學習頁：步驟播放器帶你讀懂互動矩陣、選型決策樹與八步流程，，學習 AI 模型可以依開放程度、定位層級、模態、推理能力、部署方式、架構等維度分類，並收錄 2026 年 6 月至 12 月發表的著名模型。另含企業導入時選擇模型的思考鏈、成本試算與有來源的實際案例。適合準備 iPAS AI 應用規劃師中級考試的讀書筆記與速查表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:28px 0 10px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 10px}
+h3{font:700 19px/1.35 "Noto Sans TC",sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+.lede{font-size:18px;max-width:64ch}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+select,input{font:16px "Noto Sans TC",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{font:600 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--teal);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+#mx{display:grid;gap:3px;background:var(--line);border:3px solid var(--line);border-radius:10px}
+#mx>div{background:var(--card);padding:10px;min-height:64px}
+#mx .hx{background:var(--teal);color:#fff;font-weight:700;font-size:14px;min-height:auto}
+#mx .hy{background:var(--claret);color:#fff;font-weight:700;font-size:14px}
+#mx .hy small,#mx .hx small{display:block;font-weight:400;opacity:.85;font-size:13px;line-height:1.35}
+#mx .corner{background:var(--ink);color:var(--bg);font-size:13px}
+.chip{display:inline-block;margin:2px;padding:4px 9px;border-radius:6px;font-size:13.5px;line-height:1.35;background:var(--tealbg);color:var(--ink);text-decoration:none;border:1px solid transparent}
+.chip:hover,.chip:focus-visible{border-color:var(--teal)}
+.chip.q{background:var(--warn)}
+.chip.e{border:1.5px dashed var(--mute)}
+.empty{color:var(--mute);font-size:13px}
+.legend{font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.mxwrap{overflow-x:auto}
+@media(max-width:700px){#mx{min-width:640px}}
+.dims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.dim{background:var(--card);border-radius:10px;padding:18px}
+.dim .n{font:800 13px "Libre Franklin";color:var(--claret)}
+.vals{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vals span{font-size:13.5px;padding:3px 9px;border-radius:6px;background:var(--clbg)}
+.tip{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.tip b{color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);border-radius:10px}
+th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+tr:target td{background:var(--warn)}
+.tag{font-size:12.5px;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.ok{background:var(--tealbg)}.sec{background:var(--clbg)}.uq{background:var(--warn)}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border-radius:10px;padding:16px 18px;border-top:5px solid var(--teal)}
+.step.post{border-top-color:var(--claret)}
+.step h3::before{counter-increment:s;content:"第 " counter(s) " 步　";color:var(--claret);font-size:14px}
+.step ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
+.step .out{font-size:13.5px;margin-top:8px;color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0;font-weight:700}
+.flow span{background:var(--teal);color:#fff;padding:6px 12px;border-radius:6px;font-size:15px}
+.flow span.p{background:var(--claret)}
+.flow em{font-style:normal;color:var(--mute)}
+.pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.pat>div{background:var(--card);border-radius:10px;padding:18px}
+.pat .if{font-weight:700;color:var(--claret);font-size:15px}
+.case{background:var(--card);border-radius:10px;padding:18px;margin-bottom:14px}
+.case .meta{font-size:13.5px;color:var(--mute)}
+.case dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:15px}
+.case dt{font-weight:700;color:var(--teal)}.case dd{margin:0}
+.calc{background:var(--card);border-radius:10px;padding:18px;margin-top:20px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar .t{height:18px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--teal)}
+.bar b{text-align:end;font-variant-numeric:tabular-nums}
+.note{font-size:13.5px;color:var(--mute)}
+.warnbox{background:var(--warn);border-radius:10px;padding:14px 18px;font-size:15px;margin:16px 0}
+.src{font-size:14px;columns:2 320px;padding-inline-start:20px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.tree{background:var(--card);border-radius:10px;padding:18px;margin-top:20px}
+.tree details{margin:6px 0 6px 6px;padding-inline-start:14px;border-inline-start:3px solid var(--line)}
+.tree summary{cursor:pointer;padding:8px 12px;border-radius:8px;font-weight:600;min-height:44px;display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";color:var(--teal);transition:transform .15s}
+.tree details[open]>summary::before{transform:rotate(90deg)}
+.tree summary:hover{background:var(--tealbg)}
+.tree .a{flex:0 0 auto;max-width:45%;font-size:13px;line-height:1.35;font-weight:700;color:#fff;background:var(--teal);padding:3px 8px;border-radius:5px;overflow-wrap:anywhere}
+.tree .qq{color:var(--claret)}
+.tree .leaf{margin:6px 0 10px 20px;padding:12px 14px;background:var(--tealbg);border-radius:8px;font-size:15px}
+.tree .leaf b{display:block;margin-bottom:2px}
+.tree .leaf .ex{font-size:13.5px;color:var(--mute);margin-top:4px}
+.tree .tb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tree .tb button{background:var(--card);color:var(--teal);border:1px solid var(--teal)}
+.chk{margin-top:14px;padding:12px 14px;background:var(--warn);border-radius:8px;font-size:15px}
+.chk ul{margin:4px 0 0;padding-inline-start:20px}
+@media(prefers-reduced-motion:reduce){.tree summary::before,.smx>div,.sflow .st{transition:none}}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.player{padding-top:8px;padding-bottom:40px}
+.lh .lmo{font-size:14px;color:var(--mute);font-weight:600}
+.lh h1{margin:6px 0 6px}
+.lh .meta{font-size:14px;color:var(--mute);margin-bottom:6px}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.ltabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.ltabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:360px}
+.cap{margin-top:12px;background:var(--ink);color:var(--bg);border-radius:10px;padding:14px 16px;font-size:16px;min-height:5.5em}
+.cap b{display:block;font-size:17px;margin-bottom:2px}
+.pctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pctl button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pctl button.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0}
+.slist{list-style:none;margin:0;padding:0;counter-reset:k;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.slist li button{all:unset;box-sizing:border-box;display:flex;gap:10px;width:100%;padding:11px 14px;min-height:44px;cursor:pointer;font-size:15px;border-bottom:1px solid var(--line)}
+.slist li:last-child button{border-bottom:0}
+.slist li button::before{counter-increment:k;content:counter(k);flex:none;width:24px;height:24px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700}
+.slist li button[aria-current=step]{background:var(--tealbg);font-weight:700}
+.slist li button[aria-current=step]::before{background:var(--teal);color:#fff}
+.slist li button.done::before{background:var(--ink);color:var(--bg)}
+.slist li button:focus-visible{outline:3px solid var(--claret);outline-offset:-3px}
+.hl{outline:3px solid var(--claret);outline-offset:-3px;position:relative;z-index:1}
+#mx>div.dim0,.smx>div.dim0{opacity:.35}
+.smx{display:grid;gap:3px;background:var(--line);border:3px solid var(--line);border-radius:10px;font-size:13px}
+.smx>div{background:var(--card);padding:6px;min-height:44px;transition:opacity .3s}
+.smx .hx{background:var(--teal);color:#fff;font-weight:700}.smx .hy{background:var(--claret);color:#fff;font-weight:700}.smx .corner{background:var(--ink);color:var(--bg)}
+.smx .chip{font-size:12.5px;padding:2px 6px}
+.sflow{display:grid;gap:8px}
+.sflow .st{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--bg);opacity:.45;transition:opacity .3s}
+.sflow .st.on{opacity:1;background:var(--tealbg);outline:2px solid var(--teal)}
+.sflow .st.past{opacity:.8}
+.sflow .st b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px}
+.sflow .st.post b{background:var(--claret)}
+.sflow ul{margin:4px 0 0;padding-inline-start:18px;font-size:14.5px}
+.stage .tree{margin:0;padding:6px;background:none}
+.tree details.on>summary{background:var(--tealbg);outline:2px solid var(--teal)}
+.tree .leaf.on{outline:2px solid var(--claret)}
+.outline{display:grid;gap:14px}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 28px;padding:20px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.mod{grid-template-columns:minmax(0,1fr)}}
+.mod h3{font-size:22px}
+.mod h3 span{color:var(--teal)}
+.mod ol{margin:0;padding:0;list-style:none}
+.mod li a,.mod li button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;min-height:44px;border-radius:8px;font-size:15.5px;color:var(--ink)}
+.mod li a:hover,.mod li button:hover,.mod li a:focus-visible,.mod li button:focus-visible{background:var(--card)}
+.mod li a:focus-visible,.mod li button:focus-visible{outline:3px solid var(--claret)}
+.mod li .k{flex:none;color:var(--mute);font-size:13px;white-space:nowrap}
+.mod li .play{color:var(--teal);font-weight:700}
+h2 .n{color:var(--teal)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.how>div{background:var(--card);border-radius:12px;padding:18px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;font-size:17px}
+.faq p{color:var(--ink)}
+footer{padding:30px 0 50px;font-size:13.5px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,1fr) 6em}.bar .t{grid-column:1/-1;order:3}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#top">模型分類矩陣</a><nav class="lk" aria-label="主要"><a href="#top">課程</a><a href="#curriculum">課程大綱</a><a href="#faq">常見問題</a><a href="#sources">來源</a></nav></header>
+
+<main>
+<div class="w player" id="top">
+<div class="lh"><div class="lmo" id="lmod"></div><h1 id="ltitle"></h1><div class="meta" id="lmeta"></div><p class="lede" id="ldesc"></p><a href="#curriculum">課程大綱 ↓</a></div>
+<div class="ltabs" id="ltabs" role="group" aria-label="選擇課程"></div>
+<div class="pgrid">
+<div><div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap"></div>
+<div class="prog"><i id="pbar"></i></div>
+<div class="pctl"><button type="button" id="pprev">上一步</button><button type="button" id="preplay">重播</button><button type="button" id="ppause">暫停</button><button type="button" class="pri" id="pnext">下一步</button></div>
+</div>
+<ol class="slist" id="slist" aria-label="步驟"></ol>
+</div>
+</div>
+
+<section id="curriculum"><div class="w">
+<h2>課程大綱</h2>
+<p id="osum" class="note"></p>
+<div class="outline" id="outline"></div>
+</div></section>
+
+<section id="matrix"><div class="w">
+<h2><span class="n">01.</span> 互動分類矩陣</h2>
+<p>分類維度彼此獨立：同一個模型可以同時是「閉源、前沿旗艦、多模態、可調推理、MoE」。換兩條軸就能看到模型落在哪一格，點模型名稱可跳到它的詳細資料與查證狀態。</p>
+<div class="ctl">
+<label>橫軸（欄）<select id="ax"></select></label>
+<label>縱軸（列）<select id="ay"></select></label>
+<label>時間範圍<select id="rg"><option value="new">近半年（2026/6–12）</option><option value="mid">近 18 個月（2025/6 起）</option><option value="old" selected>全部（含 Llama 4 等經典）</option></select></label>
+<button id="swap" type="button">交換兩軸</button>
+</div>
+<p class="legend"><i style="background:var(--tealbg)"></i>主要屬性有來源支持　<i style="background:var(--warn)"></i>有屬性標為「未確認」　<i style="border:2px dashed var(--mute)"></i>虛線框為 2026/6 以前發布、仍是主流的模型</p>
+<div class="mxwrap"><div id="mx" role="table" aria-label="模型分類矩陣"></div></div>
+<p class="note" style="margin-top:10px">收錄原則：主體是 2026/6–2026/12 間發表或正式上市的模型；另收 12 個較早發布、但考試與企業實務仍常提到的模型（如 Llama 4、gpt-oss、Gemma 4、Qwen3.5），以虛線框區分，可用「時間範圍」切換。家族型號合併為一筆。資料多來自科技媒體與發布彙整網站，屬次級來源，已逐筆標記。</p>
+</div></section>
+
+<section id="dims"><div class="w">
+<h2><span class="n">01.</span> 十個分類維度：考試會問的「怎麼分」</h2>
+<p>前六個維度可直接拿來當上方矩陣的軸；後四個偏概念，常見於 iPAS 中級「AI 技術應用與系統部署」與「生成式 AI 導入評估」類題目。</p>
+<div class="dims" id="dimlist"></div>
+</div></section>
+
+<section id="models"><div class="w">
+<h2><span class="n">02.</span> 模型清單（主體 2026/6–12，附較早主流模型）</h2>
+<p>「查證」欄說明可信度：<span class="tag ok">一手／權威</span> 來自官方部落格或主要媒體；<span class="tag sec">次級來源</span> 來自發布彙整網站，大致可信但細節可能有誤；<span class="tag uq">部分未確認</span> 表示來源互相矛盾或缺少資料。</p>
+<input id="q" type="search" placeholder="搜尋模型、廠商或屬性，例如：開放權重、語音、MoE" aria-label="搜尋模型" style="width:100%;margin-bottom:12px">
+<table class="stack" id="tbl"><thead><tr><th>模型</th><th>廠商・日期・時期</th><th>主要分類</th><th>重點</th><th>查證</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section id="chain"><div class="w">
+<h2><span class="n">03.</span> 商業導入的選型思考鏈：先問需求，最後才挑模型</h2>
+<p>選模型不是看排行榜挑第一名。下方先看八步流程，再用可摺疊的決策樹走一遍判斷。實務上，前三步會把候選名單縮到兩三個，第四步才比較；選定後還有四個「後續動作」決定專案能不能活下來。</p>
+<div class="flow"><span>需求</span><em>→</em><span>限制</span><em>→</em><span>候選評估</span><em>→</em><span>選型決策</span><em>→</em><span class="p">PoC</span><em>→</em><span class="p">評測</span><em>→</em><span class="p">部署</span><em>→</em><span class="p">監控與迭代</span></div>
+<div class="chain" id="steps"></div>
+
+<div class="tree" id="tree">
+<h3>決策樹：一路回答問題，找到該考慮的模型類別</h3>
+<p class="note">點每個問題展開答案分支。這是常見的判斷順序，不是唯一解；硬限制（資料、法規）先問，因為它會直接刪掉整類模型。</p>
+<div class="tb"><button type="button" id="topen">全部展開</button><button type="button" id="tclose">全部收合</button></div>
+<div id="tw"></div>
+<div class="chk"><b>不論走到哪片葉子，上線前都要檢查：</b><ul><li>有沒有自家資料做的評測集，換模型時能重跑（Morgan Stanley 案例）</li><li>面對客戶的流程有沒有轉真人的出口（Klarna 案例）</li><li>有沒有抽象層或 API 閘道，模型退役或調價時能換掉</li></ul></div>
+</div>
+
+<div class="calc" id="calc">
+<h3>成本試算：同一份工作量，換模型差多少</h3>
+<p class="note">以發布時的 API 牌價（美元／百萬 token，次級來源整理，可能已調價）估算每月費用，只算 token，不含快取折扣、批次折扣與人力。</p>
+<div class="ctl">
+<label>每月請求數<input id="cr" type="number" inputmode="numeric" min="0" value="300000"></label>
+<label>每次輸入 token<input id="ci" type="number" inputmode="numeric" min="0" value="2000"></label>
+<label>每次輸出 token<input id="co" type="number" inputmode="numeric" min="0" value="500"></label>
+</div>
+<div id="bars"></div>
+</div>
+</div></section>
+
+<section id="patterns"><div class="w">
+<h2><span class="n">03.</span> 五種常見選型路徑：情境決定答案</h2>
+<p>把思考鏈套到真實情境，常會收斂成以下幾種組合。考題常給情境描述，要你選最合適的方案，可用「如果…就…」來記。</p>
+<div class="pat" id="pats"></div>
+</div></section>
+
+<section id="cases"><div class="w">
+<h2><span class="n">04.</span> 企業案例：做對的、做錯再修正的、還沒說清楚的</h2>
+<div class="warnbox">誠實標記：多數企業不會公開「用了哪個模型、為什麼不選別的」。以下每則都註明來源，來源沒說的地方直接寫「未揭露」，不做推測。</div>
+<div id="caselist"></div>
+</div></section>
+
+<section id="study"><div class="w">
+<h2>怎麼用這頁準備考試</h2>
+<div class="how">
+<div><h3>先看課程，再查細節</h3><p>先把上方三堂課各播一次，建立「分類維度、決策樹、八步流程」的整體圖像。遇到不熟的名詞，再從課程大綱跳到對應的段落或模型資料。</p></div>
+<div><h3>用情境題自我測驗</h3><p>考題常給一段企業情境。練習時先遮住答案，用決策樹自己走一遍：先問資料能不能外送，再問模態、內部知識、錯誤代價與流量，最後說出建議的模型類別和理由。</p></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="w faq">
+<h2>常見問題</h2>
+<div id="faqlist"></div>
+</div></section>
+
+<section id="sources"><div class="w">
+<h2>來源</h2>
+<ol class="src" id="srclist"></ol>
+</div></section>
+
+</main>
+<footer class="w">整理日期：2026 年 12 月 15 日。模型資訊變化快，考前請以官方模型卡與 iPAS 官方簡章為準。</footer>
+
+<script>
+{
+const S=[
+['LLM Gateway：2026 模型時間軸（6–8 月）','https://llmgateway.io/timeline/2026'],
+['Victor Grosser：AI Models in July–October 2026 回顧','https://victorgrosser.nl/blog/ai-models-july-october-2026-recap/'],
+['TecAdmin：November 2026 AI Model Releases','https://tecadmin.net/november-2026-ai-model-releases/'],
+['Clone Systems：New AI Models (December 2026)','https://www.clone-systems.com/blog/new-ai-models-december-2026'],
+['The Batch（DeepLearning.AI）：Carbon, Hydrogen, Neon, Oh My!','https://www.deeplearning.ai/the-batch/carbon-hydrogen-neon-oh-my/'],
+['Google 官方部落格：Gemini 4 Argon','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/?hl=en'],
+['TechCrunch：Reflection debuts Beam（2026/10/05）','https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/'],
+['Wrivio：Open Weights Scoreboard, October 2026','https://wrivio.com/blog/open-weights-scoreboard-october-2026'],
+['NYU Shanghai RITS：DeepSeek Releases V4','https://rits.shanghai.nyu.edu/ai/deepseek-releases-v4-open-source-1-6t-moe-with-1m-context'],
+['Mean CEO：New AI Model Releases News（2026/12）','https://blog.mean.ceo/new-ai-model-releases-news-december-2026/'],
+['OpenAI 客戶故事：Morgan Stanley','https://openai.com/index/morgan-stanley/'],
+['Tech.co：Klarna Reverses AI Customer Service Overhaul（2025/05）','https://tech.co/news/klarna-reverses-ai-overhaul'],
+['Fierce Network：Sovereignty drives Orange Business to open-weight AI（2026/09/14）','https://www.fierce-network.com/cloud/sovereignty-drives-orange-business-open-weight-ai'],
+['NYU Shanghai RITS：US Companies Turn to Open Models as AI Bills Climb（2026/09/28）','https://rits.shanghai.nyu.edu/ai/us-companies-turn-to-open-models-as-ai-bills-climb/'],
+['天下雜誌：台灣企業 AI 導入報導（2026/11/24）','https://www.cw.com.tw/ai/article/5143822'],
+['科技新報：國科會展示 TAIWAN AI RAP 與 TAIDE 應用成果（2025/11/12）','https://technews.tw/2025/11/12/presentation-of-taiwan-ai-rap-and-taide-achievements/'],
+['Wikipedia：Llama (language model)','https://en.wikipedia.org/wiki/Llama_(language_model)'],
+['StartupHub：Zuckerberg\'s Dual-Track AI: Llama 5 Open, Muse Spark Closed（2026/6/5）','https://www.startuphub.ai/ai-news/ai-figures/2026/figure-mark-zuckerberg-dual-track-open-closed-2026-06-05'],
+['Coursiv：Llama 5 Release Date（2026/9/1，稱 Meta 未宣布 Llama 5）','https://coursiv.io/blog/llama-5-release-date/'],
+['NYU Shanghai RITS：Google Releases Gemma 4 under Apache 2.0','https://rits.shanghai.nyu.edu/ai/google-releases-gemma-4-frontier-open-models-under-apache-2-0/'],
+['The Batch：Qwen3.5 open-weights MoE family','https://www.deeplearning.ai/the-batch/alibabas-latest-flagship-models-are-open-weights-moe-performers-in-sizes-from-less-than-1b-parameters'],
+['The Register：OpenAI launches gpt-oss（2025/8/5）','https://www.theregister.com/2025/08/05/openai_open_gpt/'],
+['The Register：Mistral 3 Apache-licensed models（2025/12/2）','https://www.theregister.com/2025/12/02/mistral_3/'],
+['Whizi：AI Model Release Timeline 2022–2026','https://whizi.io/resources/ai-model-timeline/'],
+['NYU Shanghai RITS：Muse Spark launches as open-weight plans continue（2026/4）','https://rits.shanghai.nyu.edu/ai/meta-hasnt-given-up-on-open-source-muse-spark-launches-as-open-weight-plans-continue'],
+['The New Stack：Meta abandons Llama for proprietary Muse Spark（2026/4/30）','https://thenewstack.io/meta-abandons-llama-spark/'],
+['The Batch：Models Built to Do One Thing Well（Jev，2026/9/25）','https://www.deeplearning.ai/the-batch/models-built-to-do-one-thing-well'],
+['Sanity Glossary：Jev (TypeSafe AI model)','https://www.sanity.io/glossary/jev-typesafe-ai-model'],
+['Gizmodo Japan：Jev 1.14 發表（2026/10/14）','https://www.gizmodo.jp/article/2610-jev-1-14-release/']
+];
+const sr=a=>a.map(i=>`<a href="#src${i}">[${i}]</a>`).join('');
+
+/* 屬性字典：每個維度的值與說明 */
+const D={
+open:{n:'開放程度',v:{closed:['閉源 API','只能透過雲端 API 使用'],gated:['限定開放','只給審核過的組織'],open:['開放權重','可下載權重自行部署'],unk:['未確認','來源未說明']}},
+tier:{n:'定位層級',v:{front:['前沿旗艦','能力最強、最貴'],mid:['中階主力','品質與成本平衡'],lite:['輕量快速','低延遲、低單價'],spec:['專用領域','資安、醫療、程式等']}},
+modal:{n:'輸出模態',v:{text:['文字（可含圖片輸入）','LLM / VLM'],multi:['原生多模態輸入','文字圖音影 PDF'],image:['影像生成','文生圖、修圖'],video:['影片生成','文生影片'],voice:['語音','語音辨識、合成、即時對話'],world:['世界模型','物理模擬、機器人'],judge:['判別輸出','只回答選項、分數、是非']}},
+reason:{n:'推理能力',v:{adj:['可調思考強度','low/high 等檔位'],yes:['內建推理','固定會思考'],no:['非推理','直接回答或非語言模型'],unk:['未確認','來源未說明']}},
+deploy:{n:'部署方式',v:{api:['雲端 API','廠商託管'],self:['可自建／地端','私有雲、本地機房'],edge:['邊緣裝置','手機、筆電']}},
+region:{n:'來源地區',v:{us:['美國','—'],cn:['中國','—'],eu:['歐洲','—'],other:['其他','印度等']}}
+};
+const AX=['open','tier','modal','reason','deploy','region'];
+
+/* 模型資料：c = 查證等級 ok/sec/uq；u = 標為未確認的欄位 */
+const M=[
+['sonnet5','Claude Sonnet 5','Anthropic','2026/6–7（來源不一）','closed','mid','text','adj','api','us','發表後成為 Free 與 Pro 方案預設模型。日期：一來源列 6 月，另一來源列 7/1。','uq',[1,2]],
+['opus5','Claude Opus 5','Anthropic','2026/7 下旬','closed','front','text','adj','api','us','牌價 $5/$25，能力接近 Fable 5、價格約一半。','sec',[1,2]],
+['opus55','Claude Opus 5.5','Anthropic','2026/9/23','closed','front','text','adj','api','us','Opus 牌價降為 $4/$20。','sec',[2]],
+['sonnet55','Claude Sonnet 5.5','Anthropic','2026/9/29','closed','mid','text','adj','api','us','來源僅列發表日，未提供細節。','sec',[2]],
+['haiku55','Claude Haiku 5.5','Anthropic','日期未確認','closed','lite','text','unk','api','us','來源列牌價 $0.10/$0.50（10 萬 token 以下提示），發表日未確認。','uq',[3]],
+['fable52','Claude Fable 5.2','Anthropic','2026/11/9','closed','front','text','adj','api','us','文字與圖片輸入、文字輸出；自適應思考常開；100 萬 token 脈絡。前一版 Fable 5.1 於 9/2 推出，快取讀取便宜 75%。','sec',[2,3]],
+['mythos52','Claude Mythos 5.2','Anthropic','2026/11/9','gated','front','text','adj','api','us','與 Fable 5.2 同規格，但只開放給經驗證的組織。','sec',[3]],
+['gpt56','GPT-5.6 Sol／Terra／Luna','OpenAI','2026/7/9','closed','mid','text','unk','api','us','同一代分三檔：Sol $5/$30、Terra $2.50/$15、Luna $1/$6。是「同家族分大中小」的典型例子。','sec',[2]],
+['gptlive','GPT-Live','OpenAI','2026/7/9','closed','spec','voice','no','api','us','全雙工語音模型（可同時聽與說）；11/19 推出 GPT-Live-1.1。','sec',[2,4]],
+['gpt6astra','GPT-6 Astra','OpenAI','2026/9/4','closed','front','text','unk','api','us','以電腦操作（computer use）為核心設計；官方宣稱的 FrontierMath、ARC-AGI-3 分數未經獨立驗證。','uq',[2]],
+['gpt62','GPT-6.2 Astra／Sol','OpenAI','2026/11/17','closed','front','text','adj','api','us','推理檔位 low 到 max 共五級，約 105 萬 token 脈絡。Astra 主打高難度推理與程式，Sol 主打日常程式與代理流程。前代 GPT-6.1 Sol（9/30）牌價 $2/$10。','sec',[2,3,4]],
+['gpt6cyber','GPT-6 Cyber','OpenAI','2026/11/5','gated','spec','text','unk','api','us','資安專用：調查漏洞、在授權環境重現並驗證修補；需加入審核計畫。','sec',[4]],
+['gpthealth','gpt-6.2 healthcare 設定','OpenAI','2026/11/24','closed','spec','text','adj','api','us','醫療問答的領域設定，搜尋時使用專門的醫學來源索引。','sec',[4]],
+['gptimage','GPT-Image-2.6','OpenAI','2026/11/4','closed','spec','image','no','api','us','影像生成與編輯，可輸出 SVG 與動態 GIF。','sec',[4]],
+['g4argon','Gemini 4 Argon','Google','2026/9–10（來源不一）','closed','front','multi','unk','api','us','Google 稱為新一代前沿模型；輸出上限 100 萬 token；先開放給資安防禦者。The Batch 列 9 月，另一來源列 10/1。','uq',[2,5,6]],
+['g4carbon','Gemini 4 Carbon','Google','2026/11/10','closed','front','multi','adj','api','us','Gemini 4 家族的大模型，輸入可含文字、圖、音、影、PDF。','ok',[3,5]],
+['g4neon','Gemini 4 Neon','Google','2026/11/18','closed','mid','multi','adj','api','us','品質接近 Carbon、速度居中，$3/$15。','ok',[5]],
+['g4hydrogen','Gemini 4 Hydrogen','Google','2026/11/12','closed','lite','multi','adj','api','us','快又便宜，$1.50/$7.50，每秒約 173 token；在 Orchestrator 模式中擔任「執行者」。','ok',[5]],
+['g3flash','Gemini 3.6／3.7／3.8 Flash','Google','2026/7/22、8/14、9/2–3','closed','lite','multi','unk','api','us','約每月一版的輕量款；3.7 Flash $0.75/$3.75。另有資安調校版 Flash Cyber。','sec',[2]],
+['musespark','Meta Muse Spark 1.1','Meta','2026/7/9','closed','mid','text','unk','api','us','Meta 第一個付費模型，$1.25/$4.25。','sec',[2]],
+['glimmer','Meta Muse Glimmer 30B','Meta','2026/8 或 10（來源不一）','open','lite','text','unk','self','us','300 億參數代理型模型，Apache 2.0 授權。','uq',[2,8]],
+['grok46','Grok 4.5／4.6','xAI','2026/7/9、8/13','closed','front','text','unk','api','us','Grok 4.6 牌價 $2/$6；Grok 4.5 發表時沒有系統卡或評測表。','uq',[2]],
+['dsv4pro','DeepSeek V4-Pro','DeepSeek','2026/8/14 正式上市','open','front','text','unk','self','cn','MoE：1.6 兆總參數、每 token 啟用 490 億；100 萬 token 脈絡。權重 4 月已釋出，彙整網站稱 MIT 授權。','sec',[2,8,9]],
+['dsv41','DeepSeek V4.1-Flash','DeepSeek','2026/9/10','open','lite','text','unk','self','cn','MoE，KV 快取記憶體需求降為前代四分之一。參數量兩個來源互相矛盾（5520 億 vs V4-Flash 的 2840 億），未確認。','uq',[2,8,9]],
+['qwen4max','Qwen4-Max','阿里巴巴','2026/11/16','closed','front','text','unk','api','cn','MoE：2.4 兆總參數、啟用 710 億；100 萬 token。截至報導時未釋出權重。','sec',[3]],
+['qwen38','Qwen3.8 系列','阿里巴巴','2026/8','open','mid','text','unk','self','cn','來源列為開放權重發布，但未提供規格。','uq',[1,2]],
+['qwenmedia','Qwen Image 3.0／Qwen-Audio-3.0-TTS','阿里巴巴','2026/7–8','unk','spec','image','no','api','cn','影像生成與語音合成，同一廠商在不同模態各有專用模型。開放狀態未確認。','uq',[1]],
+['kimi','Kimi K3／K3.1 Pro','Moonshot AI','2026/7、2026/11','open','front','text','unk','self','cn','K3.1 Pro 被列為某排行榜上最高分的開放權重模型，100 萬 token。K3（7 月）的開放狀態未確認。','uq',[1,4]],
+['glm53','GLM-5.3-Flash','智譜 Z.AI','2026/8','open','lite','text','unk','self','cn','來源列為開放權重，細節未提供。','uq',[2,4]],
+['beam','Reflection Beam 1.0','Reflection AI','2026/10','open','front','text','unk','self','us','純文字 MoE：5010 億總參數、啟用 230 億；100 萬 token。主打企業與主權 AI，可用自家資料再訓練。授權未公布。','ok',[7,8]],
+['kolibri','Aleph Alpha Kolibri','Aleph Alpha','2026/10/3–5','open','lite','text','unk','self','eu','德英雙語，約 780 億總參數、啟用約 35 億，Apache 2.0，設計給地端部署。','sec',[2,8]],
+['mistrall4','Mistral Large 4','Mistral','2026/10 前後','unk','front','text','unk','api','eu','已有 API；開放權重「據報」承諾 10 月底釋出，授權未公布，是否兌現未確認。','uq',[8]],
+['maicode2','MAI Code 2','Microsoft','2026/11/17','unk','spec','text','unk','api','us','程式專用模型；開放狀態與規格未確認。','uq',[10]],
+['sarvam','Sarvam-105B','Sarvam','2026/11/22','open','mid','text','unk','self','other','印度的開放權重模型，名稱暗示約 1050 億參數但來源未確認。','uq',[10]],
+['nemotron','NVIDIA Nemotron 3 Ultra 550B','NVIDIA','2026/6','unk','front','text','unk','self','us','5500 億參數大型語言模型；開放狀態未確認（Nemotron 系列過去多為開放權重）。','uq',[1]],
+['cosmos3','NVIDIA Cosmos 3 Super Reasoner','NVIDIA','2026/6','unk','spec','world','yes','self','us','物理 AI／世界模型類，用於機器人與自駕的模擬與推理；細節未確認。','uq',[1]],
+['seedance','Seedance 2.5','字節跳動','2026/8','closed','spec','video','no','api','cn','影片生成模型；同月另有 Seed 2.1 Turbo（8/10）。','uq',[1]],
+['jev','Jev（1.13／1.14）','TypeSafe AI','2026/9/15；1.14 於 10/14','closed','spec','judge','no','api','us','判別式而非生成式：不產生任何文字，只回答程式中定義好的問題，輸出是選項（附機率）、0 到 10 的分數，或是非機率。用途是給軟體流程做判斷，例如分流、審核、評分。非自迴歸的 Transformer，參數未公開；輸入每百萬 token $0.042、輸出免費，延遲 70 到 500 毫秒（皆為廠商自報）。1.14 實驗性加入圖片輸入與物件框選（Box）。僅託管、需排隊申請。','sec',[27,28,29]],
+['grokstt','Grok STT 1.0','xAI','2026/7','closed','spec','voice','no','api','us','語音轉文字模型。','uq',[1]]
+];
+const O=[
+['llama4','Llama 4 Scout／Maverick','Meta','2025/4/5','open','mid','text','no','self','us','MoE、圖文輸入：Scout 總參數 1090 億（啟用 170 億、1000 萬 token 脈絡），Maverick 4000 億（啟用 170 億）。Llama 社群授權可商用但有限制（月活超過 7 億須另取授權），OSI 認為不算開源。目前最新、確定已發布的 Llama。','ok',[17],'old'],
+['llama5','Llama 5（是否發布未確認）','Meta','2026/4/8？','open','front','text','unk','self','us','一個來源稱與 Muse Spark 同日以開放權重發布；但 Wikipedia 與另一篇 2026/9 的文章都說 Meta 未宣布 Llama 5。來源互相矛盾，請勿當作考試事實。','uq',[18,19,17],'mid'],
+['musespark0','Meta Muse Spark','Meta','2026/4/8','closed','front','text','unk','api','us','取代 Llama 成為 Meta AI 的主力，是 Meta 第一個閉源模型；不可下載權重。Meta 表示既有 Llama 會繼續開放，並希望未來開源部分 Muse 版本。','ok',[25,26],'mid'],
+['gemma4','Gemma 4','Google','2026/4/2','open','lite','multi','unk','edge','us','Apache 2.0。四個尺寸：E2B、E4B（可在手機等邊緣裝置執行，支援音訊輸入）、26B A4B（MoE）、31B Dense；全系列支援圖片輸入。也是下一代 Gemini Nano 的基礎。','ok',[20],'mid'],
+['qwen35','Qwen3.5 系列','阿里巴巴','2026/2–3','open','front','multi','unk','self','cn','Apache 2.0，從 0.8B 到 397B-A17B（MoE）共八個開放權重模型，文字、圖片、影片輸入。Plus、Flash 兩款僅託管、不開放。','ok',[21],'mid'],
+['dsv4','DeepSeek V4（初版）','DeepSeek','2026/4/24','open','front','text','unk','self','cn','V4-Pro 1.6 兆／啟用 490 億、V4-Flash 2840 億／啟用 130 億，100 萬 token 脈絡；8 月 V4-Pro 正式上市。','sec',[9,24],'mid'],
+['gptoss','gpt-oss-120b／20b','OpenAI','2025/8/5','open','mid','text','adj','self','us','OpenAI 自 GPT-2 以來首個開放權重模型，Apache 2.0。MoE，推理強度可設 low/medium/high；120b 單張 80GB H100 可跑，20b 只要 16GB 顯示記憶體。','ok',[22],'mid'],
+['mistral3','Mistral 3 系列（含 Ministral 3）','Mistral','2025/12/2','open','lite','text','unk','self','eu','Apache 2.0；小模型有 3B、8B、14B 三種尺寸，各有基礎、指令與推理版本。Mistral Large 3 的參數與模態此來源未說明。','sec',[23],'mid'],
+['kimik2','Kimi K2','Moonshot AI','2025/7/11','open','front','text','unk','self','cn','兆級參數的開放權重模型，帶動 2025 下半年中國開放模型熱潮。','sec',[24],'mid'],
+['gpt5','GPT-5／5.5','OpenAI','2025/8/7、2026/4/23','closed','front','text','adj','api','us','GPT-5.5 已於 2026/10/14 退役，是「模型會下架、要保留換模型彈性」的實例。','sec',[2,24],'mid'],
+['gemini3','Gemini 3 Pro／3.1 Pro','Google','2025/11/18、2026/2/19','closed','front','multi','adj','api','us','Gemini 4 之前的旗艦。','sec',[24],'mid'],
+['claude4','Claude Opus 4.5／4.7','Anthropic','2025/11/24、2026/4/16','closed','front','text','adj','api','us','Claude 5 之前的旗艦；之後還有 Opus 4.8（2026/5/28）。','sec',[24],'mid']
+];
+M.forEach(m=>m.push('new'));M.push(...O);
+const ERA={new:['近半年新發布','2026/6–12'],mid:['較早但仍是主流','2025/6–2026/5'],old:['經典參考','2025/5 以前']};
+const byId=Object.fromEntries(M.map(m=>[m[0],m]));
+const F={open:4,tier:5,modal:6,reason:7,deploy:8,region:9};
+
+/* 未確認欄位標示 */
+const isQ=m=>m[11]==='uq';
+
+/* --- 矩陣 --- */
+const ax=document.getElementById('ax'),ay=document.getElementById('ay'),mx=document.getElementById('mx');
+const opts=AX.map(k=>`<option value="${k}">${D[k].n}</option>`).join('');
+ax.innerHTML=opts;ay.innerHTML=opts;ax.value='open';ay.value='tier';
+let saved;try{saved=JSON.parse(localStorage.getItem('mxaxes')||'null')}catch(e){}
+if(saved&&D[saved[0]]&&D[saved[1]]&&saved[0]!==saved[1]){ax.value=saved[0];ay.value=saved[1]}
+const rg=document.getElementById('rg');const RO=['new','mid','old'];const inR=m=>RO.indexOf(m[13])<=RO.indexOf(rg.value);
+function mxHTML(xk,yk,r,hl,small){
+ const X=D[xk],Y=D[yk],xs=Object.keys(X.v),ys=Object.keys(Y.v),ok=m=>RO.indexOf(m[13])<=RO.indexOf(r);
+ const dim=(x,y)=>hl&&((hl.c&&hl.c!==x)||(hl.r&&hl.r!==y))?' class="dim0"':(hl&&(hl.c||hl.r)?' class="hl0"':'');
+ let h=`<div class="corner">${Y.n} ↓　${X.n} →</div>`+xs.map(x=>`<div class="hx">${X.v[x][0]}${small?'':`<small>${X.v[x][1]}</small>`}</div>`).join('');
+ for(const y of ys){
+  h+=`<div class="hy">${Y.v[y][0]}${small?'':`<small>${Y.v[y][1]}</small>`}</div>`;
+  for(const x of xs){
+   const c=M.filter(m=>ok(m)&&m[F[xk]]===x&&m[F[yk]]===y);
+   h+=`<div${dim(x,y)}>${c.length?c.map(m=>`<a class="chip${isQ(m)?' q':''}${m[13]!=='new'?' e':''}" href="#m-${m[0]}">${m[1]}</a>`).join(''):'<span class="empty">—</span>'}</div>`;
+  }
+ }
+ return [h,`minmax(${small?'5.5em':'7.5em'},.8fr) repeat(${xs.length},minmax(0,1fr))`];
+}
+function draw(){
+ if(ax.value===ay.value){ay.value=AX.find(k=>k!==ax.value)}
+ try{localStorage.setItem('mxaxes',JSON.stringify([ax.value,ay.value]))}catch(e){}
+ const [h,g]=mxHTML(ax.value,ay.value,rg.value);mx.style.gridTemplateColumns=g;mx.innerHTML=h;
+}
+ax.addEventListener('change',draw);rg.addEventListener('change',draw);ay.addEventListener('change',draw);
+document.getElementById('swap').addEventListener('click',()=>{const t=ax.value;ax.value=ay.value;ay.value=t;draw()});
+draw();
+
+/* --- 維度卡 --- */
+const DIMS=[
+['開放程度','模型權重、程式碼、訓練資料公開到什麼程度。',['閉源 API','限定開放','開放權重（open-weight）','完全開源（含資料與訓練程式）'],'「開放權重」不等於「開源」。多數 Llama、Qwen、DeepSeek 只放權重與推論程式，訓練資料不公開；還要看授權（MIT、Apache 2.0 可商用，部分自訂授權有使用人數或用途限制）。','Kolibri、Beam、DeepSeek V4 對比 GPT-6.2、Gemini 4'],
+['定位層級（規模）','同一家族通常切成大中小三檔，用價格與速度換能力。',['前沿旗艦','中階主力','輕量快速','專用領域'],'參數量是規模的指標，但 MoE 要分「總參數」與「每 token 啟用參數」：DeepSeek V4-Pro 總參數 1.6 兆，每次只啟用 490 億，推論成本由後者決定。','GPT-5.6 Sol／Terra／Luna；Gemini 4 Carbon／Neon／Hydrogen'],
+['模態','模型能吃進什麼、吐出什麼。分輸入模態與輸出模態看。',['單模態文字','視覺語言（圖進文出）','原生多模態','影像／影片生成','語音（ASR、TTS、即時對話）'],'「多模態」常被誤用：能看圖但只輸出文字的是多模態輸入；能直接產生圖或聲音才是多模態輸出。','Gemini 4（文圖音影 PDF 輸入）、GPT-Image-2.6、GPT-Live'],
+['推理能力','回答前是否先產生內部推理步驟（chain of thought）。',['非推理（直接回答）','推理模型','可調思考強度'],'2026 年主流做法是「可調」：GPT-6.2 有 low 到 max 五檔，Gemini 4 有 low 到 xhigh。思考越久越準，但延遲與 token 成本上升，這就是選型時的取捨。','GPT-6.2、Gemini 4 Hydrogen、Claude Fable 5.2'],
+['部署方式','模型在哪裡執行、資料會流到哪裡。',['公有雲 API','雲端專屬執行個體','私有雲／地端','邊緣裝置'],'只有開放權重模型能真正地端部署；閉源模型最多到雲端廠商的專屬區域。資料主權、法規與延遲需求通常決定這一軸。','Orange Business 地端跑開放模型；Kolibri 為地端設計'],
+['架構','模型內部的網路結構。',['Dense Transformer','混合專家 MoE','擴散模型（Diffusion）','狀態空間／混合架構'],'MoE 用「路由器」只啟用部分專家，所以總參數大、推論便宜。影像與影片生成多用擴散模型，與 LLM 的自迴歸生成不同。','DeepSeek V4、Qwen4-Max、Beam 都是 MoE'],
+['用途範圍','訓練目標是通用還是特定領域。',['基礎模型（Foundation）','通用指令模型','領域模型（醫療、金融、資安）','任務專用（程式、語音）'],'領域模型可以是「另外訓練」，也可以只是通用模型加上領域設定與資料源，例如 gpt-6.2 healthcare 是設定而非新模型。','GPT-6 Cyber、MAI Code 2、gpt-6.2 healthcare'],
+['訓練階段','模型處在生命週期的哪個階段。',['預訓練基礎模型（base）','指令微調（instruct）','對齊（RLHF／RLAIF）','企業微調、蒸餾'],'企業最常做的是在 instruct 模型上做 RAG 或少量微調；「蒸餾」是用大模型的輸出訓練小模型，把能力搬到便宜的模型上。','Beam 標榜可用企業自有資料再訓練'],
+['學習方式（傳統 ML）','機器學習的基本分法，iPAS 初中級都會考。',['監督式','非監督式','半監督／自監督','強化學習'],'LLM 預訓練屬自監督（預測下一個 token），對齊階段用強化學習。判別式模型（分類、迴歸）與生成式模型（產生新內容）是另一條常考的對照軸；2026 年的 Jev 是少見的大型判別式模型，只輸出選項與分數。','Jev（判別式）對比 GPT、Claude、Gemini（生成式）'],
+['來源地區與授權','誰做的、在哪個法域、授權條款。',['美國','中國','歐洲','其他（主權 AI）'],'影響資料出境、合規審查與供應商風險。「主權 AI」指國家或地區自建模型以掌握語言文化與資料，例如台灣 TAIDE、德國 Aleph Alpha、印度 Sarvam。','TAIDE、Kolibri、Sarvam-105B']
+];
+document.getElementById('dimlist').innerHTML=DIMS.map((d,i)=>`<div class="dim"><div class="n">維度 ${i+1}</div><h3>${d[0]}</h3><p>${d[1]}</p><div class="vals">${d[2].map(v=>`<span>${v}</span>`).join('')}</div><div class="tip"><b>容易混淆：</b>${d[3]}</div><div class="tip"><b>本頁例子：</b>${d[4]}</div></div>`).join('');
+
+/* --- 模型表 --- */
+const CL={ok:['一手／權威','ok'],sec:['次級來源','sec'],uq:['部分未確認','uq']};
+const lab=(k,m)=>D[k].v[m[F[k]]][0];
+const rows=M.map(m=>{
+ const t=[lab('open',m),lab('tier',m),lab('modal',m),lab('reason',m)==='未確認'?'推理：未確認':lab('reason',m),lab('deploy',m)].join('・');
+ return [m,`<tr id="m-${m[0]}"><td><b>${m[1]}</b></td><td>${m[2]}<br><span class="note">${m[3]}</span><br><span class="tag ${m[13]==='new'?'ok':'sec'}">${ERA[m[13]][0]}</span></td><td>${t}</td><td>${m[10]}</td><td><span class="tag ${CL[m[11]][1]}">${CL[m[11]][0]}</span> ${sr(m[12])}</td></tr>`];
+});
+const tb=document.querySelector('#tbl tbody');
+function tbl(){const q=document.getElementById('q').value.trim().toLowerCase();tb.innerHTML=rows.filter(r=>!q||r[1].replace(/<[^>]+>/g,'').toLowerCase().includes(q)).map(r=>r[1]).join('')||'<tr><td colspan="5">沒有符合的模型</td></tr>'}
+document.getElementById('q').addEventListener('input',tbl);tbl();
+
+/* --- 思考鏈 --- */
+const ST=[
+['需求定義',0,['要解決的業務問題是什麼？成功長什麼樣（KPI）？','任務類型：問答、摘要、分類、生成、代理執行？','輸入輸出是什麼模態？量有多大？','錯一次的代價多高（客服閒聊 vs 授信判斷）？'],'產出：用例說明書、成功指標、可接受錯誤率'],
+['盤點限制',0,['資料能不能出境、出公司？有沒有個資與營業秘密？','法規：個資法、金管會 AI 指引、歐盟 AI 法等','預算上限、延遲要求（即時對話需 1 秒內回應）','團隊有沒有能力維運 GPU 與開源模型'],'產出：硬限制清單，直接刪掉不合格的模型類別'],
+['候選評估',0,['用自家真實資料做小型評測集（50 到 200 題）','比較正確率、幻覺率、延遲、每任務成本','檢查推理檔位：高檔位多出的準確度值不值得多花的錢','讀模型卡：脈絡長度、授權、資料使用政策'],'產出：2 到 3 個候選的評分表'],
+['選型決策',0,['單一模型，還是大小模型路由／級聯？','提示工程、RAG、微調，哪一層就夠？（成本由低到高）','保留換模型的彈性：用抽象層或 API 閘道','供應商風險：價格調整、模型下架（例如 GPT-5.5 於 2026/10 退役）'],'產出：架構決策紀錄（ADR）'],
+['PoC 概念驗證',1,['限定範圍、限定使用者、通常 4 到 8 週','讓第一線使用者參與，收集真實回饋','同時驗證技術可行與業務價值'],'產出：上線或停損的決策依據'],
+['評測（Evals）',1,['建立自動化回歸測試集，每次改提示或換模型都要重跑','人工抽檢 + LLM 評審（LLM-as-a-judge）並行','安全測試：提示注入、越獄、敏感資料外洩'],'產出：上線門檻與持續評測流程'],
+['部署',1,['灰度上線：先 5%、再擴大','設計人工接手（human-in-the-loop）與轉真人機制','權限控管、日誌、資料保存政策'],'產出：可回滾的上線版本'],
+['監控與迭代',1,['監控品質漂移、成本、延遲、使用率','追蹤模型版本更新與退役公告','定期重評：新出的小模型可能已經夠用、更便宜'],'產出：營運儀表板與定期檢討']
+];
+document.getElementById('steps').innerHTML=ST.map(s=>`<div class="step${s[1]?' post':''}"><h3>${s[0]}</h3><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="out">${s[3]}</div></div>`).join('');
+
+/* --- 決策樹 --- */
+const L=(r,ex,c)=>({r,ex,c});
+const T=['資料可以送到外部雲端 API 嗎？',[
+ ['不行',['團隊有能力自己維運 GPU 與模型嗎？',[
+  ['有',L('開放權重模型，自建地端或私有雲','注意授權（MIT、Apache 2.0 可商用）、算力成本與資安更新責任。','本頁例子：Kolibri、Reflection Beam、DeepSeek V4-Pro、Qwen3.8')],
+  ['沒有',L('由雲端或電信業者代管的私有部署、主權雲','模型仍是開放權重，但機房與維運外包；確認資料落地地點與合約。','案例：Orange Business 的 Cloud Avenue 與法國境內代管')]]]],
+ ['可以',['主要產出是什麼？',[
+  ['圖片、影片或語音',L('專用生成模型','依輸出模態挑專用模型，比通用 LLM 品質好；留意版權與肖像授權。','本頁例子：GPT-Image-2.6、Seedance 2.5、GPT-Live、Grok STT')],
+  ['文字或判斷',['答案必須依據公司內部文件嗎？',[
+   ['是',['答錯的代價高嗎？（金融建議、醫療、法務）',[
+    ['高',L('RAG + 前沿旗艦模型 + 嚴格評測 + 人工覆核','先把檢索做好，再用評測集逐題把關；輸出給專業人員審閱後才給客戶。','案例：Morgan Stanley；醫療可參考 gpt-6.2 healthcare 這類領域設定')],
+    ['低',['RAG 之後答案仍不理想，問題出在哪？',[
+     ['找不到對的文件',L('改善檢索：切塊、嵌入模型、混合搜尋','這時換更大的模型通常沒用，問題在檢索層。','—')],
+     ['格式或語氣不對',L('少量微調，或更好的提示與範例','先試提示工程（最便宜），不夠再微調。','—')],
+     ['目前還行',L('RAG + 中階主力模型','品質與成本平衡，之後用評測決定要不要降到輕量款。','本頁例子：Gemini 4 Neon、Claude Sonnet 5.5、GPT-5.6 Terra')]]]]]]],
+   ['否',['請求量大、對單價或延遲很敏感嗎？',[
+    ['是',L('輕量模型為主，難題路由給大模型','先用便宜模型處理多數請求，信心不足或失敗時升級。','本頁例子：Gemini 4 Hydrogen、Claude Haiku 5.5、GPT-5.6 Luna；案例：Tinder、Gemini 4 Orchestrator')],
+    ['否',['需要多步推理或自動操作工具（代理）嗎？',[
+     ['需要',L('前沿旗艦，開可調推理','從中等思考強度開始，用評測確認調高是否值得多付的成本與延遲。','本頁例子：GPT-6.2 Astra、Claude Fable 5.2、Gemini 4 Carbon')],
+     ['不需要',L('中階主力模型','多數一般任務這一層就夠。','本頁例子：Gemini 4 Neon、Claude Sonnet 5.5')]]]]]]]]]]]]]]];
+const tn=(n,ans,path,d=0)=>{
+ const lbl=ans?`<span class="a">${ans}</span>`:'';
+ const on=path&&d<=path.length&&(d===0||path[d-1]===ans);
+ if(!Array.isArray(n))return `<details${on?' open class="on"':''}><summary>${lbl}<span>建議：${n.r}</span></summary><div class="leaf${on?' on':''}"><b>${n.r}</b>${n.ex}<div class="ex">${n.c}</div></div></details>`;
+ const open=path?on&&d<path.length:!ans;
+ const kids=path&&!on?[]:n[1];
+ return `<details${open?' open':''}${on&&path?' class="on"':''}><summary>${lbl}<span class="qq">${n[0]}</span></summary>${kids.map(b=>tn(b[1],b[0],on?path:null,d+1)).join('')}</details>`;
+};
+const tw=document.getElementById('tw');tw.innerHTML=tn(T);
+document.getElementById('topen').addEventListener('click',()=>tw.querySelectorAll('details').forEach(d=>d.open=true));
+document.getElementById('tclose').addEventListener('click',()=>tw.querySelectorAll('details').forEach((d,i)=>d.open=i===0));
+
+/* --- 成本試算 --- */
+const P=[['Claude Haiku 5.5',0.10,0.50],['Gemini 3.7 Flash',0.75,3.75],['GPT-5.6 Luna',1,6],['Meta Muse Spark 1.1',1.25,4.25],['Gemini 4 Hydrogen',1.5,7.5],['Grok 4.6',2,6],['GPT-6.1 Sol',2,10],['Gemini 4 Neon',3,15],['Claude Opus 5.5',4,20],['GPT-5.6 Sol',5,30]];
+const fmt=new Intl.NumberFormat('zh-TW',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function calc(){
+ const n=v=>Math.max(0,+document.getElementById(v).value||0);
+ const r=n('cr'),i=n('ci'),o=n('co');
+ const c=P.map(p=>[p[0],r*(i*p[1]+o*p[2])/1e6]),mx2=Math.max(...c.map(x=>x[1]),1);
+ document.getElementById('bars').innerHTML=c.map(x=>`<div class="bar"><span>${x[0]}</span><span class="t"><i style="width:${(x[1]/mx2*100).toFixed(1)}%"></i></span><b>${fmt.format(x[1])}/月</b></div>`).join('')+`<p class="note">讀法：同樣工作量，最貴與最便宜可差到數十倍。這就是為什麼「路由」與「小模型夠不夠用」是選型核心問題。Haiku 5.5 牌價為單一來源，未確認。</p>`;
+}
+['cr','ci','co'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+
+/* --- 選型路徑 --- */
+const PT=[
+['資料敏感、不能出境','開放權重模型 + 地端或私有雲','Orange Business 把原始碼等敏感工作留在自家雲上的開放模型；Kolibri 直接為地端設計。代價是要自己維運 GPU、更新與資安。','orange'],
+['流量大、單價壓力高','大小模型路由或級聯','簡單請求給便宜小模型，難題才升級到旗艦。Google 在 Gemini 4 的 Orchestrator 讓大模型規劃、Hydrogen 執行；Tinder 把部分內部查詢改送開放權重模型以控制成本。','tinder'],
+['要回答公司內部知識','RAG + 能力強的模型 + 嚴謹評測','不必微調，先把文件檢索做好。Morgan Stanley 以評測框架把關每個用例，並與廠商一起調整檢索。','ms'],
+['客服或對外自動化','AI 先接、隨時可轉真人','純 AI 取代真人可能傷害服務品質。Klarna 2024 年宣稱 AI 處理三分之二對話，2025 年改為 AI 與真人雙軌。','klarna'],
+['在地語言與文化很重要','主權模型或在地微調模型','繁體中文、台語、德語等在地情境，國際模型可能不夠貼切。TAIDE 已用於台灣診所搜尋、教育助理等服務。','taide']
+];
+document.getElementById('pats').innerHTML=PT.map(p=>`<div><div class="if">如果：${p[0]}</div><h3>就考慮：${p[1]}</h3><p>${p[2]}</p><a href="#c-${p[3]}">看案例</a></div>`).join('');
+
+/* --- 案例 --- */
+const C=[
+['ms','Morgan Stanley：先建評測框架，再上線',11,'金融・財富管理',[['需求','讓理財顧問快速從內部大量研究文件找到答案，並自動產生會議紀錄。'],['選型','以 GPT-4 搭配內部知識庫（RAG），會議摘要用 Whisper + GPT-4。'],['評測','每個用例上線前都要過評測：顧問與提示工程師為輸出的正確性與連貫性打分；每天跑回歸測試題組。'],['成效','超過 98% 顧問團隊使用；文件取用率由 20% 升至 80%；可回答的語料由 7,000 份擴大到 10 萬份。'],['未揭露','為何不選其他模型、成本數字、評測題目內容。']]],
+['klarna','Klarna：AI 客服的過度承諾與修正',12,'金融科技・客服',[['2024/2','宣稱 AI 助理處理 75% 客服對話（約 230 萬次），支援 35 種以上語言，工作量相當 700 人。'],['2025/5','執行長承認只重 AI 的作法不對，重新招募真人客服，改稱「雙軌」：可擴展的 AI 加上高品質真人服務。'],['考點','監控不能只看自動化率與成本，也要看顧客滿意度；必須設計「隨時可找真人」的機制。'],['未揭露','使用的確切模型版本、修正後 AI 處理比例。']]],
+['orange','Orange Business：主權優先，開放權重模型跑在自家雲',13,'電信・企業服務（2026/9）',[['驅動因素','資料主權排第一、成本其次；不願原始碼與資料送到公有雲；代理式 AI 需要更嚴格的掌控與資安監控。'],['選型','敏感工作用 Qwen、MiniMax 等開放權重模型，並測試 Kimi；一般工作仍可路由到 Gemini、ChatGPT、Claude、Mistral。'],['部署','地端，跑在 Orange 自家私有雲 Cloud Avenue；提供法國境內主權代管。'],['未揭露','評測方法與成效數字。']]],
+['tinder','Tinder 等美國企業：AI 帳單上升後轉向開放模型',14,'消費網路（2026/9）',[['驅動因素','成本：據引述，Tinder 的 AI 支出由 1 月年化約 100 萬美元升到 7 月約 1,000 萬美元。'],['作法','將非技術員工的部分查詢改送開放權重模型，屬於路由策略。PNC、CH Robinson、Siemens 僅「談到」考慮使用。'],['未揭露','使用哪個開放模型、節省多少、品質是否受影響。成本數字為轉引，未見原始出處。']]],
+['tw','台灣企業：成效很具體，模型多半沒說',15,'製造・金融・汽車（2026/11）',[['中華汽車','取消外商 CRM 訂閱，IT 團隊用 AI 約 3 個月自行開發替代系統，總經理稱一年省下 1,000 萬；分析約 58 萬筆維修工單預測流失客群。'],['玉山銀行','開發逾千支 AI 代理，核貸時程縮短 53%。'],['鴻海','採購核價工具把 1 到 2 天的審核縮短到 5 分鐘。'],['未揭露','報導未指名使用哪個模型，也未說明雲端或地端（台科大明確為地端；大同為私有算力）。適合當「效益評估」案例，不適合當「選型」案例。']]],
+['taide','TAIDE：台灣主權模型的落地應用',16,'公部門・新創（2025/11 發表）',[['背景','國科會推動的台灣在地模型，搭配國網中心 TAIWAN AI RAP 平台（整合多個開源模型），2025/12 起正式收費營運。'],['明確使用 TAIDE','高易資訊「診所通」App 的智慧搜尋；聆機科技教育 AI 助理；思銳智慧 ShareQA 知管客服（整合 TAIDE 等模型）。'],['未揭露','其他展示案例（如高雄榮總急診交班、農科院「豬事問 AI」）報導未說明底層模型；各案成效與成本未公開。']]]
+];
+document.getElementById('caselist').innerHTML=C.map(c=>`<div class="case" id="c-${c[0]}"><h3>${c[1]}</h3><div class="meta">${c[3]}　來源 ${sr([c[2]])}</div><dl>${c[4].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`).join('')+`<div class="case"><h3>產品設計案例：Google Gemini 4 Orchestrator</h3><div class="meta">開發工具　來源 ${sr([5])}</div><p style="margin-top:8px">在 Antigravity 程式代理中，大模型（Carbon、Neon 或 Argon）只讀程式碼並寫計畫，Hydrogen 負責修改、建置、測試；連續失敗兩次就把控制權交回大模型修訂計畫。這是「規劃者／執行者」分工的大小模型組合，同一個代理、同一個脈絡視窗，只換背後的模型。</p></div>`;
+
+/* --- 課程播放器 --- */
+const LS=[
+{id:'lesson-matrix',mod:'01. 用矩陣看懂模型分類',title:'讀懂分類矩陣',meta:'約 4 分鐘・入門',desc:'同一批模型，換一組軸就換一種分類。跟著八個步驟，看懂每個維度把模型切成哪幾群。',type:'mx',steps:[
+ ['兩條軸，一張地圖','橫軸是開放程度，縱軸是定位層級。每格是同時符合兩個條件的模型；虛線框是 2026/6 以前發布、仍是主流的模型。','open','tier',{}],
+ ['閉源 API：多數前沿旗艦','美國三大廠的旗艦幾乎都在這一欄：只能透過雲端 API 使用，能力最強，但資料必須送到廠商。','open','tier',{c:'closed'}],
+ ['開放權重：可以自己部署','可下載權重、自建地端。中國廠商與 MoE 架構占多數，旗艦級開放模型已經出現。','open','tier',{c:'open'}],
+ ['限定開放：資安與高風險能力','資安專用或能力特別強的模型，只開放給審核過的組織，這是第三種開放程度。','open','tier',{c:'gated'}],
+ ['換軸：部署方式','改看部署方式。能放到手機、筆電等邊緣裝置的，只有 Gemma 4 這類小型開放模型。','deploy','tier',{c:'edge'}],
+ ['換軸：模態','影像、影片、語音生成多半是各廠的專用模型，和通用文字模型分開發展。','modal','tier',{r:'spec'}],
+ ['換軸：推理能力','「可調思考強度」是 2026 年旗艦的主流設計：同一個模型可以選快而便宜，或慢而準確。','reason','tier',{c:'adj'}],
+ ['換軸：來源地區','地區和開放程度高度相關：歐洲、印度的模型多強調主權與地端部署。考題常把這兩個維度一起問。','open','region',{}]
+]},
+{id:'lesson-tree',mod:'03. 商業選型',title:'用決策樹選一次模型',meta:'約 3 分鐘・中級',desc:'情境：一家電商要用 AI 每月產生上百萬則商品文案，資料不含個資。跟著決策樹一題一題回答。',type:'tree',steps:[
+ ['先問硬限制','資料能不能送到外部雲端？商品文案不含個資與營業秘密，所以可以。這一題先問，因為它會直接刪掉整類模型。',[]],
+ ['看產出模態','要產出的是文字，所以走「文字或判斷」這一支，不需要影像或語音的專用模型。',['可以']],
+ ['需要內部知識嗎？','文案主要依據商品資料欄位，直接放進提示就夠，不必建立 RAG 檢索系統。',['可以','文字或判斷']],
+ ['看流量與單價','每月上百萬次請求，單價和延遲都很敏感，回答「是」。',['可以','文字或判斷','否']],
+ ['得出建議','輕量模型處理大多數請求，品質不夠時才升級給大模型。接著用評測集比較 2 到 3 個輕量模型，再做 PoC。',['可以','文字或判斷','否','是']]
+]},
+{id:'lesson-chain',mod:'03. 商業選型',title:'選型八步流程',meta:'約 4 分鐘・中級',desc:'從需求到監控，企業導入 AI 模型的完整流程。前四步決定選哪個模型，後四步決定專案能不能活下來。',type:'chain',steps:ST.map((x,i)=>[x[0],x[3],i])}
+];
+const stage=document.getElementById('stage'),cap=document.getElementById('cap'),sl=document.getElementById('slist'),pbar=document.getElementById('pbar'),pp=document.getElementById('ppause');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LN=LS[0],k=0,play=!RM,tm=null;
+function renderStage(){
+ const st=LN.steps[k];
+ if(LN.type==='mx'){const [h,g]=mxHTML(st[2],st[3],'old',st[4],1);stage.innerHTML=`<div class="mxwrap"><div class="smx" style="grid-template-columns:${g}">${h}</div></div>`}
+ else if(LN.type==='tree'){stage.innerHTML=`<div class="tree">${tn(T,null,st[2])}</div>`}
+ else{stage.innerHTML=`<div class="sflow">${ST.map((x,i)=>`<div class="st${i===k?' on':i<k?' past':''}${x[1]?' post':''}"><b>${i+1}</b><div><strong>${x[0]}</strong>${i===k?`<ul>${x[2].map(y=>`<li>${y}</li>`).join('')}</ul>`:''}</div></div>`).join('')}</div>`}
+ cap.innerHTML=`<b>${st[0]}</b>${st[1]}`;
+ sl.querySelectorAll('button').forEach((b,i)=>{b.toggleAttribute('aria-current',false);if(i===k)b.setAttribute('aria-current','step');b.classList.toggle('done',i<k)});
+ pbar.style.width=((k+1)/LN.steps.length*100)+'%';
+}
+function sched(){clearTimeout(tm);if(play&&k<LN.steps.length-1)tm=setTimeout(()=>{k++;renderStage();sched()},7000);else if(k>=LN.steps.length-1){play=false;pp.textContent='播放'}}
+function setPlay(v){play=v;pp.textContent=v?'暫停':'播放';sched()}
+function openLesson(id,auto){
+ LN=LS.find(x=>x.id===id)||LS[0];k=0;
+ document.getElementById('lmod').textContent=`${LN.mod}・第 ${LS.indexOf(LN)+1} 課，共 ${LS.length} 課`;
+ document.getElementById('ltitle').textContent=LN.title;
+ document.getElementById('lmeta').textContent=`${LN.meta}・${LN.steps.length} 步`;
+ document.getElementById('ldesc').textContent=LN.desc;
+ document.getElementById('ltabs').innerHTML=LS.map((x,i)=>`<button type="button" data-l="${x.id}" aria-pressed="${x===LN}">第 ${i+1} 課：${x.title}</button>`).join('');
+ sl.innerHTML=LN.steps.map(st=>`<li><button type="button">${st[0]}</button></li>`).join('');
+ renderStage();setPlay(auto!==false&&!RM);
+}
+document.getElementById('ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.l);openLesson(b.dataset.l)}});
+sl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=[...sl.querySelectorAll('button')].indexOf(b);renderStage();setPlay(false)});
+document.getElementById('pnext').addEventListener('click',()=>{if(k<LN.steps.length-1){k++;renderStage()}setPlay(false)});
+document.getElementById('pprev').addEventListener('click',()=>{if(k>0){k--;renderStage()}setPlay(false)});
+document.getElementById('preplay').addEventListener('click',()=>{k=0;renderStage();setPlay(!RM)});
+pp.addEventListener('click',()=>{if(!play&&k>=LN.steps.length-1){k=0;renderStage()}setPlay(!play)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')document.getElementById('pnext').click();if(e.key==='ArrowLeft')document.getElementById('pprev').click()});
+const hashLesson=()=>{const h=location.hash.slice(1);if(LS.some(x=>x.id===h)){openLesson(h);document.getElementById('top').scrollIntoView()}};
+addEventListener('hashchange',hashLesson);
+openLesson(LS.some(x=>x.id===location.hash.slice(1))?location.hash.slice(1):LS[0].id);
+
+/* --- 課程大綱 --- */
+const OUT=[
+['01.','用矩陣看懂模型分類','十個維度怎麼切模型，以及哪些模型落在哪一格。',[['lesson-matrix','讀懂分類矩陣','課程・8 步'],['#matrix','互動分類矩陣','自己換軸'],['#dims','十個分類維度','閱讀']]],
+['02.','近期著名模型','2026/6–12 新發布的模型，加上仍是主流的較早模型，逐筆標示查證狀態。',[['#models','模型清單與搜尋','參考資料']]],
+['03.','商業選型','從需求到監控的思考鏈、決策樹、成本試算與常見選型路徑。',[['lesson-chain','選型八步流程','課程・8 步'],['lesson-tree','用決策樹選一次模型','課程・5 步'],['#chain','八步詳解與決策樹','閱讀'],['#calc','成本試算','工具'],['#patterns','五種常見選型路徑','閱讀']]],
+['04.','企業案例','做對的、做錯再修正的、還沒公開說清楚的。',C.map(c=>['#c-'+c[0],c[1].split('：')[0],'案例']).concat([['#cases','Gemini 4 Orchestrator','案例']])]
+];
+const nL=OUT.reduce((a,o)=>a+o[3].length,0);
+document.getElementById('osum').textContent=`${OUT.length} 個單元・${nL} 個項目・${LS.length} 堂步驟式課程`;
+document.getElementById('outline').innerHTML=OUT.map(o=>`<div class="mod"><div><h3><span>${o[0]}</span> ${o[1]}</h3><p class="note">${o[2]}</p></div><ol>${o[3].map(l=>l[0][0]==='#'?`<li><a href="${l[0]}"><span>${l[1]}</span><span class="k">${l[2]}</span></a></li>`:`<li><a href="#${l[0]}"><span class="play">▶ ${l[1]}</span><span class="k">${l[2]}</span></a></li>`).join('')}</ol></div>`).join('');
+
+/* --- 常見問題 --- */
+const FQ=[
+['「開放權重」和「開源」有什麼不同？','開放權重只公開訓練好的參數，讓你下載後自行部署；開源還包含訓練資料與訓練程式碼。多數知名「開源」模型其實只是開放權重，而且授權條款不一，例如 Llama 社群授權對大型企業有限制，Apache 2.0 與 MIT 則幾乎沒有限制。'],
+['MoE 模型的參數量要怎麼看？','要分總參數與每個 token 實際啟用的參數。總參數決定需要多少記憶體來載入模型，啟用參數決定每次推論的運算量與速度。例如總參數 1.6 兆、啟用 490 億的模型，推論成本接近一個 500 億級的密集模型。'],
+['RAG 和微調該選哪一個？','知識性問題（答案在公司文件裡）先用 RAG，因為文件更新時不必重新訓練，還能附上出處。格式、語氣或特定任務行為不穩定時，才考慮微調。兩者可以並用，順序通常是提示工程、RAG、微調，成本由低到高。'],
+['推理模型一定比較好嗎？','不一定。推理模型在數學、程式、多步規劃上較準，但延遲較長、輸出 token 較多、成本較高。簡單分類或摘要任務用非推理模式就夠，所以 2026 年的旗艦多半提供可調整的思考強度。'],
+['多模態模型和專用生成模型差在哪？','多模態模型通常指能「理解」多種輸入（圖、音、影、PDF），輸出仍以文字為主。專用生成模型則專門「產生」影像、影片或語音。選型時要分清楚需求是理解還是生成。']
+];
+document.getElementById('faqlist').innerHTML=FQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* --- 來源 --- */
+document.getElementById('srclist').innerHTML=S.map((s,i)=>`<li id="src${i+1}"><a href="${s[1]}">${s[0]}</a></li>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機器學習建模與參數調校</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目三 L233 的線上課程頁，分四章講資料準備與特徵工程（缺失值、編碼、標準化、特徵選擇）、模型選擇與架構設計（基準模型、遷移學習）、模型訓練評估與驗證（混淆矩陣、精確率、召回率、F1、ROC-AUC、交叉驗證）與模型調整優化（網格搜尋、隨機搜尋、貝氏最佳化、正則化、集成）。附 Python 範例與練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L233">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目三 機器學習技術與應用・L233</div>
+<h1>機器學習建模與參數調校</h1>
+<p class="lede">一個機器學習專案從資料準備、特徵工程、選模型與設計架構，到訓練評估、調參優化的完整流程。四章對應官方評鑑內容 L23301 到 L23304。</p>
+<div class="kpis"><div><b>4</b>章</div><div><b>14</b>個小節</div><div><b>14</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#fe"><span class="no">1</span><span><b>數據準備與特徵工程</b><small>L23301・課本 篇2 第7章</small></span><span class="ck">未讀</span></a><a href="#arch"><span class="no">2</span><span><b>模型選擇與架構設計</b><small>L23302・課本 篇2 第8章</small></span><span class="ck">未讀</span></a><a href="#eval"><span class="no">3</span><span><b>模型訓練、評估與驗證</b><small>L23303・課本 篇2 第9章</small></span><span class="ck">未讀</span></a><a href="#tune"><span class="no">4</span><span><b>模型調整與優化</b><small>L23304・課本 篇2 第10章</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#fe">L23301 特徵工程</a><a href="#arch">L23302 模型選擇與架構</a><a href="#eval">L23303 訓練評估驗證</a><a href="#tune">L23304 調整與優化</a><a href="#sources">來源</a></nav>
+<section class="ch" id="fe"><div class="w">
+<div class="chhead"><div><div class="code">L23301・第 1 章</div><h2>數據準備與特徵工程</h2></div><span class="bk">對照課本 篇2 第7章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>處理缺失值、離群值與類別不平衡</li><li>選擇正確的類別編碼與特徵縮放方式</li><li>說出特徵選擇與特徵萃取的差別</li><li>避免資料洩漏</li></ul></div>
+<div class="body"><h3>資料清理</h3><div class="scroll"><table><thead><tr><th>問題</th><th>處理方法</th><th>注意</th></tr></thead><tbody><tr><td>缺失值</td><td>刪除列或欄、平均數／中位數／眾數補值、模型補值、加「是否缺失」欄位</td><td>缺失本身可能帶有資訊</td></tr><tr><td>離群值</td><td>IQR 法（低於 Q1−1.5×IQR 或高於 Q3＋1.5×IQR）、Z 分數大於 3</td><td>先確認是錯誤還是真實極端值</td></tr><tr><td>重複資料</td><td>去重</td><td>避免重複樣本同時出現在訓練與測試集</td></tr><tr><td>類別不平衡</td><td>過採樣（如 SMOTE）、欠採樣、類別權重</td><td>只在訓練集做，不能動測試集</td></tr></tbody></table></div><h3>特徵轉換</h3><div class="scroll"><table><thead><tr><th>方法</th><th>做法</th><th>適用</th></tr></thead><tbody><tr><td>標準化（Z-score）</td><td>(x－平均) ÷ 標準差，平均 0、標準差 1</td><td>線性模型、SVM、神經網路、PCA</td></tr><tr><td>正規化（Min-Max）</td><td>(x－最小) ÷ (最大－最小)，縮到 0～1</td><td>影像像素、需固定範圍時</td></tr><tr><td>對數轉換</td><td>log(x)</td><td>右偏分布，例如收入、房價</td></tr><tr><td>獨熱編碼（One-hot）</td><td>每個類別一個 0／1 欄位</td><td>沒有順序的類別，如城市</td></tr><tr><td>標籤編碼</td><td>類別轉成 0、1、2…</td><td>有順序的類別，如低中高；或樹模型</td></tr><tr><td>分箱</td><td>連續值切成區間</td><td>年齡分組、降低雜訊</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b><b>樹模型（決策樹、隨機森林、XGBoost）不受特徵縮放影響</b>；以距離或梯度為基礎的模型（KNN、SVM、K-means、神經網路）則需要縮放。</div><h3>特徵建構、選擇與萃取</h3><div class="cards"><div><h4>特徵建構</h4>依領域知識創造新特徵，例如從日期取出星期幾、從交易紀錄算出近 30 天消費次數。</div><div><h4>過濾法</h4>用統計量篩選，例如相關係數、卡方檢定、變異數門檻。</div><div><h4>包裝法</h4>用模型表現挑特徵組合，例如遞迴特徵消除（RFE）。</div><div><h4>嵌入法</h4>訓練時一併選擇，例如 L1 正則化、樹模型的特徵重要度。</div><div><h4>特徵萃取</h4>把多個特徵轉成新的少數特徵，例如 PCA。和「選擇」不同，萃取後的特徵不再是原始欄位。</div></div><h3>避免資料洩漏</h3><p><b>資料洩漏</b>是模型在訓練時看到了預測當下不可能取得的資訊，導致評估過度樂觀。常見例子：</p><ul><li>先對整份資料做標準化或補值，再切訓練與測試集。正確做法是只用訓練集計算平均與標準差，再套用到測試集。</li><li>特徵中包含結果才會產生的欄位，例如預測是否流失卻用了「退訂日期」。</li><li>時間序列隨機切分，讓模型看到未來資料。</li></ul><pre class="code"><code>from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipe = Pipeline([
+    (&quot;scale&quot;, StandardScaler()),     # 只會用訓練資料 fit
+    (&quot;clf&quot;, LogisticRegression())
+])
+pipe.fit(X_train, y_train)
+print(pipe.score(X_test, y_test))    # 測試集用訓練集的平均與標準差轉換</code></pre></div>
+<div class="keys"><h4>考點速記</h4><ul><li>離群值 IQR 法：Q1−1.5×IQR、Q3＋1.5×IQR。</li><li>標準化→平均 0 標準差 1；正規化→0～1。</li><li>無順序類別用 One-hot；有順序可用標籤編碼。</li><li>樹模型不需特徵縮放；KNN、SVM、神經網路需要。</li><li>特徵選擇三法：過濾、包裝、嵌入。</li><li>前處理只能用訓練集 fit，避免資料洩漏；Pipeline 可防止。</li><li>重抽樣只對訓練集做。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 「城市」欄位有台北、台中、高雄，沒有大小順序，用於線性模型時較適合？</p><label><input type="radio" name="feq0">A. 標籤編碼成 0、1、2</label><label><input type="radio" name="feq0">B. 獨熱編碼</label><label><input type="radio" name="feq0">C. Min-Max 正規化</label><label><input type="radio" name="feq0">D. 對數轉換</label><div class="ex"><b>答案 B</b>　無順序類別若標成 0、1、2，模型會誤以為有大小關係，應用獨熱編碼。</div></div><div class="q" data-a="2"><p>2. 下列哪個模型最不需要做特徵縮放？</p><label><input type="radio" name="feq1">A. KNN</label><label><input type="radio" name="feq1">B. SVM</label><label><input type="radio" name="feq1">C. 隨機森林</label><label><input type="radio" name="feq1">D. 神經網路</label><div class="ex"><b>答案 C</b>　樹模型依門檻切分，不受特徵尺度影響。</div></div><div class="q" data-a="1"><p>3. 下列哪一種做法會造成資料洩漏？</p><label><input type="radio" name="feq2">A. 只用訓練集計算標準化參數</label><label><input type="radio" name="feq2">B. 先用全部資料計算平均數做標準化，再切分資料</label><label><input type="radio" name="feq2">C. 用 Pipeline 包住前處理</label><label><input type="radio" name="feq2">D. 時間序列依時間切分</label><div class="ex"><b>答案 B</b>　用到測試集的統計量，等於讓模型偷看測試資料。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#arch">下一章：模型選擇與架構設計</a></div>
+</div></section><section class="ch" id="arch"><div class="w">
+<div class="chhead"><div><div class="code">L23302・第 2 章</div><h2>模型選擇與架構設計</h2></div><span class="bk">對照課本 篇2 第8章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>先建立基準模型再逐步改進</li><li>依資料型態、規模與解釋需求選模型</li><li>設計神經網路的層數、寬度與輸出層</li><li>用遷移學習重用預訓練架構</li></ul></div>
+<div class="body"><h3>模型選擇的思考順序</h3><div class="steps"><div><h4>定義問題</h4>分類、迴歸、分群、排序還是生成？</div><div><h4>建立基準</h4>最簡單的方法，例如猜多數類別、平均值、邏輯迴歸。</div><div><h4>考慮限制</h4>資料量、延遲、可解釋性、運算成本。</div><div><h4>比較候選</h4>用相同的驗證方式比較 2 到 3 個模型。</div><div><h4>選定與優化</h4>挑最平衡的模型再調參。</div></div><div class="tip"><b>考點提醒　</b><b>基準模型（Baseline）</b>很重要：如果 95% 的交易都正常，一個永遠回答「正常」的模型準確率就有 95%。新模型要明顯勝過基準才有意義。</div><div class="mmref"><b>延伸閱讀　</b>生成式 AI 與大型模型的分類與選型思路，請見跨課程專題 <a href="../../model-matrix/">模型分類矩陣</a>。</div><h3>架構設計</h3><div class="scroll"><table><thead><tr><th>設計項目</th><th>考量</th></tr></thead><tbody><tr><td>輸入層</td><td>特徵數量、影像尺寸、序列長度</td></tr><tr><td>隱藏層數與寬度</td><td>太小欠擬合、太大過擬合且慢，通常從小開始加大</td></tr><tr><td>架構類型</td><td>表格 MLP、影像 CNN、序列 RNN 或 Transformer</td></tr><tr><td>輸出層</td><td>迴歸 1 個線性輸出；二元 1 個 sigmoid；K 類 K 個 softmax</td></tr><tr><td>正則化元件</td><td>Dropout、批次正規化</td></tr><tr><td>損失函數</td><td>和輸出層與任務搭配</td></tr></tbody></table></div><h3>遷移學習：以 ResNet50 為例</h3><p>ResNet50 是 50 層、用殘差連接的 CNN，在 ImageNet（約 1,000 類）上預訓練。用在自家任務時，把最後的 1,000 類分類層換成自己的類別數。</p><pre class="code"><code>import torch.nn as nn
+from torchvision import models
+
+model = models.resnet50(weights=&quot;IMAGENET1K_V2&quot;)
+for p in model.parameters():
+    p.requires_grad = False                    # 凍結預訓練層
+model.fc = nn.Linear(model.fc.in_features, 5)  # 換成 5 類的新分類層（可訓練）</code></pre><div class="scroll"><table><thead><tr><th>自家資料量</th><th>與預訓練資料相似</th><th>建議</th></tr></thead><tbody><tr><td>少</td><td>相似</td><td>凍結全部，只訓練新分類層</td></tr><tr><td>少</td><td>不相似</td><td>凍結較前面幾層，微調後段</td></tr><tr><td>多</td><td>相似</td><td>微調全部層，用較小學習率</td></tr><tr><td>多</td><td>不相似</td><td>微調全部層，或考慮從頭訓練</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>先做基準模型，新模型要明顯勝過基準。</li><li>選模型看：問題類型、資料量、延遲、可解釋性、成本。</li><li>輸出層：迴歸線性、二元 sigmoid、多類 softmax。</li><li>遷移學習：換掉最後分類層，資料少就凍結前層。</li><li>微調預訓練層時用較小學習率。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 詐欺交易只占 1%，新模型準確率 99%，下列判斷何者最合理？</p><label><input type="radio" name="archq0">A. 模型非常好</label><label><input type="radio" name="archq0">B. 需與「全部判為正常」的基準比較，並看召回率等指標</label><label><input type="radio" name="archq0">C. 應立即上線</label><label><input type="radio" name="archq0">D. 準確率越高越好，不用其他指標</label><div class="ex"><b>答案 B</b>　全部判為正常也有 99% 準確率，必須和基準比較並檢視其他指標。</div></div><div class="q" data-a="1"><p>2. 用 ResNet50 做 5 類分類時，通常要修改哪個部分？</p><label><input type="radio" name="archq1">A. 第一層卷積</label><label><input type="radio" name="archq1">B. 最後的全連接分類層</label><label><input type="radio" name="archq1">C. 所有殘差連接</label><label><input type="radio" name="archq1">D. 池化層</label><div class="ex"><b>答案 B</b>　把原本 1,000 類的分類層換成 5 類輸出。</div></div><div class="q" data-a="1"><p>3. 自家資料量少且與 ImageNet 影像相似，最適合？</p><label><input type="radio" name="archq2">A. 從零訓練</label><label><input type="radio" name="archq2">B. 凍結預訓練層，只訓練新分類層</label><label><input type="radio" name="archq2">C. 微調全部層並用大學習率</label><label><input type="radio" name="archq2">D. 改用 K-means</label><div class="ex"><b>答案 B</b>　資料少且相似時，預訓練特徵已足夠，只需訓練新分類層。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#eval">下一章：模型訓練、評估與驗證</a></div>
+</div></section><section class="ch" id="eval"><div class="w">
+<div class="chhead"><div><div class="code">L23303・第 3 章</div><h2>模型訓練、評估與驗證</h2></div><span class="bk">對照課本 篇2 第9章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>讀懂混淆矩陣並計算四項基本指標</li><li>依情境選擇精確率或召回率</li><li>解讀 ROC 曲線與 AUC</li><li>用交叉驗證與學習曲線檢驗模型</li></ul></div>
+<div class="body"><h3>混淆矩陣與四項基本評估指標</h3><div class="scroll"><table><thead><tr><th></th><th>預測為正</th><th>預測為負</th></tr></thead><tbody><tr><td>實際為正</td><td>TP（真陽性）</td><td>FN（偽陰性，漏抓）</td></tr><tr><td>實際為負</td><td>FP（偽陽性，誤報）</td><td>TN（真陰性）</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>指標</th><th>公式</th><th>白話</th></tr></thead><tbody><tr><td>準確率 Accuracy</td><td>(TP＋TN) ÷ 全部</td><td>整體猜對多少</td></tr><tr><td>精確率 Precision</td><td>TP ÷ (TP＋FP)</td><td>預測為正的有多少是真的</td></tr><tr><td>召回率 Recall</td><td>TP ÷ (TP＋FN)</td><td>真的正例被抓到多少</td></tr><tr><td>F1 分數</td><td>2PR ÷ (P＋R)</td><td>精確率與召回率的調和平均</td></tr></tbody></table></div><div class="vs"><div><h4>重視召回率</h4>漏抓代價高：癌症篩檢、詐欺偵測、瑕疵檢測。寧可誤報也不要漏掉。</div><div><h4>重視精確率</h4>誤報代價高：垃圾郵件過濾（重要信被丟掉）、推薦系統、司法判斷。</div></div><div class="tip"><b>考點提醒　</b>調高分類門檻 → 精確率通常上升、召回率下降；調低門檻則相反。</div><h3>ROC 曲線與 AUC</h3><p>ROC 曲線以<b>偽陽性率</b>（FP ÷ (FP＋TN)）為橫軸、<b>真陽性率</b>（召回率）為縱軸，畫出所有門檻下的表現。<b>AUC</b> 是曲線下面積：1 代表完美、0.5 等於亂猜。類別極度不平衡時，<b>PR 曲線</b>（精確率對召回率）通常更有參考價值。</p><div class="scroll"><table><thead><tr><th>迴歸任務指標</th><th>說明</th></tr></thead><tbody><tr><td>MAE</td><td>平均絕對誤差</td></tr><tr><td>MSE、RMSE</td><td>平方誤差，放大大誤差</td></tr><tr><td>R²</td><td>解釋變異比例</td></tr><tr><td>MAPE</td><td>平均絕對百分比誤差，便於跨尺度比較</td></tr></tbody></table></div><h3>驗證方法</h3><div class="cards"><div><h4>保留法（Hold-out）</h4>切一次訓練／測試，簡單但結果受切法影響。</div><div><h4>K 折交叉驗證</h4>分 K 份輪流驗證取平均，結果較穩定。</div><div><h4>分層 K 折</h4>每折保持原本的類別比例，適合不平衡資料。</div><div><h4>時間序列驗證</h4>滾動視窗，永遠用過去預測未來。</div></div><p><b>學習曲線</b>：畫出訓練與驗證誤差隨資料量或 epoch 的變化。兩者都高且接近 → 欠擬合；訓練低、驗證高且差距大 → 過擬合。</p><pre class="code"><code>from sklearn.metrics import confusion_matrix, classification_report
+
+y_true = [1, 1, 1, 0, 0, 0, 0, 1]
+y_pred = [1, 0, 1, 0, 0, 1, 0, 1]
+print(confusion_matrix(y_true, y_pred))
+# [[3 1]   TN=3 FP=1
+#  [1 3]]  FN=1 TP=3
+print(classification_report(y_true, y_pred))  # 精確率 0.75、召回率 0.75</code></pre><div class="tip"><b>考點提醒　</b>scikit-learn 的混淆矩陣排列是 <b>[[TN, FP], [FN, TP]]</b>，列是實際、欄是預測，和許多教科書畫法順序相反，讀程式題要小心。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>精確率＝TP÷(TP＋FP)；召回率＝TP÷(TP＋FN)。</li><li>F1 是精確率與召回率的調和平均。</li><li>漏抓代價高重召回率；誤報代價高重精確率。</li><li>提高門檻→精確率升、召回率降。</li><li>AUC＝0.5 等於亂猜，1 為完美；不平衡資料看 PR 曲線。</li><li>分層 K 折保持類別比例；時間序列用過去預測未來。</li><li>sklearn 混淆矩陣：[[TN, FP], [FN, TP]]。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. 模型預測 100 筆為詐欺，其中 80 筆真的是詐欺；實際共有 200 筆詐欺。精確率與召回率分別為？</p><label><input type="radio" name="evalq0">A. 80%、40%</label><label><input type="radio" name="evalq0">B. 40%、80%</label><label><input type="radio" name="evalq0">C. 80%、80%</label><label><input type="radio" name="evalq0">D. 40%、40%</label><div class="ex"><b>答案 A</b>　精確率＝80÷100＝80%；召回率＝80÷200＝40%。</div></div><div class="q" data-a="1"><p>2. 癌症初篩最應優先提高哪個指標？</p><label><input type="radio" name="evalq1">A. 精確率</label><label><input type="radio" name="evalq1">B. 召回率</label><label><input type="radio" name="evalq1">C. 準確率</label><label><input type="radio" name="evalq1">D. R²</label><div class="ex"><b>答案 B</b>　漏掉患者的代價很高，應優先提高召回率。</div></div><div class="q" data-a="1"><p>3. 某模型 AUC 為 0.5，代表？</p><label><input type="radio" name="evalq2">A. 完美分類</label><label><input type="radio" name="evalq2">B. 和隨機猜測差不多</label><label><input type="radio" name="evalq2">C. 全部預測錯誤</label><label><input type="radio" name="evalq2">D. 過擬合</label><div class="ex"><b>答案 B</b>　AUC 0.5 表示模型沒有區辨能力，等同亂猜。</div></div><div class="q" data-a="1"><p>4. 類別比例為 95:5 的資料做交叉驗證，為了讓每一折的比例一致，應使用？</p><label><input type="radio" name="evalq3">A. 保留法</label><label><input type="radio" name="evalq3">B. 分層 K 折</label><label><input type="radio" name="evalq3">C. 時間序列切分</label><label><input type="radio" name="evalq3">D. 不切分</label><div class="ex"><b>答案 B</b>　分層 K 折在每一折中保持原始類別比例。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#tune">下一章：模型調整與優化</a></div>
+</div></section><section class="ch" id="tune"><div class="w">
+<div class="chhead"><div><div class="code">L23304・第 4 章</div><h2>模型調整與優化</h2></div><span class="bk">對照課本 篇2 第10章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>分辨參數與超參數</li><li>比較網格搜尋、隨機搜尋與貝氏最佳化</li><li>依過擬合或欠擬合選擇對應調整方向</li><li>用集成與壓縮方法進一步優化</li></ul></div>
+<div class="body"><h3>參數與超參數</h3><div class="vs"><div><h4>參數</h4>模型從資料中<b>自己學到</b>的值，例如線性迴歸的權重、神經網路的權重與偏差。</div><div><h4>超參數</h4>訓練前<b>由人設定</b>的值，例如學習率、batch size、樹的深度、K 值、正則化強度、層數。</div></div><div class="scroll"><table><thead><tr><th>模型</th><th>常調的超參數</th></tr></thead><tbody><tr><td>決策樹、隨機森林</td><td>最大深度、最少葉節點樣本數、樹的數量</td></tr><tr><td>梯度提升</td><td>學習率、樹的數量、深度、子樣本比例</td></tr><tr><td>SVM</td><td>C（懲罰強度）、核函數、gamma</td></tr><tr><td>KNN</td><td>K、距離計算方式</td></tr><tr><td>神經網路</td><td>學習率、batch size、層數、神經元數、Dropout 比例、優化器</td></tr></tbody></table></div><h3>超參數搜尋</h3><div class="scroll"><table><thead><tr><th>方法</th><th>做法</th><th>優缺點</th></tr></thead><tbody><tr><td>網格搜尋（Grid Search）</td><td>把所有組合都試一遍</td><td>完整但組合爆炸，很慢</td></tr><tr><td>隨機搜尋（Random Search）</td><td>在範圍內隨機取樣</td><td>同樣預算下常比網格更有效率</td></tr><tr><td>貝氏最佳化</td><td>依過去結果建模，挑最有希望的下一組</td><td>試驗次數少，適合訓練很貴的模型</td></tr><tr><td>提早終止式搜尋</td><td>表現差的組合提早淘汰（如 Hyperband）</td><td>節省運算資源</td></tr></tbody></table></div><pre class="code"><code>from sklearn.model_selection import GridSearchCV
+from sklearn.ensemble import RandomForestClassifier
+
+grid = {&quot;n_estimators&quot;: [100, 300], &quot;max_depth&quot;: [5, 10, None]}
+search = GridSearchCV(RandomForestClassifier(), grid, cv=5, scoring=&quot;f1&quot;)
+search.fit(X_train, y_train)      # 共 2×3=6 組，每組做 5 折 → 訓練 30 次
+print(search.best_params_)</code></pre><h3>依診斷結果調整</h3><div class="scroll"><table><thead><tr><th>症狀</th><th>診斷</th><th>調整方向</th></tr></thead><tbody><tr><td>訓練與驗證誤差都高</td><td>欠擬合（高偏差）</td><td>加大模型、增加特徵、減少正則化、訓練更久</td></tr><tr><td>訓練低、驗證高</td><td>過擬合（高變異）</td><td>增加資料、資料增強、加強正則化、Dropout、提早停止、簡化模型</td></tr><tr><td>損失震盪或發散</td><td>學習率過大</td><td>降低學習率、使用學習率排程</td></tr><tr><td>損失下降很慢</td><td>學習率過小或梯度消失</td><td>提高學習率、換 ReLU、批次正規化</td></tr></tbody></table></div><h3>集成與壓縮</h3><div class="cards"><div><h4>投票與平均</h4>多個模型的預測取多數決或平均。</div><div><h4>Bagging、Boosting</h4>見 L232；隨機森林與梯度提升。</div><div><h4>Stacking</h4>用另一個模型學習如何組合多個模型的預測。</div><div><h4>模型壓縮</h4>量化、剪枝、知識蒸餾，讓模型更小更快，方便部署。</div></div><div class="tip"><b>考點提醒　</b>優化不只追求分數：上線前也要看推論速度、記憶體與成本，必要時用壓縮換取效率。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>參數由模型學；超參數由人設定。</li><li>網格搜尋完整但慢；隨機搜尋常更有效率；貝氏最佳化試驗次數少。</li><li>GridSearchCV 訓練次數＝組合數 × 折數。</li><li>欠擬合→加大模型、減少正則化；過擬合→加資料、加正則化。</li><li>Stacking 用另一模型組合多模型預測。</li><li>量化、剪枝、蒸餾用於壓縮模型。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="2"><p>1. 下列何者是超參數？</p><label><input type="radio" name="tuneq0">A. 神經網路的權重</label><label><input type="radio" name="tuneq0">B. 線性迴歸的係數</label><label><input type="radio" name="tuneq0">C. 學習率</label><label><input type="radio" name="tuneq0">D. 決策樹學到的切分門檻</label><div class="ex"><b>答案 C</b>　學習率在訓練前由人設定；其他是模型從資料學到的參數。</div></div><div class="q" data-a="2"><p>2. GridSearchCV 有 3 個學習率 × 4 個深度，cv=5，共需訓練幾次？</p><label><input type="radio" name="tuneq1">A. 12</label><label><input type="radio" name="tuneq1">B. 17</label><label><input type="radio" name="tuneq1">C. 60</label><label><input type="radio" name="tuneq1">D. 20</label><div class="ex"><b>答案 C</b>　3×4＝12 組，每組 5 折，共 60 次。</div></div><div class="q" data-a="1"><p>3. 訓練誤差與驗證誤差都很高且接近，應該？</p><label><input type="radio" name="tuneq2">A. 加強正則化</label><label><input type="radio" name="tuneq2">B. 增加模型複雜度或特徵</label><label><input type="radio" name="tuneq2">C. 提早停止</label><label><input type="radio" name="tuneq2">D. 減少訓練資料</label><div class="ex"><b>答案 B</b>　兩者都高代表欠擬合，需要更強的模型或更多特徵。</div></div><div class="q" data-a="1"><p>4. 訓練一次模型要花好幾小時，想用最少試驗次數找到好的超參數，較適合？</p><label><input type="radio" name="tuneq3">A. 網格搜尋</label><label><input type="radio" name="tuneq3">B. 貝氏最佳化</label><label><input type="radio" name="tuneq3">C. 手動逐一嘗試所有組合</label><label><input type="radio" name="tuneq3">D. 不調參</label><div class="ex"><b>答案 B</b>　貝氏最佳化依過去結果挑選下一組，所需試驗次數較少。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L23301～L23304。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>scikit-learn User Guide：Preprocessing、Model selection and evaluation。<a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn.org</a></li><li>scikit-learn confusion_matrix 文件。<a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html">scikit-learn.org</a></li><li>torchvision ResNet50 文件。<a href="https://pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html">pytorch.org</a></li><li>Bergstra & Bengio, 2012, Random Search for Hyper-Parameter Optimization, JMLR 13。</li><li>Chawla et al., 2002, SMOTE, JAIR 16。</li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

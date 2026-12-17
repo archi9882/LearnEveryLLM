@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python 程式題判讀</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目二、三程式題的補充課程頁，分三章練 Python 基本語法與資料結構（索引、切片、字典、推導式）、程式邏輯與輸出推算（迴圈、條件、函式、例外），以及 NumPy、pandas、scikit-learn 常見片段（形狀、廣播、軸、groupby、fit 與 predict）。每章有「猜輸出」練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600;white-space:pre-wrap}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="PY">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">補充課 科目二、三適用・PY</div>
+<h1>Python 程式題判讀</h1>
+<p class="lede">科目二、三的試題約有四分之一是程式題，重點在讀懂程式片段、推算輸出。三章依序練基本語法、程式邏輯，以及 NumPy、pandas、scikit-learn 的常見寫法。</p>
+<div class="kpis"><div><b>3</b>章</div><div><b>9</b>個小節</div><div><b>11</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#syntax"><span class="no">1</span><span><b>基本語法與資料結構</b><small>語法</small></span><span class="ck">未讀</span></a><a href="#logic"><span class="no">2</span><span><b>程式邏輯判斷與輸出推算</b><small>邏輯</small></span><span class="ck">未讀</span></a><a href="#libs"><span class="no">3</span><span><b>NumPy、pandas、scikit-learn 常見片段</b><small>套件</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#syntax">語法 語法與資料結構</a><a href="#logic">邏輯 邏輯與輸出</a><a href="#libs">套件 NumPy pandas sklearn</a><a href="#sources">來源</a></nav>
+<section class="ch" id="syntax"><div class="w">
+<div class="chhead"><div><div class="code">語法・第 1 章</div><h2>基本語法與資料結構</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>正確判讀索引與切片結果</li><li>分辨 list、tuple、dict、set 的特性</li><li>讀懂串列推導式與常用內建函式</li></ul></div>
+<div class="body"><h3>索引與切片</h3><p>索引從 <b>0</b> 開始，負數從尾巴算起（−1 是最後一個）。切片 <b>a[起:迄:步]</b> 包含起點、<b>不包含迄點</b>。</p><pre class="code"><code>a = [10, 20, 30, 40, 50]
+print(a[1])      # 20
+print(a[-1])     # 50
+print(a[1:3])    # [20, 30]   不含索引 3
+print(a[:2])     # [10, 20]
+print(a[::2])    # [10, 30, 50]
+print(a[::-1])   # [50, 40, 30, 20, 10]  反轉
+print(len(a))    # 5</code></pre><div class="tip"><b>考點提醒　</b>切片最常考「不含迄點」：a[1:3] 只有 2 個元素。range(1, 5) 也一樣，是 1、2、3、4。</div><h3>四種資料結構</h3><div class="scroll"><table><thead><tr><th>型別</th><th>寫法</th><th>可修改</th><th>有順序</th><th>可重複</th></tr></thead><tbody><tr><td>list 串列</td><td>[1, 2, 2]</td><td>是</td><td>是</td><td>是</td></tr><tr><td>tuple 元組</td><td>(1, 2, 2)</td><td>否</td><td>是</td><td>是</td></tr><tr><td>dict 字典</td><td>{"a": 1}</td><td>是</td><td>是（3.7 起依插入順序）</td><td>鍵不可重複</td></tr><tr><td>set 集合</td><td>{1, 2}</td><td>是</td><td>否</td><td>否，自動去重</td></tr></tbody></table></div><pre class="code"><code>d = {&quot;apple&quot;: 3, &quot;banana&quot;: 5}
+d[&quot;cherry&quot;] = 7
+print(d[&quot;banana&quot;])        # 5
+print(d.get(&quot;kiwi&quot;, 0))   # 0，鍵不存在時回傳預設值
+print(list(d.keys()))     # [&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry&#x27;]
+
+s = set([1, 2, 2, 3])
+print(s, len(s))          # {1, 2, 3} 3</code></pre><h3>推導式與常用函式</h3><pre class="code"><code>sq = [x**2 for x in range(5)]            # [0, 1, 4, 9, 16]
+even = [x for x in range(10) if x % 2 == 0] # [0, 2, 4, 6, 8]
+print(sum(sq), max(sq))                   # 30 16
+
+names = [&quot;Amy&quot;, &quot;Bob&quot;]
+for i, n in enumerate(names):
+    print(i, n)                            # 0 Amy / 1 Bob
+print(list(zip(names, [90, 80])))         # [(&#x27;Amy&#x27;, 90), (&#x27;Bob&#x27;, 80)]
+print(sorted([3, 1, 2], reverse=True))    # [3, 2, 1]</code></pre><div class="scroll"><table><thead><tr><th>運算子</th><th>意思</th><th>例子</th></tr></thead><tbody><tr><td>/</td><td>除法，結果是浮點數</td><td>7 / 2 → 3.5</td></tr><tr><td>//</td><td>整數除法（向下取整）</td><td>7 // 2 → 3</td></tr><tr><td>%</td><td>餘數</td><td>7 % 2 → 1</td></tr><tr><td>**</td><td>次方</td><td>2 ** 3 → 8</td></tr><tr><td>==、is</td><td>值相等、是否同一物件</td><td>[1] == [1] 為 True</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>索引從 0 開始；切片不含迄點。</li><li>a[::-1] 反轉串列。</li><li>tuple 不可修改；set 自動去重；dict 用鍵取值。</li><li>dict.get(鍵, 預設) 避免 KeyError。</li><li>/ 得浮點數，// 整數除法，% 餘數，** 次方。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. a = [1, 2, 3, 4, 5, 6]，print(a[1:5:2]) 的輸出為？</p><label><input type="radio" name="syntaxq0">A. [2, 4]</label><label><input type="radio" name="syntaxq0">B. [2, 3, 4, 5]</label><label><input type="radio" name="syntaxq0">C. [1, 3, 5]</label><label><input type="radio" name="syntaxq0">D. [2, 4, 6]</label><div class="ex"><b>答案 A</b>　從索引 1 開始、到 5（不含）、每次跳 2：索引 1 與 3，即 [2, 4]。</div></div><div class="q" data-a="1"><p>2. print(len({1, 1, 2, 3, 3}))的輸出為？</p><label><input type="radio" name="syntaxq1">A. 5</label><label><input type="radio" name="syntaxq1">B. 3</label><label><input type="radio" name="syntaxq1">C. 4</label><label><input type="radio" name="syntaxq1">D. 2</label><div class="ex"><b>答案 B</b>　set 會去除重複，剩 {1, 2, 3}，長度 3。</div></div><div class="q" data-a="1"><p>3. print(17 // 5, 17 % 5) 的輸出為？</p><label><input type="radio" name="syntaxq2">A. 3.4 2</label><label><input type="radio" name="syntaxq2">B. 3 2</label><label><input type="radio" name="syntaxq2">C. 3 3</label><label><input type="radio" name="syntaxq2">D. 4 2</label><div class="ex"><b>答案 B</b>　17 整除 5 得 3，餘數 2。</div></div><div class="q" data-a="0"><p>4. [x * 2 for x in range(1, 4)] 的結果為？</p><label><input type="radio" name="syntaxq3">A. [2, 4, 6]</label><label><input type="radio" name="syntaxq3">B. [0, 2, 4, 6]</label><label><input type="radio" name="syntaxq3">C. [2, 4, 6, 8]</label><label><input type="radio" name="syntaxq3">D. [1, 2, 3]</label><div class="ex"><b>答案 A</b>　range(1, 4) 是 1、2、3，各乘 2。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#logic">下一章：程式邏輯判斷與輸出推算</a></div>
+</div></section><section class="ch" id="logic"><div class="w">
+<div class="chhead"><div><div class="code">邏輯・第 2 章</div><h2>程式邏輯判斷與輸出推算</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>逐行追蹤迴圈與條件判斷</li><li>讀懂函式、預設參數與回傳值</li><li>判斷例外處理的執行路徑</li></ul></div>
+<div class="body"><h3>迴圈與條件</h3><pre class="code"><code>total = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        continue        # 跳過偶數
+    total += i          # 1 + 3 + 5
+print(total)            # 9
+
+n = 0
+while True:
+    n += 3
+    if n &gt; 10:
+        break           # 跳出迴圈
+print(n)                # 12</code></pre><div class="tip"><b>考點提醒　</b>解題技巧：畫一張表，每一輪寫下變數的值。<b>continue</b> 跳到下一輪，<b>break</b> 直接結束整個迴圈。</div><h3>函式</h3><pre class="code"><code>def score(x, bonus=5):
+    if x &gt;= 60:
+        return &quot;pass&quot;
+    return x + bonus
+
+print(score(70))      # pass
+print(score(50))      # 55
+print(score(50, 20))  # 70
+
+f = lambda a, b: a * b
+print(f(3, 4))        # 12</code></pre><p>函式遇到 <b>return</b> 就結束，後面的程式不會執行；沒有寫 return 的函式會回傳 <b>None</b>。</p><h3>例外處理</h3><pre class="code"><code>def safe_div(a, b):
+    try:
+        r = a / b
+    except ZeroDivisionError:
+        return &quot;error&quot;
+    else:
+        return round(r, 2)
+    finally:
+        print(&quot;done&quot;)
+
+print(safe_div(1, 0))   # 先印 done，再印 error
+print(safe_div(1, 3))   # 先印 done，再印 0.33</code></pre><div class="scroll"><table><thead><tr><th>區塊</th><th>何時執行</th></tr></thead><tbody><tr><td>try</td><td>先嘗試執行</td></tr><tr><td>except</td><td>try 發生對應錯誤時</td></tr><tr><td>else</td><td>try 沒有發生錯誤時</td></tr><tr><td>finally</td><td>無論如何都會執行，即使前面已 return</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>continue 跳下一輪，break 結束迴圈。</li><li>逐行追蹤變數值是解題關鍵。</li><li>return 後函式立即結束；沒 return 則回傳 None。</li><li>預設參數可被呼叫時的引數覆蓋。</li><li>finally 無論有無錯誤都執行。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. 下列程式輸出為？
+x = 0
+for i in range(5):
+    if i == 3:
+        break
+    x += i
+print(x)</p><label><input type="radio" name="logicq0">A. 3</label><label><input type="radio" name="logicq0">B. 6</label><label><input type="radio" name="logicq0">C. 10</label><label><input type="radio" name="logicq0">D. 0</label><div class="ex"><b>答案 A</b>　i 為 0、1、2 時累加，i＝3 時跳出：0＋1＋2＝3。</div></div><div class="q" data-a="0"><p>2. def f(a, b=2): return a ** b
+print(f(3), f(2, 3)) 的輸出為？</p><label><input type="radio" name="logicq1">A. 9 8</label><label><input type="radio" name="logicq1">B. 6 6</label><label><input type="radio" name="logicq1">C. 9 6</label><label><input type="radio" name="logicq1">D. 8 9</label><div class="ex"><b>答案 A</b>　f(3)＝3²＝9；f(2, 3)＝2³＝8。</div></div><div class="q" data-a="1"><p>3. try 區塊中沒有發生錯誤時，下列哪個區塊不會執行？</p><label><input type="radio" name="logicq2">A. try</label><label><input type="radio" name="logicq2">B. except</label><label><input type="radio" name="logicq2">C. else</label><label><input type="radio" name="logicq2">D. finally</label><div class="ex"><b>答案 B</b>　沒有錯誤時不會進入 except；else 與 finally 都會執行。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#libs">下一章：NumPy、pandas、scikit-learn 常見片段</a></div>
+</div></section><section class="ch" id="libs"><div class="w">
+<div class="chhead"><div><div class="code">套件・第 3 章</div><h2>NumPy、pandas、scikit-learn 常見片段</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>判斷 NumPy 陣列的形狀、軸向運算與廣播結果</li><li>讀懂 pandas 的選取、篩選、groupby 與缺失值處理</li><li>說出 scikit-learn 建模流程每一行在做什麼</li></ul></div>
+<div class="body"><h3>NumPy</h3><pre class="code"><code>import numpy as np
+
+a = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(a.shape)         # (2, 3)  2 列 3 欄
+print(a.sum(axis=0))   # [5 7 9]  沿列方向加，每欄一個值
+print(a.sum(axis=1))   # [ 6 15]  沿欄方向加，每列一個值
+print(a * 2)           # 每個元素乘 2
+print(a + np.array([10, 20, 30]))  # 廣播：每一列都加上 [10 20 30]
+print(a.reshape(3, 2).shape)       # (3, 2)
+print(a[:, 1])         # [2 5]  第 2 欄
+print(a[a &gt; 3])        # [4 5 6]  布林篩選</code></pre><div class="tip"><b>考點提醒　</b><b>axis=0 把列壓扁（結果是每欄一個值），axis=1 把欄壓扁（結果是每列一個值）</b>。* 是逐元素相乘，@ 或 np.dot 才是矩陣乘法。</div><h3>pandas</h3><pre class="code"><code>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;city&quot;:  [&quot;台北&quot;, &quot;台中&quot;, &quot;台北&quot;, &quot;高雄&quot;],
+    &quot;sales&quot;: [100, 80, 120, None]
+})
+print(df.shape)                       # (4, 2)
+print(df[&quot;sales&quot;].isnull().sum())     # 1  缺失值數量
+df[&quot;sales&quot;] = df[&quot;sales&quot;].fillna(df[&quot;sales&quot;].mean())  # 用平均 100 補值
+print(df[df[&quot;sales&quot;] &gt; 90])           # 篩選銷售大於 90 的列
+print(df.groupby(&quot;city&quot;)[&quot;sales&quot;].sum())  # 台中 80、台北 220、高雄 100
+print(df.iloc[0, 1], df.loc[0, &quot;sales&quot;])  # 100.0 100.0</code></pre><div class="scroll"><table><thead><tr><th>寫法</th><th>意思</th></tr></thead><tbody><tr><td>df.head()、df.info()、df.describe()</td><td>看前 5 列、欄位型別與缺失、統計摘要</td></tr><tr><td>df.loc[列標籤, 欄名]</td><td>用標籤選取</td></tr><tr><td>df.iloc[列位置, 欄位置]</td><td>用位置選取</td></tr><tr><td>df.dropna()、df.fillna(v)</td><td>刪除或補上缺失值</td></tr><tr><td>pd.get_dummies(df["city"])</td><td>獨熱編碼</td></tr><tr><td>df.groupby(欄)[欄].agg()</td><td>分組統計</td></tr></tbody></table></div><h3>scikit-learn</h3><pre class="code"><code>from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0)
+sc = StandardScaler()
+X_tr = sc.fit_transform(X_tr)   # 訓練集：學平均與標準差並轉換
+X_te = sc.transform(X_te)       # 測試集：只轉換，不重新 fit
+model = LogisticRegression().fit(X_tr, y_tr)
+pred = model.predict(X_te)
+print(accuracy_score(y_te, pred))</code></pre><div class="tip"><b>考點提醒　</b>最常考的錯誤寫法：對測試集呼叫 <b>fit_transform</b>。這會用測試資料重新計算參數，造成資料洩漏。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>shape 是（列, 欄）。</li><li>axis=0 結果每欄一個值；axis=1 結果每列一個值。</li><li>* 逐元素；@ 矩陣乘法；形狀相容時會廣播。</li><li>loc 用標籤、iloc 用位置。</li><li>isnull().sum() 算缺失；fillna 補值；groupby 分組。</li><li>訓練集 fit_transform，測試集只 transform。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. a = np.array([[1, 2], [3, 4], [5, 6]])，a.sum(axis=0) 的結果為？</p><label><input type="radio" name="libsq0">A. [9 12]</label><label><input type="radio" name="libsq0">B. [3 7 11]</label><label><input type="radio" name="libsq0">C. 21</label><label><input type="radio" name="libsq0">D. [1 2]</label><div class="ex"><b>答案 A</b>　axis=0 沿列方向相加，每欄一個值：1＋3＋5＝9、2＋4＋6＝12。</div></div><div class="q" data-a="0"><p>2. np.zeros((3, 4)).reshape(2, -1).shape 為？</p><label><input type="radio" name="libsq1">A. (2, 6)</label><label><input type="radio" name="libsq1">B. (2, 4)</label><label><input type="radio" name="libsq1">C. (6, 2)</label><label><input type="radio" name="libsq1">D. (3, 4)</label><div class="ex"><b>答案 A</b>　共 12 個元素，2 列時 −1 自動算成 6 欄。</div></div><div class="q" data-a="2"><p>3. 下列哪一行寫法會造成資料洩漏？</p><label><input type="radio" name="libsq2">A. X_tr = sc.fit_transform(X_tr)</label><label><input type="radio" name="libsq2">B. X_te = sc.transform(X_te)</label><label><input type="radio" name="libsq2">C. X_te = sc.fit_transform(X_te)</label><label><input type="radio" name="libsq2">D. model.fit(X_tr, y_tr)</label><div class="ex"><b>答案 C</b>　對測試集 fit 會用到測試資料的統計量，應只用 transform。</div></div><div class="q" data-a="1"><p>4. df.iloc[2, 0] 的意思是？</p><label><input type="radio" name="libsq3">A. 標籤為 2 的列、名為 0 的欄</label><label><input type="radio" name="libsq3">B. 第 3 列、第 1 欄（依位置）</label><label><input type="radio" name="libsq3">C. 前 2 列</label><label><input type="radio" name="libsq3">D. 第 2 欄的平均</label><div class="ex"><b>答案 B</b>　iloc 依位置選取，從 0 開始計算。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>方格子 iPAS 備考文章，中級科目二、三自 114 年第二梯次起納入程式題型、約占 25%。<a href="https://vocus.cc/article/69cb83fefd897800010606bb">文章</a>（官方簡章未列題型比例）</li><li>Python 官方教學文件。<a href="https://docs.python.org/zh-tw/3/tutorial/">docs.python.org</a></li><li>NumPy 官方文件。<a href="https://numpy.org/doc/stable/">numpy.org</a></li><li>pandas 官方文件。<a href="https://pandas.pydata.org/docs/">pandas.pydata.org</a></li><li>scikit-learn User Guide。<a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn.org</a></li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 導入評估規劃</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目一 L212 的線上課程頁，分三章講 AI 導入評估（可行性、POC、快速原型）、AI 導入規劃（目標、用例優先序、模型、資料、團隊、訓練部署）與 AI 風險管理（風險類型、評估流程、控管策略、NIST AI RMF、歐盟 AI 法風險分級）。每章附考點速記與情境練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L212">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目一 人工智慧技術應用與規劃・L212</div>
+<h1>AI 導入評估規劃</h1>
+<p class="lede">企業要不要導入 AI、先做哪個專案、怎麼驗證、怎麼規劃落地，以及如何管控風險。三章對應官方評鑑內容 L21201 到 L21203。</p>
+<div class="kpis"><div><b>3</b>章</div><div><b>19</b>個小節</div><div><b>11</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#assess"><span class="no">1</span><span><b>AI 導入評估</b><small>L21201・課本 篇1 第5章</small></span><span class="ck">未讀</span></a><a href="#plan"><span class="no">2</span><span><b>AI 導入規劃</b><small>L21202・課本 篇1 第6章</small></span><span class="ck">未讀</span></a><a href="#risk"><span class="no">3</span><span><b>AI 風險管理</b><small>L21203・課本 篇1 第7章</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#assess">L21201 導入評估</a><a href="#plan">L21202 導入規劃</a><a href="#risk">L21203 風險管理</a><a href="#sources">來源</a></nav>
+<section class="ch" id="assess"><div class="w">
+<div class="chhead"><div><div class="code">L21201・第 1 章</div><h2>AI 導入評估</h2></div><span class="bk">對照課本 篇1 第5章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說出 AI 導入評估要看哪些面向</li><li>區分 POC 與快速原型的目的</li><li>用評估結果做出「做、改、不做」的判斷</li></ul></div>
+<div class="body"><h3>5-1 什麼是 AI 導入評估</h3><p><b>AI 導入評估</b>是在投入大量資源之前，判斷某個業務問題「值不值得、能不能、適不適合」用 AI 解決。它的產出是一個決策：進入規劃、調整範圍，或是放棄改用其他方法。</p><div class="tip"><b>考點提醒　</b>不是每個問題都需要 AI。規則明確、資料很少、或錯一次代價極高又無法人工複核的問題，傳統系統或流程改善可能更適合。</div><h3>5-2 AI 導入評估的主要內容</h3><div class="scroll"><table><thead><tr><th>面向</th><th>要回答的問題</th><th>常見檢查項目</th></tr></thead><tbody><tr><td>商業價值</td><td>解決後能帶來多少效益？</td><td>節省工時、營收增加、錯誤率下降、ROI 與回收期</td></tr><tr><td>技術可行性</td><td>現有技術做得到嗎？</td><td>任務類型、所需準確度、是否有現成模型或服務</td></tr><tr><td>資料可行性</td><td>有沒有足夠且合用的資料？</td><td>資料量、品質、標註、取得權限、個資</td></tr><tr><td>組織準備度</td><td>組織能接住嗎？</td><td>人才、預算、高層支持、使用者接受度、流程配合</td></tr><tr><td>法規與倫理</td><td>可以這樣做嗎？</td><td>個資法、產業法規、公平性、透明度</td></tr><tr><td>成本與時程</td><td>要花多少、多久？</td><td>開發、雲端運算、授權、維運成本</td></tr></tbody></table></div><p>常用的計算：<b>ROI＝（效益－成本）÷ 成本</b>。評估時要把一次性的開發成本與持續的維運成本（模型呼叫費、監控、再訓練）都算進去。</p><h3>5-3 概念驗證（POC）</h3><p><b>概念驗證（Proof of Concept, POC）</b>用小範圍資料與有限時間，驗證「技術上做得到」以及「效果達標」。重點在<b>驗證假設</b>，不是做出完整產品。</p><div class="steps"><div><h4>定義成功標準</h4>事先寫下可量化的門檻，例如分類準確率達 90%、處理時間減半。</div><div><h4>限定範圍</h4>挑一個代表性場景與一小批資料。</div><div><h4>快速建置</h4>用現成模型或雲端服務，避免一開始就自建。</div><div><h4>評估結果</h4>與成功標準比較，也比較現行做法（基準線）。</div><div><h4>決策</h4>擴大、調整或停止。</div></div><div class="tip"><b>考點提醒　</b>POC 最常見的失敗是<b>沒有事先定義成功標準</b>，做完才發現無法判斷算不算成功。</div><h3>5-4 快速原型（Rapid Prototyping）</h3><div class="vs"><div><h4>POC</h4>問：<b>技術做得到嗎？</b><br>對象：專案團隊、技術主管<br>產出：驗證報告與數據</div><div><h4>快速原型</h4>問：<b>使用者會用、覺得好用嗎？</b><br>對象：實際使用者、業務單位<br>產出：可操作的介面雛形與使用回饋</div></div><p>快速原型強調「做出來給人試」，用低成本的版本快速蒐集回饋、反覆修改。生成式 AI 讓原型更快：只要提示工程加上簡單介面，幾天內就能讓使用者試用。</p><h3>5-5 實務應用</h3><div class="scroll"><table><thead><tr><th>案例</th><th>評估重點</th><th>可能結論</th></tr></thead><tbody><tr><td>客服想用 AI 自動回覆</td><td>FAQ 資料是否完整、錯誤回答的風險</td><td>先做 RAG POC，限定常見問題範圍</td></tr><tr><td>工廠想做瑕疵檢測</td><td>瑕疵樣本數、拍攝環境是否穩定</td><td>先補資料與打光設備，再做 POC</td></tr><tr><td>每月只處理 20 張單據</td><td>效益太小，ROI 不足</td><td>不導入 AI，改用表單流程</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>導入評估的產出是決策：做、調整或不做。</li><li>評估六面向：商業價值、技術、資料、組織、法規倫理、成本時程。</li><li>ROI＝（效益－成本）÷ 成本，要含維運成本。</li><li>POC 驗證技術可行與效果，必須事先定義量化成功標準。</li><li>快速原型驗證使用者是否會用、好不好用。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 團隊做完 POC 後爭論「準確率 82% 算不算成功」，最根本的問題是？</p><label><input type="radio" name="assessq0">A. 模型太小</label><label><input type="radio" name="assessq0">B. 事前沒有定義成功標準</label><label><input type="radio" name="assessq0">C. 資料太多</label><label><input type="radio" name="assessq0">D. 沒有使用 GPU</label><div class="ex"><b>答案 B</b>　POC 前應先訂出可量化的成功門檻與比較基準，結果才有判斷依據。</div></div><div class="q" data-a="1"><p>2. 想知道第一線業務人員是否願意使用 AI 報價助手，最適合先做？</p><label><input type="radio" name="assessq1">A. 大規模部署</label><label><input type="radio" name="assessq1">B. 快速原型讓使用者試用</label><label><input type="radio" name="assessq1">C. 重新訓練基礎模型</label><label><input type="radio" name="assessq1">D. 只做技術 POC</label><div class="ex"><b>答案 B</b>　使用者接受度與易用性要靠可操作的原型和實際回饋來驗證。</div></div><div class="q" data-a="0"><p>3. 某 AI 專案開發成本 100 萬、第一年維運 50 萬，第一年效益 180 萬，第一年 ROI 約為？</p><label><input type="radio" name="assessq2">A. 20%</label><label><input type="radio" name="assessq2">B. 80%</label><label><input type="radio" name="assessq2">C. 30%</label><label><input type="radio" name="assessq2">D. 180%</label><div class="ex"><b>答案 A</b>　ROI＝（180－150）÷ 150＝20%。成本要把開發與維運都算進去。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#plan">下一章：AI 導入規劃</a></div>
+</div></section><section class="ch" id="plan"><div class="w">
+<div class="chhead"><div><div class="code">L21202・第 2 章</div><h2>AI 導入規劃</h2></div><span class="bk">對照課本 篇1 第6章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>列出 AI 專案規劃的主要內容</li><li>用價值與可行性排出用例優先順序</li><li>規劃資料、團隊、模型與部署</li></ul></div>
+<div class="body"><h3>6-1 AI 專案規劃包含哪些內容</h3><div class="steps"><div><h4>目標</h4>要解決的業務問題與可衡量的指標。</div><div><h4>用例</h4>選出優先處理的使用情境。</div><div><h4>模型</h4>自建、微調或採用現成服務。</div><div><h4>資料</h4>需要哪些資料、怎麼取得與治理。</div><div><h4>團隊與風險</h4>角色分工與風險管理計畫。</div><div><h4>訓練與部署</h4>開發、上線、監控與維運。</div></div><p>這個順序也呼應常見的資料科學流程 <b>CRISP-DM</b>：商業理解 → 資料理解 → 資料準備 → 建模 → 評估 → 部署，且各階段可以來回迭代。</p><h3>6-2 了解問題，訂定專案目標（Goal）</h3><p>目標要從<b>業務問題</b>出發，而不是從技術出發。「我們要用 LLM」不是目標，「把客服平均處理時間從 8 分鐘降到 5 分鐘」才是。</p><div class="cards"><div><h4>SMART 原則</h4>具體（Specific）、可衡量（Measurable）、可達成（Achievable）、相關（Relevant）、有時限（Time-bound）。</div><div><h4>業務 KPI</h4>處理時間、成本、轉換率、客戶滿意度。</div><div><h4>模型指標</h4>準確率、召回率、回應延遲。模型指標要能對應到業務 KPI。</div></div><h3>6-3 挑選優先用例（Use Case）並評估</h3><div class="scroll"><table><thead><tr><th></th><th>可行性高</th><th>可行性低</th></tr></thead><tbody><tr><td>價值高</td><td><b>優先執行</b>（快速見效）</td><td>策略投資，先補資料或能力</td></tr><tr><td>價值低</td><td>可做為練習或順手改善</td><td><b>暫緩</b></td></tr></tbody></table></div><p>評估用例時常用的打分維度：業務價值、資料就緒度、技術難度、風險高低、所需時間。初次導入建議挑<b>價值明確、風險可控、資料已就緒</b>的用例，先做出成果建立信心。</p><h3>6-4 模型（Model）選擇</h3><div class="scroll"><table><thead><tr><th>策略</th><th>說明</th><th>適合</th></tr></thead><tbody><tr><td>使用現成 API 或 SaaS</td><td>直接呼叫雲端模型服務</td><td>通用任務、要快、資料可外送</td></tr><tr><td>開源模型自行部署</td><td>下載模型在自有環境執行</td><td>資料不能外流、需要客製、要控制成本</td></tr><tr><td>微調既有模型</td><td>用自家資料調整模型</td><td>特定領域用語、固定格式</td></tr><tr><td>從零訓練</td><td>自行收集資料訓練新模型</td><td>極少數有大量資料與預算的情況</td></tr></tbody></table></div><p>選擇時要考慮：任務效果、成本（每次呼叫或硬體）、延遲、資料隱私、可解釋性、廠商綁定風險。</p><div class="mmref"><b>延伸閱讀　</b>模型可以依開放程度、規模、推理能力、部署方式等維度分類，搭配選型決策樹與企業選模流程，請見跨課程專題 <a href="../../model-matrix/">模型分類矩陣</a>。</div><h3>6-5 收集高品質的資料（Data）</h3><ul><li><b>資料盤點</b>：有哪些資料、在哪裡、誰負責、格式為何。</li><li><b>品質</b>：完整性、正確性、一致性、時效性。</li><li><b>標註</b>：監督式學習需要標註，要訂標註規範並檢查一致性。</li><li><b>合規</b>：個人資料要有合法蒐集與使用依據，必要時去識別化。</li></ul><div class="tip"><b>考點提醒　</b>俗話「垃圾進，垃圾出」（Garbage In, Garbage Out）：資料品質往往比模型選擇更影響結果。</div><h3>6-6 組成多元團隊，制定風險管理計畫</h3><div class="scroll"><table><thead><tr><th>角色</th><th>負責</th></tr></thead><tbody><tr><td>業務負責人（專案擁有者）</td><td>定義問題與 KPI，驗收成果</td></tr><tr><td>領域專家</td><td>提供專業知識、協助標註與評估</td></tr><tr><td>資料工程師</td><td>資料蒐集、清理、管線建置</td></tr><tr><td>資料科學家、機器學習工程師</td><td>建模、評估、優化</td></tr><tr><td>MLOps 或系統工程師</td><td>部署、監控、維運</td></tr><tr><td>法務、資安、風險管理</td><td>合規審查、資安、風險控管</td></tr></tbody></table></div><p>風險管理計畫應在規劃階段就寫好，而不是出事後才補，詳見第 7 章。</p><h3>6-7 模型訓練與部署（Train & Deploy）</h3><div class="steps"><div><h4>開發與訓練</h4>建立基準模型再逐步改善。</div><div><h4>評估</h4>離線評估指標加上業務驗收。</div><div><h4>試行上線</h4>小範圍或 A/B 測試。</div><div><h4>全面部署</h4>整合進現有系統與流程。</div><div><h4>監控與再訓練</h4>監控效能、資料漂移，定期更新。</div></div><p>這套持續開發、部署、監控的做法稱為 <b>MLOps</b>；用在 LLM 應用時也常稱為 LLMOps。</p><h3>6-8 實務應用</h3><div class="scroll"><table><thead><tr><th>規劃項目</th><th>以「AI 客服助理」為例</th></tr></thead><tbody><tr><td>目標</td><td>6 個月內客服平均處理時間降低 30%</td></tr><tr><td>用例</td><td>先處理退換貨與訂單查詢，占來電 45%</td></tr><tr><td>模型</td><td>雲端 LLM API 加 RAG</td></tr><tr><td>資料</td><td>FAQ、退換貨政策、訂單系統 API</td></tr><tr><td>團隊</td><td>客服主管、IT、資料工程、法務</td></tr><tr><td>部署</td><td>先給客服人員當回覆建議，再逐步開放給客戶</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>規劃六要素：目標、用例、模型、資料、團隊與風險、訓練部署。</li><li>目標從業務問題出發，用 SMART 原則訂定。</li><li>用例優先序看價值 × 可行性，先做高價值高可行。</li><li>模型策略：API、開源自建、微調、從零訓練，從簡單到昂貴。</li><li>資料品質決定成果；別忘了合規。</li><li>MLOps：持續訓練、部署、監控、再訓練。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="2"><p>1. 下列哪一個最適合作為 AI 專案目標？</p><label><input type="radio" name="planq0">A. 導入最新的大型語言模型</label><label><input type="radio" name="planq0">B. 提升公司 AI 能力</label><label><input type="radio" name="planq0">C. 一年內把發票處理錯誤率從 5% 降到 1%</label><label><input type="radio" name="planq0">D. 建立一個 AI 平台</label><div class="ex"><b>答案 C</b>　具體、可衡量、有時限，且直接對應業務問題，符合 SMART 原則。</div></div><div class="q" data-a="1"><p>2. 某用例業務價值高，但目前資料尚未整理、技術難度高，最適合的處理是？</p><label><input type="radio" name="planq1">A. 立即全面開發</label><label><input type="radio" name="planq1">B. 列為策略投資，先補足資料與能力</label><label><input type="radio" name="planq1">C. 直接放棄</label><label><input type="radio" name="planq1">D. 改成價值低的用例</label><div class="ex"><b>答案 B</b>　高價值低可行性的用例值得長期投資，但應先補資料與能力，不宜一開始就硬做。</div></div><div class="q" data-a="1"><p>3. 醫院的病歷資料依規定不能離開院內環境，最可能的模型策略是？</p><label><input type="radio" name="planq2">A. 呼叫公有雲 API</label><label><input type="radio" name="planq2">B. 開源模型在院內自行部署</label><label><input type="radio" name="planq2">C. 完全不用 AI</label><label><input type="radio" name="planq2">D. 把資料上傳給廠商訓練</label><div class="ex"><b>答案 B</b>　資料不可外流時，在自有環境部署開源模型是常見解法。</div></div><div class="q" data-a="1"><p>4. 模型上線後效果逐漸變差，常見原因是資料分布改變，此現象稱為？</p><label><input type="radio" name="planq3">A. 過擬合</label><label><input type="radio" name="planq3">B. 資料漂移</label><label><input type="radio" name="planq3">C. 梯度消失</label><label><input type="radio" name="planq3">D. 幻覺</label><div class="ex"><b>答案 B</b>　真實資料隨時間改變（資料漂移），需要監控並再訓練，這是 MLOps 的重點。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#risk">下一章：AI 風險管理</a></div>
+</div></section><section class="ch" id="risk"><div class="w">
+<div class="chhead"><div><div class="code">L21203・第 3 章</div><h2>AI 風險管理</h2></div><span class="bk">對照課本 篇1 第7章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明 AI 專案為什麼需要專門的風險管理</li><li>辨識常見 AI 風險類型</li><li>走一次風險評估流程並選擇控管策略</li><li>認識 NIST AI RMF 與歐盟 AI 法的風險分級</li></ul></div>
+<div class="body"><h3>7-1 為什麼 AI 導入需要風險管理</h3><p>AI 與傳統軟體不同：輸出是<b>機率性</b>的，同樣輸入可能得到不同答案；行為由資料決定，可能學到偏見；而且難以完整解釋。一旦出錯，可能造成財務損失、法律責任與商譽損害。</p><h3>7-2 AI 專案風險管理的範圍</h3><p>範圍涵蓋 AI 的<b>整個生命週期</b>：規劃、資料蒐集、模型開發、部署、監控到退場；對象包括技術、資料、使用者、受影響的第三方與組織本身。</p><h3>7-3 常見 AI 風險類型</h3><div class="scroll"><table><thead><tr><th>類型</th><th>例子</th></tr></thead><tbody><tr><td>資料與隱私</td><td>訓練資料含個資、員工把機密貼到外部 AI 服務</td></tr><tr><td>模型效能</td><td>準確率不足、資料漂移導致效能下降、幻覺</td></tr><tr><td>偏見與公平</td><td>招募模型對特定性別或族群不利</td></tr><tr><td>資安</td><td>提示注入、資料投毒、對抗樣本、模型被竊取</td></tr><tr><td>透明與可解釋</td><td>無法說明為何拒絕貸款申請</td></tr><tr><td>法規與智財</td><td>違反個資法、生成內容侵害著作權</td></tr><tr><td>營運</td><td>過度依賴單一廠商、服務中斷、成本失控</td></tr><tr><td>社會與倫理</td><td>深偽（Deepfake）、錯誤資訊、對工作的衝擊</td></tr></tbody></table></div><h3>7-4 風險評估流程</h3><div class="steps"><div><h4>識別</h4>列出可能的風險事件。</div><div><h4>分析</h4>評估發生可能性與影響程度。</div><div><h4>評量</h4>用風險矩陣排出優先順序。</div><div><h4>處理</h4>選擇控管策略並指定負責人。</div><div><h4>監控與檢討</h4>持續追蹤，定期更新風險清單。</div></div><p>風險值常用<b>可能性 × 影響程度</b>估算。高可能、高影響的風險要優先處理。</p><div class="cards"><div><h4>NIST AI RMF</h4>美國國家標準與技術研究院的 AI 風險管理框架，四個核心功能：<b>治理（Govern）、對應（Map）、衡量（Measure）、管理（Manage）</b>。</div><div><h4>歐盟 AI 法（EU AI Act）</h4>依風險分四級：<b>不可接受風險</b>（禁止，如社會評分）、<b>高風險</b>（嚴格義務，如招募、信用評分）、<b>有限風險</b>（透明義務，如聊天機器人須告知是 AI）、<b>最低風險</b>。</div><div><h4>ISO/IEC 42001</h4>AI 管理系統的國際標準，協助組織建立 AI 治理制度。</div></div><h3>7-5 對應的控管策略</h3><div class="scroll"><table><thead><tr><th>策略</th><th>意思</th><th>例子</th></tr></thead><tbody><tr><td>規避</td><td>不做或改變做法以消除風險</td><td>不讓 AI 自動做最終核貸決定</td></tr><tr><td>降低</td><td>用控制措施降低可能性或影響</td><td>人工複核、RAG、內容過濾、偏見測試</td></tr><tr><td>轉移</td><td>把風險轉給第三方</td><td>購買保險、與廠商約定責任</td></tr><tr><td>接受</td><td>風險低於可承受範圍，保留並監控</td><td>內部草稿工具的小錯誤</td></tr></tbody></table></div><p>常見控制措施：<b>人在迴路（Human-in-the-loop）</b>由人做最後決定、存取權限控管、輸入輸出過濾、紀錄與稽核、模型卡與資料說明文件、紅隊測試、事件應變計畫。</p><h3>7-6 實務應用</h3><div class="scroll"><table><thead><tr><th>情境</th><th>主要風險</th><th>控管</th></tr></thead><tbody><tr><td>銀行用 AI 初審貸款</td><td>偏見、可解釋性、法規</td><td>公平性測試、可解釋方法、人工終審</td></tr><tr><td>員工使用外部生成式 AI</td><td>機密外洩</td><td>使用政策、企業版服務、資料遮罩</td></tr><tr><td>對外客服聊天機器人</td><td>幻覺、提示注入</td><td>RAG、輸出過濾、明示是 AI、轉真人機制</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>AI 風險特性：機率性輸出、受資料影響、難以解釋。</li><li>風險管理涵蓋整個生命週期。</li><li>流程：識別 → 分析 → 評量 → 處理 → 監控。</li><li>風險值＝可能性 × 影響。</li><li>四種處理：規避、降低、轉移、接受。</li><li>NIST AI RMF：Govern、Map、Measure、Manage。</li><li>EU AI Act 四級：不可接受、高、有限、最低。</li><li>人在迴路是高風險決策的重要控制。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 公司決定 AI 只提供貸款建議，最終核准一律由專員決定，主要屬於哪種風險處理策略？</p><label><input type="radio" name="riskq0">A. 轉移</label><label><input type="radio" name="riskq0">B. 降低</label><label><input type="radio" name="riskq0">C. 接受</label><label><input type="radio" name="riskq0">D. 忽略</label><div class="ex"><b>答案 B</b>　加入人工複核屬於控制措施，用以降低錯誤決策的可能性與影響。</div></div><div class="q" data-a="1"><p>2. 依歐盟 AI 法，用於招募篩選履歷的 AI 系統通常被歸為？</p><label><input type="radio" name="riskq1">A. 不可接受風險</label><label><input type="radio" name="riskq1">B. 高風險</label><label><input type="radio" name="riskq1">C. 有限風險</label><label><input type="radio" name="riskq1">D. 最低風險</label><div class="ex"><b>答案 B</b>　就業與招募相關的 AI 系統被列為高風險，需符合嚴格義務。</div></div><div class="q" data-a="3"><p>3. NIST AI RMF 的四個核心功能不包含？</p><label><input type="radio" name="riskq2">A. Govern</label><label><input type="radio" name="riskq2">B. Map</label><label><input type="radio" name="riskq2">C. Measure</label><label><input type="radio" name="riskq2">D. Monetize</label><div class="ex"><b>答案 D</b>　四個核心功能是 Govern、Map、Measure、Manage。</div></div><div class="q" data-a="1"><p>4. 攻擊者在網頁中藏入指令，讓讀取網頁的 AI 助理洩漏資料，這是？</p><label><input type="radio" name="riskq3">A. 資料漂移</label><label><input type="radio" name="riskq3">B. 提示注入</label><label><input type="radio" name="riskq3">C. 過擬合</label><label><input type="radio" name="riskq3">D. 模式崩塌</label><div class="ex"><b>答案 B</b>　把惡意指令混入模型讀取的內容，誘使模型偏離原本任務，就是提示注入。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L21201～L21203。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>NIST, AI Risk Management Framework (AI RMF 1.0), 2023。<a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST</a></li><li>European Union, Artificial Intelligence Act（Regulation (EU) 2024/1689）。<a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">EUR-Lex</a></li><li>ISO/IEC 42001:2023 Artificial intelligence — Management system。<a href="https://www.iso.org/standard/81230.html">ISO</a></li><li>CRISP-DM 1.0 Step-by-step data mining guide, 2000。</li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

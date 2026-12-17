@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 相關技術應用</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目一 L211 的線上課程頁，分四章講自然語言處理、電腦視覺、生成式 AI（LLM、幻覺、RAG、微調、提示工程）與多模態 AI。每章有學習目標、圖表式重點、考點速記與可作答的情境練習題，並可記錄讀完進度。像 MOOC 課程單元頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L211">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目一 人工智慧技術應用與規劃・L211</div>
+<h1>AI 相關技術應用</h1>
+<p class="lede">自然語言處理、電腦視覺、生成式 AI 與多模態 AI 各自能解決什麼問題、背後靠什麼技術、在企業裡怎麼用。四章對應官方評鑑內容 L21101 到 L21104。</p>
+<div class="kpis"><div><b>4</b>章</div><div><b>21</b>個小節</div><div><b>15</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#nlp"><span class="no">1</span><span><b>自然語言處理（NLP）技術與應用</b><small>L21101・課本 篇1 第1章</small></span><span class="ck">未讀</span></a><a href="#cv"><span class="no">2</span><span><b>電腦視覺技術與應用</b><small>L21102・課本 篇1 第2章</small></span><span class="ck">未讀</span></a><a href="#genai"><span class="no">3</span><span><b>生成式 AI 技術與應用</b><small>L21103・課本 篇1 第3章</small></span><span class="ck">未讀</span></a><a href="#mm"><span class="no">4</span><span><b>多模態人工智慧應用</b><small>L21104・課本 篇1 第4章</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#nlp">L21101 自然語言處理</a><a href="#cv">L21102 電腦視覺</a><a href="#genai">L21103 生成式 AI</a><a href="#mm">L21104 多模態 AI</a><a href="#sources">來源</a></nav>
+<section class="ch" id="nlp"><div class="w">
+<div class="chhead"><div><div class="code">L21101・第 1 章</div><h2>自然語言處理（NLP）技術與應用</h2></div><span class="bk">對照課本 篇1 第1章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說出 NLP 的處理流程與常見任務</li><li>分辨 NLP、LLM、生成式 AI 三者的關係</li><li>說明 RAG 在企業 NLP 應用中的角色</li><li>依情境挑出適合的 NLP 解法</li></ul></div>
+<div class="body"><h3>1-1 認識自然語言處理</h3><p>自然語言處理（Natural Language Processing, NLP）讓電腦能<b>理解</b>與<b>產生</b>人類語言。前者稱為自然語言理解（NLU），例如判斷一則評論是正評還是負評；後者稱為自然語言生成（NLG），例如自動寫摘要。</p><div class="steps"><div><h4>文字前處理</h4>清除雜訊、統一全半形、斷句。</div><div><h4>斷詞與分詞</h4>中文沒有空格，要先切成詞，例如「機器學習很有趣」→「機器學習／很／有趣」。</div><div><h4>向量化</h4>把詞轉成數字：One-hot、TF-IDF、詞嵌入（Word2Vec）、上下文嵌入（BERT）。</div><div><h4>模型處理</h4>分類、標註、生成等任務模型。</div><div><h4>輸出與評估</h4>依任務選指標，例如分類用 F1，翻譯用 BLEU，摘要用 ROUGE。</div></div><div class="scroll"><table><thead><tr><th>常見任務</th><th>做什麼</th><th>典型應用</th></tr></thead><tbody><tr><td>文本分類</td><td>把整段文字歸類</td><td>垃圾郵件過濾、客訴分類</td></tr><tr><td>情感分析</td><td>判斷正面、負面或中立</td><td>品牌輿情監測、評論分析</td></tr><tr><td>命名實體辨識（NER）</td><td>標出人名、地名、機構、日期等</td><td>合約重點擷取、病歷結構化</td></tr><tr><td>機器翻譯</td><td>A 語言轉 B 語言</td><td>跨境客服、文件翻譯</td></tr><tr><td>文本摘要</td><td>萃取式（挑原句）或抽象式（重寫）</td><td>會議記錄、新聞摘要</td></tr><tr><td>問答系統</td><td>依問題找出或產生答案</td><td>FAQ 機器人、知識庫查詢</td></tr><tr><td>語音辨識與合成</td><td>語音轉文字（ASR）、文字轉語音（TTS）</td><td>客服語音、字幕生成</td></tr></tbody></table></div><div class="vs"><div><h4>傳統表示法</h4><b>One-hot、詞袋（BoW）、TF-IDF</b>：只看詞出現的次數或稀有度，向量又長又稀疏，無法表達「國王」和「皇后」很接近。</div><div><h4>語意表示法</h4><b>詞嵌入與上下文嵌入</b>：把詞放進稠密向量空間，意思相近的詞距離近。BERT 這類模型還能依上下文區分「蘋果手機」和「吃蘋果」。</div></div><div class="tip"><b>考點提醒　</b>TF-IDF 的概念常考：<b>TF</b> 是詞在這篇文章出現的頻率，<b>IDF</b> 是詞在所有文章中的稀有度。「的」「是」這類詞 TF 高但 IDF 很低，所以權重低。</div><h3>1-2 GenAI、LLM 與 NLP 的關係</h3><p>三者常被混用，但層級不同：<b>NLP</b> 是研究領域；<b>大型語言模型（LLM）</b>是目前解決 NLP 任務最強的一類模型；<b>生成式 AI</b> 是「會產生新內容」的 AI，涵蓋文字、圖像、聲音，LLM 是其中處理文字的那一支。</p><div class="cards"><div><h4>NLP：領域</h4>從 1950 年代的規則式系統，到統計式模型，再到深度學習。目標一直是讓機器處理語言。</div><div><h4>LLM：模型</h4>以 Transformer 為基礎、用大量文本預訓練的語言模型。一個模型就能做分類、翻譯、摘要、問答。</div><div><h4>生成式 AI：能力</h4>強調「生成」：LLM 生成文字，擴散模型生成圖像，還有生成語音、影片的模型。</div></div><div class="scroll"><table><thead><tr><th>架構</th><th>代表</th><th>擅長</th></tr></thead><tbody><tr><td>Encoder-only</td><td>BERT</td><td>理解類任務：分類、NER、語意搜尋</td></tr><tr><td>Decoder-only</td><td>GPT 系列與多數聊天型 LLM</td><td>生成類任務：對話、寫作、程式</td></tr><tr><td>Encoder-Decoder</td><td>T5、早期機器翻譯模型</td><td>輸入轉輸出：翻譯、摘要</td></tr></tbody></table></div><p>2017 年的論文〈Attention Is All You Need〉提出 <b>Transformer</b>，以<b>自注意力機制</b>讓每個詞同時參考句中所有其他詞，取代 RNN 逐字處理的方式，可以平行運算，也更能掌握長距離關係。這是今天 LLM 的共同基礎。</p><h3>1-3 三者合一的魅力與商業價值</h3><p>以前每個 NLP 任務要各自收資料、各自訓練模型；LLM 出現後，企業可以用<b>同一個模型</b>加上提示詞，處理過去需要好幾個專案的工作，導入門檻大幅降低。</p><div class="cards"><div><h4>客服自動化</h4>智慧客服回答常見問題，複雜案件再轉真人，並自動產生通話摘要。</div><div><h4>知識管理</h4>把散落的規章、手冊變成可對話查詢的知識庫。</div><div><h4>文件處理</h4>合約審閱、發票與報告的重點擷取，自動填入系統。</div><div><h4>行銷與內容</h4>產生多版本文案、在地化翻譯、社群輿情分析。</div></div><div class="tip"><b>考點提醒　</b>評估商業價值時，題目常要你分辨「適合用 NLP 解決」與「其實是流程或資料問題」。只要輸入或輸出主要是文字或語音，就是 NLP 的範圍。</div><h3>1-5 RAG 的角色與使用要點</h3><p><b>檢索增強生成（Retrieval-Augmented Generation, RAG）</b>：先從企業自己的資料庫找出相關段落，再連同問題一起交給 LLM 回答。好處是答案有依據、資料可隨時更新，不必重新訓練模型。詳細流程在第 3 章。</p><ul><li>適合：內部規章查詢、產品手冊問答、法規比對等「答案在自家文件裡」的情境。</li><li>使用要點：文件切段（chunking）大小要合適、檢索品質決定回答品質、回答要附上引用來源、注意文件的存取權限。</li></ul><h3>1-6 實務應用</h3><div class="scroll"><table><thead><tr><th>情境</th><th>建議做法</th><th>理由</th></tr></thead><tbody><tr><td>每天上萬則評論要分正負評</td><td>情感分析模型，或用 LLM 批次分類</td><td>典型文本分類任務</td></tr><tr><td>員工想問公司請假規定</td><td>RAG 知識庫問答</td><td>答案在內部文件，需要最新且可追溯</td></tr><tr><td>從上千份合約找出違約金條款</td><td>NER 加資訊擷取，或 LLM 擷取後人工複核</td><td>結構化擷取，需保留人工審核</td></tr><tr><td>把客服通話整理成工單</td><td>語音辨識（ASR）加摘要</td><td>先轉文字，再做 NLG</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>NLU 是理解，NLG 是生成；NLP 包含兩者。</li><li>中文 NLP 的第一步通常是斷詞。</li><li>TF-IDF 權重高代表「在這篇常出現、在其他篇少見」。</li><li>Transformer 靠自注意力機制，可平行運算，是 LLM 的基礎。</li><li>BERT 是 Encoder，擅長理解；GPT 是 Decoder，擅長生成。</li><li>RAG 讓 LLM 依據外部文件回答，不用重新訓練。</li><li>翻譯看 BLEU，摘要看 ROUGE，分類看準確率與 F1。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 某電商想自動把每天的商品評論分成正評、負評、中立，最直接對應哪一種 NLP 任務？</p><label><input type="radio" name="nlpq0">A. 命名實體辨識</label><label><input type="radio" name="nlpq0">B. 情感分析</label><label><input type="radio" name="nlpq0">C. 機器翻譯</label><label><input type="radio" name="nlpq0">D. 文本摘要</label><div class="ex"><b>答案 B</b>　判斷文字的情緒傾向就是情感分析，屬於文本分類的一種。</div></div><div class="q" data-a="1"><p>2. 在 TF-IDF 中，「的」這個字通常權重很低，主要原因是？</p><label><input type="radio" name="nlpq1">A. TF 太低</label><label><input type="radio" name="nlpq1">B. IDF 太低，幾乎每篇文章都有</label><label><input type="radio" name="nlpq1">C. 它不是名詞</label><label><input type="radio" name="nlpq1">D. 它無法斷詞</label><div class="ex"><b>答案 B</b>　IDF 衡量稀有度，出現在幾乎所有文件的詞 IDF 接近 0，所以整體權重低。</div></div><div class="q" data-a="1"><p>3. 下列關於 Transformer 的敘述何者正確？</p><label><input type="radio" name="nlpq2">A. 必須逐字依序處理，無法平行化</label><label><input type="radio" name="nlpq2">B. 以自注意力機制讓每個詞參考整句其他詞</label><label><input type="radio" name="nlpq2">C. 只能用於影像</label><label><input type="radio" name="nlpq2">D. 是 RNN 的一種</label><div class="ex"><b>答案 B</b>　Transformer 以自注意力取代循環結構，可平行運算，也較能處理長距離依賴。</div></div><div class="q" data-a="2"><p>4. 公司想讓員工用對話方式查詢最新的內部規章，而且答案要附出處，最適合的做法是？</p><label><input type="radio" name="nlpq3">A. 從零訓練一個 LLM</label><label><input type="radio" name="nlpq3">B. 只用提示工程</label><label><input type="radio" name="nlpq3">C. RAG</label><label><input type="radio" name="nlpq3">D. 情感分析</label><div class="ex"><b>答案 C</b>　答案在內部文件、需要隨時更新並可追溯，正是 RAG 的典型情境。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#cv">下一章：電腦視覺技術與應用</a></div>
+</div></section><section class="ch" id="cv"><div class="w">
+<div class="chhead"><div><div class="code">L21102・第 2 章</div><h2>電腦視覺技術與應用</h2></div><span class="bk">對照課本 篇1 第2章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>分辨影像分類、物件偵測、影像分割等任務</li><li>說出電腦視覺從 CNN 到 ViT 的發展脈絡</li><li>認識視覺生成式 AI 的主要技術</li><li>依產業情境挑選電腦視覺任務與評估指標</li></ul></div>
+<div class="body"><h3>2-1 介紹電腦視覺</h3><p>電腦視覺（Computer Vision, CV）讓機器從影像或影片中「看懂」內容。對電腦來說，一張彩色照片就是一個「高 × 寬 × 3（RGB）」的數字陣列，模型要從這些像素值中找出邊緣、紋理、形狀，最後辨識出物體。</p><div class="scroll"><table><thead><tr><th>任務</th><th>輸出</th><th>例子</th></tr></thead><tbody><tr><td>影像分類</td><td>整張圖一個類別</td><td>這張 X 光片是否有肺炎</td></tr><tr><td>物件偵測</td><td>每個物體的類別加框（bounding box）</td><td>路口影像中的車、行人位置</td></tr><tr><td>語意分割</td><td>每個像素的類別，不分個體</td><td>自駕車辨識哪裡是道路、哪裡是人行道</td></tr><tr><td>實例分割</td><td>每個像素的類別，並區分不同個體</td><td>分出畫面裡的第 1 個人、第 2 個人</td></tr><tr><td>光學字元辨識（OCR）</td><td>影像中的文字</td><td>發票、證件自動辨識</td></tr><tr><td>姿態估計</td><td>人體關節點位置</td><td>運動分析、跌倒偵測</td></tr><tr><td>影像生成與編輯</td><td>新的影像</td><td>商品圖生成、背景替換</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>分不清楚時記這句：<b>分類回答「是什麼」，偵測回答「是什麼、在哪裡」，分割回答「每個像素屬於什麼」</b>。</div><h3>2-2 電腦視覺的發展歷史</h3><div class="steps"><div><h4>手工特徵時代</h4>SIFT、HOG 等由人設計的特徵，再交給 SVM 分類。</div><div><h4>CNN 興起</h4>1998 年 LeNet 辨識手寫數字；2012 年 AlexNet 在 ImageNet 競賽大幅領先，開啟深度學習熱潮。</div><div><h4>更深的網路</h4>VGG、GoogLeNet，再到 2015 年 ResNet 用殘差連接訓練上百層網路。</div><div><h4>偵測與分割</h4>R-CNN 系列（兩階段）、YOLO（單階段、即時）、U-Net（醫學影像分割）。</div><div><h4>Transformer 進場</h4>2020 年 Vision Transformer（ViT）把影像切成小方塊當成「詞」處理。</div></div><div class="cards"><div><h4>卷積層</h4>用小濾波器在影像上滑動，抓出局部特徵，例如邊緣與紋理。</div><div><h4>池化層</h4>縮小特徵圖、保留重要資訊，減少運算量。</div><div><h4>全連接層</h4>把萃取出的特徵整合起來做最後分類。</div></div><p>CNN 的關鍵優勢是<b>參數共享</b>與<b>局部連接</b>：同一個濾波器在整張圖重複使用，參數遠少於全連接網路，也天生適合影像的空間結構。</p><h3>2-3 正在崛起的視覺生成式 AI</h3><div class="vs"><div><h4>GAN（生成對抗網路）</h4><b>生成器</b>負責造假圖，<b>判別器</b>負責分辨真假，兩者互相對抗而進步。生成速度快，但訓練不穩定，常見問題是模式崩塌（只會生出少數幾種圖）。</div><div><h4>擴散模型（Diffusion）</h4>訓練時逐步在圖上加雜訊，學會「去雜訊」；生成時從純雜訊一步步還原成圖。品質與多樣性高，是目前文生圖主流，缺點是步驟多、較慢。</div></div><p>文生圖系統通常把文字提示轉成向量，作為擴散模型去雜訊的條件，因此同時用到 NLP 與 CV，這也是第 4 章多模態的例子。</p><h3>2-4 電腦視覺的應用</h3><div class="scroll"><table><thead><tr><th>產業</th><th>應用</th><th>常用任務</th></tr></thead><tbody><tr><td>製造</td><td>產線瑕疵檢測（AOI）</td><td>分類、偵測、分割</td></tr><tr><td>醫療</td><td>X 光、CT 病灶標示</td><td>分類、分割</td></tr><tr><td>零售</td><td>無人商店、貨架缺貨偵測</td><td>偵測、追蹤</td></tr><tr><td>交通</td><td>車牌辨識、自駕車感知</td><td>OCR、偵測、分割</td></tr><tr><td>金融</td><td>證件辨識、人臉驗證（eKYC）</td><td>OCR、人臉辨識</td></tr><tr><td>農業</td><td>病蟲害辨識、果實計數</td><td>分類、偵測</td></tr></tbody></table></div><h3>2-5 未來發展與 2-6 實務應用</h3><ul><li><b>邊緣運算</b>：模型直接跑在攝影機或工廠設備上，降低延遲與頻寬，也保護隱私。</li><li><b>少樣本與自監督學習</b>：瑕疵樣本少時，用資料增強、遷移學習或預訓練模型降低標註需求。</li><li><b>視覺語言模型</b>：看圖回答問題、描述影像，走向多模態。</li></ul><div class="scroll"><table><thead><tr><th>指標</th><th>意義</th><th>用在</th></tr></thead><tbody><tr><td>準確率、精確率、召回率</td><td>分類是否正確</td><td>影像分類</td></tr><tr><td>IoU（交並比）</td><td>預測框與真實框重疊面積 ÷ 聯集面積</td><td>物件偵測、分割</td></tr><tr><td>mAP</td><td>各類別平均精確率的平均</td><td>物件偵測整體表現</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>瑕疵檢測這類「漏抓代價很高」的情境，題目通常要你重視<b>召回率</b>：寧可多報幾個疑似瑕疵，也不要讓瑕疵品出貨。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>分類＝是什麼；偵測＝是什麼＋在哪（框）；分割＝每個像素。</li><li>語意分割不分個體，實例分割要分個體。</li><li>CNN 靠卷積抓局部特徵、參數共享；ResNet 用殘差連接解決深層網路難訓練。</li><li>YOLO 是單階段即時偵測；U-Net 常用於醫學影像分割。</li><li>ViT 把影像切成方塊，用 Transformer 處理。</li><li>GAN＝生成器 vs 判別器；擴散模型＝學會去雜訊。</li><li>IoU 衡量框的重疊程度，mAP 衡量偵測整體表現。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="2"><p>1. 自駕車需要知道畫面中每一個像素是道路、人行道還是天空，但不需要區分是哪一台車，應使用哪種任務？</p><label><input type="radio" name="cvq0">A. 影像分類</label><label><input type="radio" name="cvq0">B. 物件偵測</label><label><input type="radio" name="cvq0">C. 語意分割</label><label><input type="radio" name="cvq0">D. 實例分割</label><div class="ex"><b>答案 C</b>　逐像素分類且不區分個體，就是語意分割。</div></div><div class="q" data-a="0"><p>2. 物件偵測模型的預測框與標註框，交集面積 40、聯集面積 100，IoU 為多少？</p><label><input type="radio" name="cvq1">A. 0.4</label><label><input type="radio" name="cvq1">B. 0.6</label><label><input type="radio" name="cvq1">C. 2.5</label><label><input type="radio" name="cvq1">D. 40</label><div class="ex"><b>答案 A</b>　IoU＝交集 ÷ 聯集＝40 ÷ 100＝0.4。</div></div><div class="q" data-a="1"><p>3. 關於擴散模型的敘述，何者正確？</p><label><input type="radio" name="cvq2">A. 由生成器與判別器互相對抗</label><label><input type="radio" name="cvq2">B. 透過學習逐步去除雜訊來生成影像</label><label><input type="radio" name="cvq2">C. 只能做影像分類</label><label><input type="radio" name="cvq2">D. 生成速度一定比 GAN 快</label><div class="ex"><b>答案 B</b>　擴散模型學會從雜訊逐步還原影像；對抗架構是 GAN。擴散模型步驟多，通常比 GAN 慢。</div></div><div class="q" data-a="2"><p>4. 工廠想偵測產品瑕疵，但瑕疵樣本非常少，下列做法最不適合的是？</p><label><input type="radio" name="cvq3">A. 資料增強</label><label><input type="radio" name="cvq3">B. 使用預訓練模型做遷移學習</label><label><input type="radio" name="cvq3">C. 從零訓練一個超大型 CNN</label><label><input type="radio" name="cvq3">D. 異常偵測方法只學正常樣本</label><div class="ex"><b>答案 C</b>　樣本少時從零訓練大型模型容易過擬合；資料增強、遷移學習、異常偵測都是常見解法。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#genai">下一章：生成式 AI 技術與應用</a></div>
+</div></section><section class="ch" id="genai"><div class="w">
+<div class="chhead"><div><div class="code">L21103・第 3 章</div><h2>生成式 AI 技術與應用</h2></div><span class="bk">對照課本 篇1 第3章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明 LLM 如何被訓練與產生文字</li><li>解釋幻覺的成因與降低方法</li><li>比較 RAG、微調與提示工程的適用時機</li><li>說出常見提示技巧與生成式 AI 的應用</li></ul></div>
+<div class="body"><h3>3-1 生成式 AI 的內涵</h3><div class="vs"><div><h4>鑑別式 AI</h4>學習「輸入 → 標籤」的邊界，回答「這是什麼」。例：判斷郵件是否為垃圾郵件、預測客戶會不會流失。</div><div><h4>生成式 AI</h4>學習資料本身的分布，能<b>產生新的內容</b>。例：寫文案、生成圖片、寫程式、合成語音。</div></div><p>生成式 AI 的代表技術：文字靠 <b>LLM</b>（Transformer），圖像靠<b>擴散模型</b>與 GAN，早期還有<b>變分自編碼器（VAE）</b>。</p><h3>3-2 大型語言模型（LLM）</h3><div class="steps"><div><h4>預訓練</h4>用海量文本做「預測下一個詞元（token）」，學會語言與知識。</div><div><h4>指令微調</h4>用「指令－回答」範例教模型聽懂指令（SFT）。</div><div><h4>對齊</h4>用人類回饋強化學習（RLHF）等方法，讓回答更有幫助、更安全。</div><div><h4>推論</h4>使用者輸入提示，模型一個 token 接一個 token 生成回答。</div></div><div class="scroll"><table><thead><tr><th>名詞</th><th>意思</th><th>實務影響</th></tr></thead><tbody><tr><td>Token（詞元）</td><td>模型處理文字的最小單位，可能是字、詞或詞的一部分</td><td>計費與長度限制都以 token 計算</td></tr><tr><td>上下文視窗</td><td>一次能讀進的 token 上限</td><td>決定能放多少文件與對話紀錄</td></tr><tr><td>Temperature</td><td>取樣隨機程度，越高越有創意、越低越穩定</td><td>客服、擷取用低值；發想文案用高值</td></tr><tr><td>參數量</td><td>模型權重的數量</td><td>通常越大越強，但推論成本越高</td></tr><tr><td>知識截止日</td><td>預訓練資料的最後時間點</td><td>之後的事模型不知道，需靠 RAG 或搜尋</td></tr></tbody></table></div><div class="mmref"><b>延伸閱讀　</b>LLM 可以依開源與閉源、模型大小、是否具推理能力、部署方式等維度分類，選型時各有取捨，請見跨課程專題 <a href="../../model-matrix/">模型分類矩陣</a>。</div><h3>3-3 LLM 的幻覺問題</h3><p><b>幻覺（Hallucination）</b>是模型產生看起來合理、實際上錯誤或捏造的內容，例如編出不存在的法條或論文。成因在於 LLM 的本質是預測「最可能的下一個詞」，而不是查證事實。</p><div class="cards"><div><h4>知識不足</h4>問題超出訓練資料，或在知識截止日之後。</div><div><h4>提示模糊</h4>問題不清楚，模型只好「猜」。</div><div><h4>過度自信</h4>模型被訓練成流暢回答，比較少說「不知道」。</div><div><h4>長文遺失</h4>資訊放在很長的上下文中段，容易被忽略。</div></div><h3>3-4 用 RAG 降低幻覺</h3><div class="steps"><div><h4>文件切段</h4>把文件切成適當大小的段落（chunk）。</div><div><h4>向量化</h4>用嵌入模型把每段轉成向量，存入向量資料庫。</div><div><h4>檢索</h4>把使用者問題也轉成向量，找出最相似的幾段。</div><div><h4>增強提示</h4>把檢索到的段落與問題組成提示。</div><div><h4>生成</h4>LLM 依據提供的資料回答，並標註出處。</div></div><div class="tip"><b>考點提醒　</b>RAG 降低幻覺的關鍵是讓模型「有據可答」，但<b>檢索錯了，答案也會錯</b>。常見改善：調整切段大小、混合關鍵字與向量檢索、重新排序（rerank）、要求模型找不到依據就說不知道。</div><h3>3-5 RAG、微調與提示工程</h3><div class="scroll"><table><thead><tr><th>方法</th><th>改變什麼</th><th>適合</th><th>成本</th></tr></thead><tbody><tr><td>提示工程</td><td>只改輸入的提示</td><td>快速驗證、格式控制、一般任務</td><td>最低</td></tr><tr><td>RAG</td><td>提供外部知識</td><td>需要最新或私有知識、要可追溯</td><td>中</td></tr><tr><td>微調（Fine-tuning）</td><td>調整模型權重</td><td>固定的風格、格式、專業用語或特定任務</td><td>較高，需標註資料</td></tr></tbody></table></div><p>常見口訣：<b>缺知識用 RAG，缺行為用微調，先從提示工程開始</b>。微調可以用 <b>LoRA</b> 這類參數高效微調（PEFT）方法，只訓練少量新增參數，大幅降低成本。</p><div class="cards"><div><h4>零樣本（Zero-shot）</h4>直接下指令，不給範例。</div><div><h4>少樣本（Few-shot）</h4>給幾個輸入輸出範例，讓模型照樣做。</div><div><h4>思維鏈（CoT）</h4>要求模型先列出推理步驟再回答，提升推理題正確率。</div><div><h4>角色與格式設定</h4>指定角色、受眾、輸出格式（例如 JSON 或表格）。</div></div><h3>3-6 常見應用與 3-7 未來發展</h3><div class="scroll"><table><thead><tr><th>領域</th><th>應用</th></tr></thead><tbody><tr><td>辦公</td><td>郵件草擬、會議摘要、簡報大綱</td></tr><tr><td>客服</td><td>智慧客服、回覆建議、工單分類</td></tr><tr><td>軟體開發</td><td>程式碼生成、除錯、測試撰寫</td></tr><tr><td>行銷</td><td>文案、商品描述、多語在地化</td></tr><tr><td>知識管理</td><td>企業內部問答（RAG）</td></tr></tbody></table></div><p>發展方向包括：能使用工具、分步完成任務的 <b>AI 代理（Agent）</b>；更長的上下文；小型模型在終端裝置執行；以及同時處理文字、影像、聲音的多模態模型。</p><div class="tip"><b>考點提醒　</b>導入時常考的風險：幻覺、資料外洩（把機密貼進外部服務）、著作權、偏見，以及提示注入（Prompt Injection）攻擊。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>鑑別式學邊界回答「是什麼」，生成式學分布「產生新內容」。</li><li>LLM 訓練三階段：預訓練 → 指令微調 → 對齊（如 RLHF）。</li><li>Temperature 越低越穩定，越高越多樣。</li><li>幻覺來自「預測下一個詞」的本質，不是查證事實。</li><li>RAG 流程：切段 → 向量化 → 檢索 → 組提示 → 生成。</li><li>缺知識用 RAG，缺行為用微調，先從提示工程開始。</li><li>LoRA 是參數高效微調，只訓練少量參數。</li><li>CoT 讓模型先推理再回答。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 某企業希望客服機器人回答最新的產品規格，規格每週更新，最適合的做法是？</p><label><input type="radio" name="genaiq0">A. 每週重新預訓練 LLM</label><label><input type="radio" name="genaiq0">B. RAG 連接產品規格資料庫</label><label><input type="radio" name="genaiq0">C. 調高 Temperature</label><label><input type="radio" name="genaiq0">D. 只用零樣本提示</label><div class="ex"><b>答案 B</b>　知識經常更新且屬於企業私有資料，RAG 不需重新訓練就能用最新內容回答。</div></div><div class="q" data-a="0"><p>2. 希望 LLM 每次回答的格式與用語都固定、像公司法務的寫法，且已有上千筆範例，較適合？</p><label><input type="radio" name="genaiq1">A. 微調</label><label><input type="radio" name="genaiq1">B. 提高 Temperature</label><label><input type="radio" name="genaiq1">C. 增加上下文視窗</label><label><input type="radio" name="genaiq1">D. 改用影像模型</label><div class="ex"><b>答案 A</b>　要改變模型「行為」與風格，並有足夠範例時，適合微調，例如用 LoRA。</div></div><div class="q" data-a="1"><p>3. 下列何者最可能造成 LLM 幻覺？</p><label><input type="radio" name="genaiq2">A. 提問明確且提供參考資料</label><label><input type="radio" name="genaiq2">B. 問題超出模型的訓練知識範圍</label><label><input type="radio" name="genaiq2">C. Temperature 設為 0</label><label><input type="radio" name="genaiq2">D. 輸出格式設為 JSON</label><div class="ex"><b>答案 B</b>　模型沒有相關知識時仍會依機率產生流暢文字，容易捏造內容。</div></div><div class="q" data-a="1"><p>4. 在提示中加入「請一步一步推理」屬於哪種技巧？</p><label><input type="radio" name="genaiq3">A. 少樣本提示</label><label><input type="radio" name="genaiq3">B. 思維鏈提示</label><label><input type="radio" name="genaiq3">C. RAG</label><label><input type="radio" name="genaiq3">D. 微調</label><div class="ex"><b>答案 B</b>　要求模型先寫出推理步驟，是思維鏈（Chain-of-Thought）提示。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#mm">下一章：多模態人工智慧應用</a></div>
+</div></section><section class="ch" id="mm"><div class="w">
+<div class="chhead"><div><div class="code">L21104・第 4 章</div><h2>多模態人工智慧應用</h2></div><span class="bk">對照課本 篇1 第4章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明什麼是模態與多模態 AI</li><li>比較早期、中期、晚期融合</li><li>認識對比學習與視覺語言模型</li><li>說出多模態 AI 在人機介面與決策上的價值</li></ul></div>
+<div class="body"><h3>4-1 簡介多模態 AI</h3><p><b>模態（Modality）</b>是資訊的形式，例如文字、影像、聲音、影片、感測器數據。<b>多模態 AI</b> 能同時理解或產生兩種以上的模態，例如看照片回答問題、聽語音後產生文字摘要、依文字生成圖片。</p><p>人類本來就是多模態地理解世界：看表情、聽語氣、讀文字。單一模態常有資訊缺口，例如只看文字聽不出諷刺語氣，多模態可以互補。</p><div class="scroll"><table><thead><tr><th>融合方式</th><th>怎麼做</th><th>優缺點</th></tr></thead><tbody><tr><td>早期融合</td><td>在輸入或特徵層就把不同模態合併</td><td>能學到模態間細部關係，但資料要對齊、維度高</td></tr><tr><td>晚期融合</td><td>各模態分別建模，最後合併結果（例如投票、加權）</td><td>簡單、某模態缺失也能運作，但難以捕捉交互作用</td></tr><tr><td>中期（混合）融合</td><td>在模型中間層交換資訊，例如交叉注意力</td><td>兼顧兩者，是目前大型多模態模型的主流</td></tr></tbody></table></div><h3>4-2 流行的多模態 AI 模型</h3><div class="cards"><div><h4>CLIP（對比學習）</h4>用大量圖文配對訓練，讓配對的圖與文在向量空間中靠近。可做零樣本影像分類、以文搜圖，也是文生圖系統常用的文字理解元件。</div><div><h4>視覺語言模型（VLM）</h4>把影像編碼後接上 LLM，可以看圖回答問題、描述圖片、讀圖表與文件。</div><div><h4>文生圖與文生影片</h4>以文字為條件的擴散模型，依提示詞生成圖像或影片。</div><div><h4>語音多模態</h4>語音辨識、語音合成，以及可直接語音對話的模型。</div></div><div class="mmref"><b>延伸閱讀　</b>多模態是模型分類的維度之一，不同模型支援的輸入與輸出模態各不相同，請見跨課程專題 <a href="../../model-matrix/">模型分類矩陣</a>。</div><h3>4-3 多模態 AI 應用情境</h3><div class="scroll"><table><thead><tr><th>情境</th><th>輸入模態</th><th>輸出</th></tr></thead><tbody><tr><td>保險理賠</td><td>事故照片＋報案文字</td><td>損失評估與理賠建議</td></tr><tr><td>醫療輔助</td><td>影像＋病歷文字</td><td>診斷建議、報告草稿</td></tr><tr><td>零售</td><td>商品照片</td><td>自動產生商品描述與標籤</td></tr><tr><td>製造</td><td>影像＋感測器數據</td><td>異常偵測與原因說明</td></tr><tr><td>教育</td><td>講課影片</td><td>字幕、摘要、測驗題</td></tr><tr><td>無障礙</td><td>相機畫面</td><td>為視障者語音描述環境</td></tr></tbody></table></div><h3>4-4 提升人機介面、4-5 提升決策力</h3><div class="vs"><div><h4>人機介面（HCI）</h4>使用者可以用最自然的方式互動：拍照提問、語音對話、畫草圖。降低使用門檻，例如現場技師拍下設備面板，直接問怎麼排除故障。</div><div><h4>決策支援</h4>整合多種來源的資訊，讓判斷更完整。例如同時看影像、文字紀錄與數據，比只看單一資料更不容易誤判。</div></div><div class="tip"><b>考點提醒　</b>題目若描述「同時使用影像與文字」或「語音對話加上畫面理解」，答案多半指向多模態 AI。</div><h3>4-6 未來發展與 4-7 實務應用</h3><ul><li>原生多模態：從訓練一開始就同時處理多種模態，而不是把單模態模型拼起來。</li><li>即時互動：低延遲的語音與視訊對話。</li><li>具身智慧：結合視覺、語言與動作，讓機器人理解指令並操作實體世界。</li></ul><div class="tip"><b>考點提醒　</b>多模態導入的挑戰：<b>資料對齊</b>（影像和文字要正確配對）、<b>標註成本</b>、<b>運算成本</b>較高，以及影像、聲音可能含個人資料（如人臉、聲紋）的<b>隱私</b>問題。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>模態＝資訊形式；多模態＝同時處理兩種以上。</li><li>早期融合在特徵層合併；晚期融合在結果層合併；中期融合用交叉注意力在中間層互動。</li><li>CLIP 以對比學習對齊圖文，可做零樣本分類與以文搜圖。</li><li>VLM＝影像編碼器＋LLM，可看圖問答。</li><li>多模態價值：更自然的人機介面、更完整的決策資訊。</li><li>挑戰：資料對齊、標註與運算成本、隱私。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 保險公司想讓系統同時參考事故照片和報案文字來評估理賠，這屬於？</p><label><input type="radio" name="mmq0">A. 單模態 NLP</label><label><input type="radio" name="mmq0">B. 多模態 AI</label><label><input type="radio" name="mmq0">C. 傳統規則系統</label><label><input type="radio" name="mmq0">D. 強化學習</label><div class="ex"><b>答案 B</b>　同時處理影像與文字兩種模態，就是多模態 AI。</div></div><div class="q" data-a="2"><p>2. 各模態分別訓練模型，最後把預測結果加權平均，屬於哪種融合方式？</p><label><input type="radio" name="mmq1">A. 早期融合</label><label><input type="radio" name="mmq1">B. 中期融合</label><label><input type="radio" name="mmq1">C. 晚期融合</label><label><input type="radio" name="mmq1">D. 對比融合</label><div class="ex"><b>答案 C</b>　在決策或結果層才合併，是晚期融合。</div></div><div class="q" data-a="0"><p>3. CLIP 的主要訓練方式是？</p><label><input type="radio" name="mmq2">A. 讓配對的圖片與文字向量靠近、不配對的遠離</label><label><input type="radio" name="mmq2">B. 逐步去除雜訊</label><label><input type="radio" name="mmq2">C. 生成器與判別器對抗</label><label><input type="radio" name="mmq2">D. 預測下一個像素</label><div class="ex"><b>答案 A</b>　CLIP 使用對比學習，把配對的圖文拉近、不配對的推遠。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L21101～L21104。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>Vaswani et al., 2017, Attention Is All You Need。<a href="https://arxiv.org/abs/1706.03762">arXiv</a></li><li>Devlin et al., 2018, BERT。<a href="https://arxiv.org/abs/1810.04805">arXiv</a></li><li>He et al., 2015, Deep Residual Learning（ResNet）。<a href="https://arxiv.org/abs/1512.03385">arXiv</a></li><li>Dosovitskiy et al., 2020, An Image is Worth 16x16 Words（ViT）。<a href="https://arxiv.org/abs/2010.11929">arXiv</a></li><li>Ho et al., 2020, Denoising Diffusion Probabilistic Models。<a href="https://arxiv.org/abs/2006.11239">arXiv</a></li><li>Lewis et al., 2020, Retrieval-Augmented Generation。<a href="https://arxiv.org/abs/2005.11401">arXiv</a></li><li>Hu et al., 2021, LoRA。<a href="https://arxiv.org/abs/2106.09685">arXiv</a></li><li>Radford et al., 2021, CLIP。<a href="https://arxiv.org/abs/2103.00020">arXiv</a></li><li>Wei et al., 2022, Chain-of-Thought Prompting。<a href="https://arxiv.org/abs/2201.11903">arXiv</a></li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

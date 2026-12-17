@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大數據在人工智慧之應用</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目二 L224 的線上課程頁，分四章講大數據與機器學習（資料量與模型表現、特徵平台、MLOps 資料管線）、大數據在鑑別式 AI 的應用（推薦、詐欺偵測、預測維護、信用評分）、大數據在生成式 AI 的應用（預訓練語料、資料清洗去重、合成資料、RAG 知識庫）與大數據隱私保護、安全與合規（個資法、GDPR、去識別化、差分隱私、資料主權）。附練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600;white-space:pre-wrap}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L224">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目二 大數據處理分析與應用・L224</div>
+<h1>大數據在人工智慧之應用</h1>
+<p class="lede">資料是 AI 的燃料：大數據如何支撐機器學習、鑑別式 AI 與生成式 AI，以及使用大數據時的隱私、安全與合規。四章對應官方評鑑內容 L22401 到 L22404。</p>
+<div class="kpis"><div><b>4</b>章</div><div><b>11</b>個小節</div><div><b>11</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#bdml"><span class="no">1</span><span><b>大數據與機器學習</b><small>L22401</small></span><span class="ck">未讀</span></a><a href="#disc"><span class="no">2</span><span><b>大數據在鑑別式 AI 中的應用</b><small>L22402</small></span><span class="ck">未讀</span></a><a href="#gen"><span class="no">3</span><span><b>大數據在生成式 AI 中的應用</b><small>L22403</small></span><span class="ck">未讀</span></a><a href="#comp"><span class="no">4</span><span><b>大數據隱私保護、安全與合規</b><small>L22404</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#bdml">L22401 大數據與機器學習</a><a href="#disc">L22402 鑑別式 AI</a><a href="#gen">L22403 生成式 AI</a><a href="#comp">L22404 隱私安全合規</a><a href="#sources">來源</a></nav>
+<section class="ch" id="bdml"><div class="w">
+<div class="chhead"><div><div class="code">L22401・第 1 章</div><h2>大數據與機器學習</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明資料量、品質與模型表現的關係</li><li>描述機器學習的資料管線</li><li>認識特徵平台與分散式訓練</li></ul></div>
+<div class="body"><h3>資料量與模型表現</h3><p>一般而言，資料越多，模型越能學到泛化規律、越不容易過擬合；複雜的深度學習模型尤其需要大量資料。但<b>品質比數量重要</b>：大量含錯誤標籤或偏差的資料，只會讓模型更有把握地犯錯。</p><div class="cards"><div><h4>資料多、模型簡單</h4>表現可能受模型能力限制（欠擬合）。</div><div><h4>資料少、模型複雜</h4>容易過擬合，可用遷移學習、資料增強。</div><div><h4>資料多、模型複雜</h4>深度學習與大型語言模型的成功條件，但運算成本高。</div></div><h3>機器學習的資料管線</h3><div class="steps"><div><h4>擷取</h4>從資料湖、倉儲、串流取得資料。</div><div><h4>驗證</h4>檢查綱要、分布、缺值是否異常。</div><div><h4>特徵工程</h4>大規模計算特徵，例如近 30 天消費次數。</div><div><h4>訓練</h4>分散式訓練、超參數搜尋。</div><div><h4>部署與監控</h4>監控資料漂移，觸發再訓練。</div></div><p><b>特徵平台（Feature Store）</b>集中管理特徵的定義與計算，讓訓練與線上預測使用一致的特徵，避免「訓練與服務偏差」。大量資料的訓練可用 Spark MLlib 或分散式深度學習（資料平行、模型平行）。</p></div>
+<div class="keys"><h4>考點速記</h4><ul><li>資料多有助泛化，但品質比數量重要。</li><li>資料管線：擷取 → 驗證 → 特徵 → 訓練 → 部署監控。</li><li>特徵平台確保訓練與線上特徵一致。</li><li>資料平行：各機器分批資料；模型平行：模型拆在多台機器。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. 模型在離線評估表現很好，上線後卻變差，發現線上特徵的計算方式和訓練時不同。這個問題可用什麼改善？</p><label><input type="radio" name="bdmlq0">A. 特徵平台</label><label><input type="radio" name="bdmlq0">B. 提高學習率</label><label><input type="radio" name="bdmlq0">C. 增加圖表</label><label><input type="radio" name="bdmlq0">D. 改用圓餅圖</label><div class="ex"><b>答案 A</b>　特徵平台統一特徵定義與計算，避免訓練與服務偏差。</div></div><div class="q" data-a="1"><p>2. 下列敘述何者正確？</p><label><input type="radio" name="bdmlq1">A. 資料越多一定越好，不需在意品質</label><label><input type="radio" name="bdmlq1">B. 大量錯誤標籤會讓模型學到錯誤規律</label><label><input type="radio" name="bdmlq1">C. 資料少時應用最複雜的模型</label><label><input type="radio" name="bdmlq1">D. 資料管線不需要監控</label><div class="ex"><b>答案 B</b>　資料品質不佳時，量越大反而越強化錯誤。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#disc">下一章：大數據在鑑別式 AI 中的應用</a></div>
+</div></section><section class="ch" id="disc"><div class="w">
+<div class="chhead"><div><div class="code">L22402・第 2 章</div><h2>大數據在鑑別式 AI 中的應用</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說出鑑別式 AI 結合大數據的典型應用</li><li>說明推薦系統的主要方法</li><li>針對不平衡資料選擇評估方式</li></ul></div>
+<div class="body"><h3>典型應用</h3><div class="scroll"><table><thead><tr><th>應用</th><th>使用的大數據</th><th>常用方法</th></tr></thead><tbody><tr><td>推薦系統</td><td>瀏覽、點擊、購買紀錄</td><td>協同過濾、內容過濾、深度推薦模型</td></tr><tr><td>詐欺偵測</td><td>交易、裝置、地點、行為序列</td><td>梯度提升、異常偵測、圖分析</td></tr><tr><td>預測性維護</td><td>感測器時間序列</td><td>時間序列模型、異常偵測</td></tr><tr><td>信用評分</td><td>還款紀錄、交易行為</td><td>邏輯迴歸、梯度提升（需可解釋）</td></tr><tr><td>客戶流失預測</td><td>使用頻率、客服紀錄</td><td>分類模型</td></tr><tr><td>需求預測</td><td>歷史銷售、天氣、節慶</td><td>時間序列、梯度提升</td></tr></tbody></table></div><h3>推薦系統</h3><div class="vs"><div><h4>協同過濾</h4>「和你相似的人也喜歡」。依使用者或物品之間的行為相似度推薦，或用矩陣分解。問題：新用戶、新商品沒有紀錄（<b>冷啟動</b>）。</div><div><h4>內容過濾</h4>「和你喜歡的東西相似」。依物品本身的屬性推薦，能處理新商品，但推薦較缺乏驚喜。</div></div><p>實務多用<b>混合式</b>推薦。評估指標除了準確度，還有點擊率、轉換率、覆蓋率、多樣性。</p><h3>不平衡資料</h3><p>詐欺、故障等事件通常只占不到 1%。這時<b>準確率會失真</b>，應看召回率、精確率、F1、PR-AUC，並用重新抽樣或類別權重處理不平衡。</p><div class="tip"><b>考點提醒　</b>題目若出現「事件很少見」的情境，答案多半與「不要只看準確率」或「處理類別不平衡」有關。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>鑑別式應用：推薦、詐欺、預測維護、信用評分、流失、需求預測。</li><li>協同過濾有冷啟動問題；內容過濾可處理新商品。</li><li>不平衡資料不能只看準確率，要看召回率、F1、PR-AUC。</li><li>信用評分等受監管情境重視可解釋性。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 新上架、還沒有任何購買紀錄的商品，較適合用哪種推薦方法？</p><label><input type="radio" name="discq0">A. 協同過濾</label><label><input type="radio" name="discq0">B. 內容過濾</label><label><input type="radio" name="discq0">C. 關聯規則</label><label><input type="radio" name="discq0">D. RFM</label><div class="ex"><b>答案 B</b>　內容過濾依商品屬性推薦，不需要過去的互動紀錄。</div></div><div class="q" data-a="2"><p>2. 詐欺交易只占 0.2%，評估模型時最不適合單獨使用的指標是？</p><label><input type="radio" name="discq1">A. 召回率</label><label><input type="radio" name="discq1">B. F1</label><label><input type="radio" name="discq1">C. 準確率</label><label><input type="radio" name="discq1">D. PR-AUC</label><div class="ex"><b>答案 C</b>　全部猜正常也有 99.8% 準確率，準確率在不平衡資料下會失真。</div></div><div class="q" data-a="0"><p>3. 工廠利用感測器數據預測設備何時可能故障，屬於？</p><label><input type="radio" name="discq2">A. 預測性維護</label><label><input type="radio" name="discq2">B. 推薦系統</label><label><input type="radio" name="discq2">C. 情感分析</label><label><input type="radio" name="discq2">D. RAG</label><div class="ex"><b>答案 A</b>　利用設備時序資料預測故障，是預測性維護。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#gen">下一章：大數據在生成式 AI 中的應用</a></div>
+</div></section><section class="ch" id="gen"><div class="w">
+<div class="chhead"><div><div class="code">L22403・第 3 章</div><h2>大數據在生成式 AI 中的應用</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明大型模型預訓練需要的資料與處理步驟</li><li>認識合成資料的用途與風險</li><li>說明企業資料如何透過 RAG 與微調用於生成式 AI</li></ul></div>
+<div class="body"><h3>預訓練資料</h3><p>大型語言模型用數兆個 token 的文字預訓練，來源包括網頁、書籍、程式碼、百科、論文等。資料處理是模型品質的關鍵。</p><div class="steps"><div><h4>收集</h4>網頁爬取、授權資料、公開資料集。</div><div><h4>過濾</h4>移除低品質、色情暴力、垃圾內容。</div><div><h4>去重</h4>刪除重複與近似重複文件，避免模型死背。</div><div><h4>去個資</h4>移除或遮罩個人資料。</div><div><h4>配比</h4>調整不同來源與語言的比例。</div><div><h4>分詞</h4>轉成 token 供模型訓練。</div></div><div class="tip"><b>考點提醒　</b>資料的語言比例會影響模型在該語言的表現；繁體中文資料較少，是在地化模型要克服的問題之一。</div><h3>企業資料與生成式 AI</h3><div class="scroll"><table><thead><tr><th>方式</th><th>需要的資料</th><th>重點</th></tr></thead><tbody><tr><td>RAG</td><td>文件、知識庫、FAQ</td><td>切段、向量化、更新與權限控管</td></tr><tr><td>微調</td><td>高品質的指令與回答範例</td><td>少而精，品質重於數量</td></tr><tr><td>評估</td><td>有標準答案的測試題組</td><td>衡量正確性、幻覺率</td></tr><tr><td>人類回饋</td><td>使用者評分、偏好比較</td><td>用於改進與對齊</td></tr></tbody></table></div><h3>合成資料</h3><p>用生成模型產生「統計特性相似但不是真人」的資料，用途包括：補足稀少類別、保護隱私、產生測試資料、產生微調用的範例。</p><ul><li>風險一：合成資料可能仍洩漏原始資料的個人資訊。</li><li>風險二：模型反覆用自己生成的資料訓練，品質可能逐代退化（模型崩潰）。</li><li>風險三：放大原始資料中的偏見。</li></ul></div>
+<div class="keys"><h4>考點速記</h4><ul><li>預訓練資料處理：收集 → 過濾 → 去重 → 去個資 → 配比 → 分詞。</li><li>去重避免模型死背、提升泛化。</li><li>企業資料進入生成式 AI：RAG、微調、評估、人類回饋。</li><li>微調資料品質重於數量。</li><li>合成資料可補足稀少類別與保護隱私，但有洩漏、模型崩潰、偏見風險。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="3"><p>1. LLM 預訓練前對資料做「去重」的主要目的不包括？</p><label><input type="radio" name="genq0">A. 避免模型死背重複內容</label><label><input type="radio" name="genq0">B. 提升泛化能力</label><label><input type="radio" name="genq0">C. 減少不必要的運算</label><label><input type="radio" name="genq0">D. 讓模型記住更多個資</label><div class="ex"><b>答案 D</b>　去重的目的是提升品質與效率，不是記住個資；個資反而應移除。</div></div><div class="q" data-a="0"><p>2. 醫療資料稀少又敏感，想擴充訓練資料並降低隱私風險，可考慮？</p><label><input type="radio" name="genq1">A. 合成資料</label><label><input type="radio" name="genq1">B. 公開上傳原始病歷</label><label><input type="radio" name="genq1">C. 刪除所有資料</label><label><input type="radio" name="genq1">D. 只用圖表</label><div class="ex"><b>答案 A</b>　合成資料可補充樣本並降低直接使用真實個資的風險，但仍需檢查洩漏。</div></div><div class="q" data-a="0"><p>3. 模型反覆以自身生成的資料訓練，導致品質逐代下降，稱為？</p><label><input type="radio" name="genq2">A. 模型崩潰</label><label><input type="radio" name="genq2">B. 資料漂移</label><label><input type="radio" name="genq2">C. 過擬合</label><label><input type="radio" name="genq2">D. 冷啟動</label><div class="ex"><b>答案 A</b>　這種現象稱為模型崩潰（Model Collapse）。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#comp">下一章：大數據隱私保護、安全與合規</a></div>
+</div></section><section class="ch" id="comp"><div class="w">
+<div class="chhead"><div><div class="code">L22404・第 4 章</div><h2>大數據隱私保護、安全與合規</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說出大數據情境的隱私風險</li><li>選擇合適的隱私保護技術</li><li>認識主要法規要求與資料安全措施</li></ul></div>
+<div class="body"><h3>大數據的隱私風險</h3><p>單看每一份資料都不敏感，<b>串接多個資料集</b>後就可能認出特定個人（再識別）。大數據分析也可能推論出當事人沒有提供的敏感資訊，例如從購物紀錄推測懷孕或健康狀況。</p><h3>保護技術</h3><div class="scroll"><table><thead><tr><th>技術</th><th>做法</th></tr></thead><tbody><tr><td>資料最小化</td><td>只蒐集、保留必要資料，設定保存期限</td></tr><tr><td>假名化、去識別化</td><td>替換或移除識別欄位（假名化資料仍屬個資）</td></tr><tr><td>K-匿名、L-多樣性</td><td>讓每筆資料在準識別欄位上與至少 K−1 筆相同</td></tr><tr><td>差分隱私</td><td>在統計結果中加入可控雜訊</td></tr><tr><td>聯邦學習</td><td>資料不集中，只交換模型更新</td></tr><tr><td>加密</td><td>傳輸與儲存加密；同態加密可在加密狀態下運算</td></tr><tr><td>資料遮罩</td><td>對開發與測試人員隱藏敏感欄位</td></tr></tbody></table></div><h3>法規與合規</h3><div class="cards"><div><h4>台灣個人資料保護法</h4>蒐集、處理、利用個資需有特定目的與法定依據；病歷、基因等特種個資原則禁止處理，除非符合例外。</div><div><h4>歐盟 GDPR</h4>合法性基礎、資料可攜權、被遺忘權、資料保護影響評估（DPIA）、違規最高罰全球年營業額 4%。</div><div><h4>跨境傳輸與資料主權</h4>資料傳輸到其他國家需符合當地與來源國規範。</div><div><h4>產業規範</h4>金融、醫療等有額外的資料保護要求。</div></div><p>安全措施：<b>最小權限</b>存取控管、多因素驗證、存取日誌與稽核、資料分級分類、外洩事件應變與通報流程。國際標準 ISO/IEC 27001（資訊安全）與 ISO/IEC 27701（隱私資訊管理）常作為管理制度依據。</p></div>
+<div class="keys"><h4>考點速記</h4><ul><li>串接多個資料集可能造成再識別。</li><li>假名化資料仍屬個資。</li><li>K-匿名、差分隱私、聯邦學習、加密、遮罩是常見保護技術。</li><li>GDPR：合法性基礎、被遺忘權、DPIA、最高 4% 罰款。</li><li>最小權限、稽核日誌、資料分級是基本安全措施。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. 分別看都已去除姓名的兩份資料，串接後卻能認出特定個人，這種風險稱為？</p><label><input type="radio" name="compq0">A. 再識別</label><label><input type="radio" name="compq0">B. 資料漂移</label><label><input type="radio" name="compq0">C. 冷啟動</label><label><input type="radio" name="compq0">D. 過擬合</label><div class="ex"><b>答案 A</b>　多個資料集串接後可能還原身分，稱為再識別風險。</div></div><div class="q" data-a="0"><p>2. 在公布統計結果時加入可控制的雜訊，以保護個人隱私，稱為？</p><label><input type="radio" name="compq1">A. 差分隱私</label><label><input type="radio" name="compq1">B. 資料遮罩</label><label><input type="radio" name="compq1">C. 同態加密</label><label><input type="radio" name="compq1">D. 假名化</label><div class="ex"><b>答案 A</b>　差分隱私透過加入雜訊，保證單一個人的資料對結果影響很小。</div></div><div class="q" data-a="0"><p>3. 只讓員工存取完成工作所需的最少資料，是哪一項原則？</p><label><input type="radio" name="compq2">A. 最小權限</label><label><input type="radio" name="compq2">B. 資料可攜</label><label><input type="radio" name="compq2">C. 被遺忘權</label><label><input type="radio" name="compq2">D. 資料配比</label><div class="ex"><b>答案 A</b>　最小權限原則是基本的資料安全措施。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L22401～L22404。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>全國法規資料庫，個人資料保護法。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021">law.moj.gov.tw</a></li><li>European Union, General Data Protection Regulation（Regulation (EU) 2016/679）。<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">EUR-Lex</a></li><li>Shumailov et al., 2024, AI models collapse when trained on recursively generated data, Nature 631。</li><li>Koren, Bell & Volinsky, 2009, Matrix Factorization Techniques for Recommender Systems, IEEE Computer。</li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

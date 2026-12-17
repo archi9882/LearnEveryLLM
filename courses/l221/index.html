@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機率統計基礎</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目二 L221 的線上課程頁，分三章講敘述性統計與資料摘要（集中趨勢、離散程度、偏態、四分位數、箱形圖）、機率分佈與資料分佈模型（常態、二項、泊松、指數、中央極限定理）與假設檢定與統計推論（信賴區間、p 值、型一型二錯誤、t 檢定、卡方、ANOVA、A/B 測試）。附 Python 範例與練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600;white-space:pre-wrap}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L221">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目二 大數據處理分析與應用・L221</div>
+<h1>機率統計基礎</h1>
+<p class="lede">描述資料、理解分布、從樣本推論母體：大數據分析的統計底子。三章對應官方評鑑內容 L22101 到 L22103。</p>
+<div class="kpis"><div><b>3</b>章</div><div><b>9</b>個小節</div><div><b>10</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#desc"><span class="no">1</span><span><b>敘述性統計與資料摘要技術</b><small>L22101</small></span><span class="ck">未讀</span></a><a href="#dist"><span class="no">2</span><span><b>機率分佈與資料分佈模型</b><small>L22102</small></span><span class="ck">未讀</span></a><a href="#test"><span class="no">3</span><span><b>假設檢定與統計推論</b><small>L22103</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#desc">L22101 敘述性統計</a><a href="#dist">L22102 機率分佈</a><a href="#test">L22103 假設檢定</a><a href="#sources">來源</a></nav>
+<section class="ch" id="desc"><div class="w">
+<div class="chhead"><div><div class="code">L22101・第 1 章</div><h2>敘述性統計與資料摘要技術</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>計算並解讀集中趨勢與離散程度</li><li>用偏態、峰態與四分位數描述分布形狀</li><li>選擇合適的摘要圖表</li></ul></div>
+<div class="body"><h3>集中趨勢與離散程度</h3><div class="scroll"><table><thead><tr><th>統計量</th><th>定義</th><th>特性</th></tr></thead><tbody><tr><td>平均數</td><td>總和 ÷ 個數</td><td>受極端值影響大</td></tr><tr><td>中位數</td><td>排序後位於中間的值</td><td>不受極端值影響，適合收入、房價</td></tr><tr><td>眾數</td><td>出現次數最多的值</td><td>可用於類別資料</td></tr><tr><td>全距</td><td>最大值－最小值</td><td>只看兩端，受極端值影響</td></tr><tr><td>變異數、標準差</td><td>與平均數差距平方的平均及其平方根</td><td>最常用的離散指標</td></tr><tr><td>四分位距（IQR）</td><td>Q3－Q1</td><td>中間 50% 的範圍，不受極端值影響</td></tr><tr><td>變異係數（CV）</td><td>標準差 ÷ 平均數</td><td>比較不同單位或尺度的離散程度</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>樣本變異數分母用 <b>n−1</b>（不偏估計），母體變異數分母用 n。pandas 的 .std() 預設 n−1，NumPy 的 np.std() 預設 n。</div><h3>分布形狀</h3><div class="vs"><div><h4>右偏（正偏）</h4>長尾在右邊，<b>平均數 > 中位數 > 眾數</b>。例：所得、房價。</div><div><h4>左偏（負偏）</h4>長尾在左邊，<b>平均數 < 中位數 < 眾數</b>。例：簡單考試的分數。</div></div><p><b>峰態</b>描述尾巴厚薄：峰態高代表極端值較多。<b>箱形圖</b>一次呈現最小值、Q1、中位數、Q3、最大值與離群值（超出 1.5 倍 IQR 的點）。</p><h3>資料摘要技術</h3><div class="cards"><div><h4>次數分配表與直方圖</h4>看數值資料的分布。</div><div><h4>長條圖、圓餅圖</h4>比較類別資料的數量或比例。</div><div><h4>交叉表（列聯表）</h4>看兩個類別變數的關係。</div><div><h4>相關矩陣、散布圖</h4>看數值變數間的線性關係。</div></div><pre class="code"><code>import pandas as pd
+s = pd.Series([2, 3, 3, 5, 7, 40])
+print(s.mean(), s.median(), s.mode()[0])   # 10.0 4.0 3
+print(s.quantile([0.25, 0.75]).tolist())     # [3.0, 6.5]
+print(s.describe())                           # 一次看完摘要</code></pre><div class="tip"><b>考點提醒　</b>相關不等於因果。相關係數只衡量<b>線性</b>關係，r＝0 不代表沒有任何關係。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>有極端值時用中位數與 IQR 描述資料。</li><li>右偏：平均數 > 中位數；左偏：平均數 < 中位數。</li><li>樣本變異數分母 n−1。</li><li>變異係數用於比較不同尺度的離散程度。</li><li>箱形圖離群值：超出 Q1−1.5IQR 或 Q3＋1.5IQR。</li><li>相關不等於因果。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 某公司員工年薪分布中，少數高階主管年薪極高，描述「一般員工」年薪較適合？</p><label><input type="radio" name="descq0">A. 平均數</label><label><input type="radio" name="descq0">B. 中位數</label><label><input type="radio" name="descq0">C. 全距</label><label><input type="radio" name="descq0">D. 變異數</label><div class="ex"><b>答案 B</b>　右偏且有極端值時，中位數較能代表一般情況。</div></div><div class="q" data-a="0"><p>2. 若一組資料平均數為 80、中位數為 70，分布最可能為？</p><label><input type="radio" name="descq1">A. 右偏</label><label><input type="radio" name="descq1">B. 左偏</label><label><input type="radio" name="descq1">C. 對稱</label><label><input type="radio" name="descq1">D. 均勻</label><div class="ex"><b>答案 A</b>　平均數被右側長尾拉高，大於中位數，屬於右偏。</div></div><div class="q" data-a="1"><p>3. A 產品重量平均 100 克、標準差 5 克；B 產品平均 10 克、標準差 2 克。哪個相對離散程度較大？</p><label><input type="radio" name="descq2">A. A</label><label><input type="radio" name="descq2">B. B</label><label><input type="radio" name="descq2">C. 一樣</label><label><input type="radio" name="descq2">D. 無法比較</label><div class="ex"><b>答案 B</b>　變異係數 A＝5%，B＝20%，B 的相對離散程度較大。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#dist">下一章：機率分佈與資料分佈模型</a></div>
+</div></section><section class="ch" id="dist"><div class="w">
+<div class="chhead"><div><div class="code">L22102・第 2 章</div><h2>機率分佈與資料分佈模型</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>分辨離散與連續分布並選對模型</li><li>運用常態分布與 Z 分數</li><li>解釋中央極限定理的意義</li></ul></div>
+<div class="body"><h3>常見分布</h3><div class="scroll"><table><thead><tr><th>分布</th><th>類型</th><th>描述</th><th>例子</th></tr></thead><tbody><tr><td>伯努利</td><td>離散</td><td>一次試驗，成功或失敗</td><td>一位顧客是否點擊</td></tr><tr><td>二項</td><td>離散</td><td>n 次獨立試驗的成功次數，平均 np</td><td>100 位顧客中點擊人數</td></tr><tr><td>泊松</td><td>離散</td><td>單位時間或空間內事件次數，平均＝變異數＝λ</td><td>每小時客服來電數</td></tr><tr><td>均勻</td><td>連續或離散</td><td>每個值機率相同</td><td>隨機抽號</td></tr><tr><td>常態</td><td>連續</td><td>鐘形、對稱，由 μ 與 σ 決定</td><td>身高、量測誤差</td></tr><tr><td>指數</td><td>連續</td><td>事件之間的等待時間</td><td>兩通來電的間隔</td></tr><tr><td>冪律、長尾</td><td>連續或離散</td><td>少數極大、多數很小</td><td>網站流量、社群追蹤數</td></tr></tbody></table></div><h3>常態分布與 Z 分數</h3><p><b>Z 分數＝（x－μ）÷ σ</b>，代表離平均數幾個標準差。常態分布中約 68% 在 ±1σ、95% 在 ±2σ（精確為 ±1.96σ）、99.7% 在 ±3σ。</p><div class="tip"><b>考點提醒　</b>考試分數平均 70、標準差 10，考 90 分的 Z＝2，約贏過 97.7% 的人。</div><h3>中央極限定理</h3><p>不論母體分布長什麼樣子，只要樣本數夠大（常見經驗值 n ≥ 30），<b>樣本平均數的分布會接近常態</b>，平均等於母體平均 μ，標準差為 σ ÷ √n（稱為<b>標準誤</b>）。這讓我們可以用常態分布做信賴區間與假設檢定。</p><pre class="code"><code>import numpy as np
+rng = np.random.default_rng(0)
+pop = rng.exponential(scale=2, size=100_000)   # 明顯右偏的母體
+means = [rng.choice(pop, 50).mean() for _ in range(2000)]
+print(round(np.mean(means), 2))   # 約 2，接近母體平均
+print(round(np.std(means), 2))    # 約 2/√50 ≈ 0.28</code></pre></div>
+<div class="keys"><h4>考點速記</h4><ul><li>離散：伯努利、二項、泊松；連續：常態、指數、均勻。</li><li>泊松平均＝變異數＝λ；指數描述等待時間。</li><li>Z＝（x－μ）÷σ；68／95／99.7。</li><li>中央極限定理：樣本平均數近似常態，標準誤＝σ÷√n。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 「客服中心每小時接到的電話數」最適合用哪種分布描述？</p><label><input type="radio" name="distq0">A. 常態</label><label><input type="radio" name="distq0">B. 泊松</label><label><input type="radio" name="distq0">C. 均勻</label><label><input type="radio" name="distq0">D. 伯努利</label><div class="ex"><b>答案 B</b>　單位時間內事件發生次數，是泊松分布的典型例子。</div></div><div class="q" data-a="1"><p>2. 母體標準差為 20，抽樣 n＝100，樣本平均數的標準誤為？</p><label><input type="radio" name="distq1">A. 20</label><label><input type="radio" name="distq1">B. 2</label><label><input type="radio" name="distq1">C. 0.2</label><label><input type="radio" name="distq1">D. 200</label><div class="ex"><b>答案 B</b>　標準誤＝σ÷√n＝20÷10＝2。</div></div><div class="q" data-a="1"><p>3. 中央極限定理說明的是？</p><label><input type="radio" name="distq2">A. 母體一定是常態</label><label><input type="radio" name="distq2">B. 樣本數夠大時，樣本平均數的分布近似常態</label><label><input type="radio" name="distq2">C. 樣本越大變異數越大</label><label><input type="radio" name="distq2">D. 所有資料都對稱</label><div class="ex"><b>答案 B</b>　不論母體形狀，大樣本下樣本平均數的抽樣分布近似常態。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#test">下一章：假設檢定與統計推論</a></div>
+</div></section><section class="ch" id="test"><div class="w">
+<div class="chhead"><div><div class="code">L22103・第 3 章</div><h2>假設檢定與統計推論</h2></div></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>寫出虛無假設與對立假設並解讀 p 值</li><li>分辨型一、型二錯誤與檢定力</li><li>依資料型態選擇檢定方法</li><li>把 A/B 測試當成假設檢定來設計</li></ul></div>
+<div class="body"><h3>檢定的邏輯</h3><div class="steps"><div><h4>設定假設</h4>虛無假設 H0（沒有差異）與對立假設 H1（有差異）。</div><div><h4>選顯著水準</h4>常用 α＝0.05。</div><div><h4>計算檢定統計量</h4>例如 t 值。</div><div><h4>求 p 值</h4>在 H0 為真時，看到這麼極端結果的機率。</div><div><h4>下結論</h4>p < α 就拒絕 H0；否則不拒絕 H0。</div></div><div class="tip"><b>考點提醒　</b>p 值<b>不是</b>「H0 為真的機率」。不拒絕 H0 也不代表證明 H0 成立，只是證據不足。</div><div class="scroll"><table><thead><tr><th></th><th>H0 為真</th><th>H0 為假</th></tr></thead><tbody><tr><td>拒絕 H0</td><td><b>型一錯誤</b>（α，偽陽性）</td><td>正確（檢定力 1−β）</td></tr><tr><td>不拒絕 H0</td><td>正確</td><td><b>型二錯誤</b>（β，偽陰性）</td></tr></tbody></table></div><h3>信賴區間</h3><p>95% 信賴區間＝樣本平均 ± 1.96 × 標準誤。意思是：重複抽樣很多次，用同樣方法做出的區間約有 95% 會包含真正的母體平均。樣本越大，區間越窄。</p><h3>常用檢定方法</h3><div class="scroll"><table><thead><tr><th>檢定</th><th>用途</th><th>例子</th></tr></thead><tbody><tr><td>單樣本 t 檢定</td><td>樣本平均與某個值比較</td><td>平均重量是否為 500 克</td></tr><tr><td>獨立樣本 t 檢定</td><td>兩組平均數比較</td><td>新舊網頁的平均停留時間</td></tr><tr><td>成對 t 檢定</td><td>同一群人前後比較</td><td>訓練前後的測驗分數</td></tr><tr><td>ANOVA（變異數分析）</td><td>三組以上平均數比較</td><td>三種廣告的平均點擊數</td></tr><tr><td>卡方檢定</td><td>類別變數的獨立性或配適度</td><td>性別與購買偏好是否相關</td></tr><tr><td>相關檢定</td><td>兩數值變數的相關是否顯著</td><td>廣告費與營收</td></tr><tr><td>無母數檢定</td><td>不符合常態假設時</td><td>Mann-Whitney U、Wilcoxon</td></tr></tbody></table></div><p><b>A/B 測試</b>就是假設檢定：隨機把使用者分到 A、B 兩組，比較轉換率等指標。要事先決定樣本數與檢定期間，不要「看到顯著就停」，否則會提高型一錯誤率。同時比較很多指標時要注意<b>多重比較</b>問題。</p><pre class="code"><code>from scipy import stats
+a = [12, 15, 14, 10, 13, 15, 11]
+b = [16, 18, 15, 17, 19, 16, 18]
+t, p = stats.ttest_ind(a, b)
+print(p &lt; 0.05)   # True：兩組平均數有顯著差異</code></pre></div>
+<div class="keys"><h4>考點速記</h4><ul><li>p < α 拒絕 H0；p 值不是 H0 為真的機率。</li><li>型一錯誤＝誤判有差異（α）；型二錯誤＝漏判差異（β）。</li><li>檢定力＝1−β，樣本越大檢定力越高。</li><li>兩組比較用 t 檢定，三組以上用 ANOVA，類別關聯用卡方。</li><li>A/B 測試要事先定樣本數，避免提早偷看。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. A/B 測試中，實際上新舊版本沒有差異，卻判定新版較好，這是？</p><label><input type="radio" name="testq0">A. 型一錯誤</label><label><input type="radio" name="testq0">B. 型二錯誤</label><label><input type="radio" name="testq0">C. 抽樣誤差為零</label><label><input type="radio" name="testq0">D. 檢定力</label><div class="ex"><b>答案 A</b>　H0 為真卻拒絕 H0，是型一錯誤。</div></div><div class="q" data-a="1"><p>2. 想比較北、中、南三個門市的平均客單價是否不同，適合？</p><label><input type="radio" name="testq1">A. 卡方檢定</label><label><input type="radio" name="testq1">B. ANOVA</label><label><input type="radio" name="testq1">C. 成對 t 檢定</label><label><input type="radio" name="testq1">D. 相關分析</label><div class="ex"><b>答案 B</b>　三組以上平均數比較用 ANOVA。</div></div><div class="q" data-a="1"><p>3. 某檢定 p 值＝0.03，α＝0.05，正確結論是？</p><label><input type="radio" name="testq2">A. 接受 H0</label><label><input type="radio" name="testq2">B. 拒絕 H0</label><label><input type="radio" name="testq2">C. H0 為真的機率是 3%</label><label><input type="radio" name="testq2">D. 需要更多資料才能說</label><div class="ex"><b>答案 B</b>　p 值小於顯著水準，拒絕虛無假設。</div></div><div class="q" data-a="1"><p>4. 想檢定「性別」與「是否購買」兩個類別變數是否有關，應使用？</p><label><input type="radio" name="testq3">A. t 檢定</label><label><input type="radio" name="testq3">B. 卡方獨立性檢定</label><label><input type="radio" name="testq3">C. ANOVA</label><label><input type="radio" name="testq3">D. 迴歸</label><div class="ex"><b>答案 B</b>　兩個類別變數的關聯用卡方獨立性檢定。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L22101～L22103。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>OpenIntro Statistics（免費統計教科書）。<a href="https://www.openintro.org/book/os/">openintro.org</a></li><li>SciPy stats 文件。<a href="https://docs.scipy.org/doc/scipy/reference/stats.html">scipy.org</a></li><li>pandas 官方文件。<a href="https://pandas.pydata.org/docs/">pandas.pydata.org</a></li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

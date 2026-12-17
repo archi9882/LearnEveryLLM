@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機器學習基礎數學</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目三 L231 的線上課程頁，分三章講機率統計（線性迴歸、sigmoid、邏輯迴歸、softmax、貝氏定理、交叉熵）、線性代數（向量、矩陣、內積、空間映射、特徵值與 PCA）與數值優化（損失函數、梯度下降、學習率、優化器、反向傳播）。附 Python 範例、考點速記與練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L231">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目三 機器學習技術與應用・L231</div>
+<h1>機器學習基礎數學</h1>
+<p class="lede">機器學習背後的三塊數學：用機率統計描述不確定性，用線性代數表示資料與模型，用數值優化找出最好的參數。三章對應官方評鑑內容 L23101 到 L23103。</p>
+<div class="kpis"><div><b>3</b>章</div><div><b>13</b>個小節</div><div><b>11</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#prob"><span class="no">1</span><span><b>機率／統計之機器學習基礎應用</b><small>L23101・課本 篇2 第1章</small></span><span class="ck">未讀</span></a><a href="#linalg"><span class="no">2</span><span><b>線性代數之機器學習基礎應用</b><small>L23102・課本 篇2 第2章</small></span><span class="ck">未讀</span></a><a href="#opt"><span class="no">3</span><span><b>數值優化技術與方法</b><small>L23103・課本 篇2 第3章</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#prob">L23101 機率統計</a><a href="#linalg">L23102 線性代數</a><a href="#opt">L23103 數值優化</a><a href="#sources">來源</a></nav>
+<section class="ch" id="prob"><div class="w">
+<div class="chhead"><div><div class="code">L23101・第 1 章</div><h2>機率／統計之機器學習基礎應用</h2></div><span class="bk">對照課本 篇2 第1章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>解釋統計概念在機器學習中扮演的角色</li><li>從線性迴歸推到邏輯迴歸與多類分類</li><li>會算期望值、變異數與貝氏定理</li><li>說出常見機率分布與損失函數的關係</li></ul></div>
+<div class="body"><h3>1-1 統計學是現代 AI 的起點</h3><p>機器學習本質上是「從樣本推論母體」：用有限的資料找出規律，再拿來預測沒看過的資料。這正是統計學的核心問題。</p><div class="scroll"><table><thead><tr><th>統計量</th><th>公式或意義</th><th>機器學習中的用途</th></tr></thead><tbody><tr><td>平均數（期望值）</td><td>E[X]＝Σ x·P(x)</td><td>特徵標準化、預測的中心</td></tr><tr><td>變異數、標準差</td><td>Var(X)＝E[(X－μ)²]</td><td>衡量離散程度、標準化</td></tr><tr><td>共變異數、相關係數</td><td>兩變數一起變動的程度，相關係數介於 −1 與 1</td><td>特徵篩選、多重共線性</td></tr><tr><td>條件機率</td><td>P(A|B)＝P(A∩B) ÷ P(B)</td><td>分類模型輸出 P(類別|特徵)</td></tr></tbody></table></div><div class="cards"><div><h4>常態分布</h4>鐘形、由平均數與標準差決定。約 68% 落在 ±1σ、95% 落在 ±2σ、99.7% 落在 ±3σ。</div><div><h4>伯努利、二項分布</h4>是或否的結果，例如點擊與否。二元分類的機率模型。</div><div><h4>均勻分布</h4>每個值機率相同，常用在隨機初始化。</div><div><h4>泊松分布</h4>單位時間內事件發生次數，例如每小時來電數。</div></div><p><b>貝氏定理</b>：P(A|B)＝P(B|A)·P(A) ÷ P(B)。它讓我們用「事前機率」加上「新證據」更新成「事後機率」，是單純貝氏分類器（Naive Bayes）的基礎。</p><div class="tip"><b>考點提醒　</b>貝氏計算題常見陷阱：檢測準確率 99%，但疾病盛行率只有 1% 時，陽性者真正患病的機率只有約 50%。一定要把事前機率算進去。</div><h3>1-2 用 sigmoid 函數讓迴歸線輸出機率</h3><p>線性迴歸的輸出可以是任何實數，不能直接當成機率。把它丟進 <b>sigmoid 函數</b> σ(z)＝1 ÷ (1＋e<sup>−z</sup>)，輸出就會被壓到 0 到 1 之間，這就是<b>邏輯迴歸（Logistic Regression）</b>。雖然名字有「迴歸」，它其實是<b>分類</b>模型。</p><ul><li>z＝0 時 σ＝0.5；z 越大越接近 1，越小越接近 0。</li><li>常以 0.5 為門檻判斷類別，門檻可依業務需求調整。</li><li>訓練時用<b>二元交叉熵（Log Loss）</b>當損失函數，等同於最大化資料的概似（最大概似估計，MLE）。</li></ul><h3>1-3 簡單的線性迴歸分析</h3><p>簡單線性迴歸 ŷ＝w·x＋b，用一條直線描述 x 與 y 的關係。用<b>最小平方法</b>找出讓誤差平方和最小的 w 與 b，相當於以<b>均方誤差（MSE）</b>作為損失函數。</p><div class="scroll"><table><thead><tr><th>指標</th><th>公式</th><th>解讀</th></tr></thead><tbody><tr><td>MSE</td><td>平均（y－ŷ）²</td><td>放大大誤差，單位是平方</td></tr><tr><td>RMSE</td><td>√MSE</td><td>與 y 同單位，易解讀</td></tr><tr><td>MAE</td><td>平均 |y－ŷ|</td><td>對離群值較不敏感</td></tr><tr><td>R²</td><td>1－殘差平方和 ÷ 總平方和</td><td>模型解釋了多少比例的變異，越接近 1 越好</td></tr></tbody></table></div><h3>1-4 從線性迴歸到多類分類</h3><p>多類分類時，模型對每個類別各算一個分數，再用 <b>softmax</b> 把分數轉成總和為 1 的機率：softmax(z<sub>i</sub>)＝e<sup>z<sub>i</sub></sup> ÷ Σ e<sup>z<sub>j</sub></sup>。損失函數用<b>類別交叉熵</b>。</p><div class="scroll"><table><thead><tr><th>問題類型</th><th>輸出層</th><th>損失函數</th></tr></thead><tbody><tr><td>迴歸</td><td>線性輸出</td><td>MSE、MAE</td></tr><tr><td>二元分類</td><td>sigmoid</td><td>二元交叉熵</td></tr><tr><td>多類分類（單一標籤）</td><td>softmax</td><td>類別交叉熵</td></tr><tr><td>多標籤分類</td><td>每個輸出各接 sigmoid</td><td>二元交叉熵</td></tr></tbody></table></div><h3>1-5 範例說明</h3><pre class="code"><code>import numpy as np
+
+# 邏輯迴歸：特徵 x、權重 w、偏差 b
+x = np.array([2.0, 1.0])
+w = np.array([0.8, -0.5])
+b = -0.3
+z = x @ w + b            # 線性部分：1.6 - 0.5 - 0.3 = 0.8
+p = 1 / (1 + np.exp(-z)) # sigmoid
+print(round(p, 3))       # 0.69，預測為正類
+
+# softmax
+scores = np.array([2.0, 1.0, 0.1])
+prob = np.exp(scores) / np.exp(scores).sum()
+print(prob.round(2))     # [0.66 0.24 0.1]</code></pre><div class="tip"><b>考點提醒　</b>程式題常考：<b>@</b> 是矩陣乘法、<b>np.exp</b> 是指數、softmax 結果總和為 1、sigmoid(0)＝0.5。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>機器學習＝從樣本推論母體的統計問題。</li><li>常態分布 68／95／99.7 法則。</li><li>貝氏定理：事後 ∝ 概似 × 事前，別忽略盛行率。</li><li>sigmoid 把實數壓到 0～1，邏輯迴歸是分類模型。</li><li>迴歸用 MSE；二元分類 sigmoid＋二元交叉熵；多類 softmax＋類別交叉熵。</li><li>R² 越接近 1，模型解釋力越高；MAE 對離群值較不敏感。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 邏輯迴歸的敘述何者正確？</p><label><input type="radio" name="probq0">A. 是用來預測連續數值的迴歸模型</label><label><input type="radio" name="probq0">B. 透過 sigmoid 輸出 0 到 1 的機率，用於分類</label><label><input type="radio" name="probq0">C. 輸出層使用 softmax 處理迴歸</label><label><input type="radio" name="probq0">D. 損失函數通常用 MSE</label><div class="ex"><b>答案 B</b>　邏輯迴歸用 sigmoid 輸出機率，屬於分類模型，損失函數為交叉熵。</div></div><div class="q" data-a="1"><p>2. 要把一張圖片分到 10 個互斥類別之一，輸出層與損失函數最適合的組合是？</p><label><input type="radio" name="probq1">A. sigmoid＋MSE</label><label><input type="radio" name="probq1">B. softmax＋類別交叉熵</label><label><input type="radio" name="probq1">C. 線性＋MAE</label><label><input type="radio" name="probq1">D. ReLU＋R²</label><div class="ex"><b>答案 B</b>　單一標籤多類分類用 softmax 輸出機率分布，搭配類別交叉熵。</div></div><div class="q" data-a="1"><p>3. 某疾病盛行率 1%，檢測對患者 99% 呈陽性，對健康者 1% 誤判為陽性。檢測陽性者真正患病的機率約為？</p><label><input type="radio" name="probq2">A. 99%</label><label><input type="radio" name="probq2">B. 50%</label><label><input type="radio" name="probq2">C. 10%</label><label><input type="radio" name="probq2">D. 1%</label><div class="ex"><b>答案 B</b>　患病且陽性 0.01×0.99＝0.0099；健康但陽性 0.99×0.01＝0.0099；兩者各半，約 50%。</div></div><div class="q" data-a="2"><p>4. 資料中有不少極端離群值，想選一個較不受影響的迴歸誤差指標，應選？</p><label><input type="radio" name="probq3">A. MSE</label><label><input type="radio" name="probq3">B. RMSE</label><label><input type="radio" name="probq3">C. MAE</label><label><input type="radio" name="probq3">D. R²</label><div class="ex"><b>答案 C</b>　MAE 取絕對值而非平方，對大誤差不會放大，較不受離群值影響。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#linalg">下一章：線性代數之機器學習基礎應用</a></div>
+</div></section><section class="ch" id="linalg"><div class="w">
+<div class="chhead"><div><div class="code">L23102・第 2 章</div><h2>線性代數之機器學習基礎應用</h2></div><span class="bk">對照課本 篇2 第2章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>用向量與矩陣表示資料與模型</li><li>解釋內積、範數與矩陣乘法的意義</li><li>理解模型是把資料映射到新空間</li><li>說出特徵值分解與 PCA 的關係</li></ul></div>
+<div class="body"><h3>2-1 迴歸線的本質就是線性代數</h3><p>一筆有 d 個特徵的資料是一個<b>向量</b>；n 筆資料排起來就是 n×d 的<b>矩陣 X</b>。線性迴歸 ŷ＝Xw＋b 一次就能算完所有資料的預測，這就是用矩陣運算取代迴圈的原因，也是 GPU 能加速機器學習的關鍵。</p><div class="scroll"><table><thead><tr><th>名詞</th><th>意義</th><th>機器學習中的例子</th></tr></thead><tbody><tr><td>純量</td><td>單一數字</td><td>學習率、偏差 b</td></tr><tr><td>向量</td><td>一列數字</td><td>一筆資料的特徵、詞嵌入</td></tr><tr><td>矩陣</td><td>二維數字表</td><td>整份資料集、神經網路一層的權重</td></tr><tr><td>張量</td><td>三維以上的陣列</td><td>彩色影像（高×寬×通道）、一批影像</td></tr></tbody></table></div><div class="cards"><div><h4>內積（點積）</h4>a·b＝Σ a<sub>i</sub>b<sub>i</sub>。線性模型的核心運算；也衡量兩向量方向是否一致。</div><div><h4>餘弦相似度</h4>a·b ÷（‖a‖‖b‖），介於 −1 到 1，常用於比較文字嵌入、RAG 檢索。</div><div><h4>範數</h4>L2 範數是向量長度（√Σx²）；L1 範數是絕對值總和。分別對應 L2、L1 正則化。</div><div><h4>矩陣乘法</h4>(m×n)·(n×p)＝(m×p)，前者的行數必須等於後者的列數。</div></div><div class="tip"><b>考點提醒　</b>矩陣維度題必考：A 是 3×4、B 是 4×2，則 AB 是 3×2；BA 無法相乘（2 ≠ 3）。</div><h3>2-2 空間映射：資料穿越空間，成為智慧</h3><p>矩陣乘法可以看成<b>線性轉換</b>：把向量旋轉、縮放、投影到另一個空間。神經網路每一層就是「線性轉換＋非線性啟動函數」，一層層把原本糾纏在一起的資料，映射到容易分開的空間。</p><div class="vs"><div><h4>特徵值與特徵向量</h4>若 Av＝λv，v 是方向不被 A 改變的特徵向量，λ 是縮放倍數。對共變異數矩陣做特徵分解，就能找到資料變化最大的方向。</div><div><h4>主成分分析（PCA）</h4>取變異最大的前幾個特徵向量作為新座標軸，把高維資料投影到低維，同時保留最多資訊。常用於降維與視覺化。</div></div><p><b>奇異值分解（SVD）</b>可以分解任何矩陣 A＝UΣV<sup>T</sup>，用於降維、推薦系統（矩陣分解）與資料壓縮。</p><h3>2-3 機器學習（ML）的邏輯步驟</h3><div class="steps"><div><h4>表示</h4>把資料轉成向量或矩陣。</div><div><h4>模型</h4>定義一個帶參數的函數，例如 Xw＋b。</div><div><h4>損失</h4>用一個數字衡量預測與答案的差距。</div><div><h4>優化</h4>調整參數讓損失變小（第 3 章）。</div><div><h4>評估</h4>在沒看過的資料上檢驗。</div></div><h3>2-4 範例說明</h3><pre class="code"><code>import numpy as np
+
+X = np.array([[1, 2],
+              [3, 4],
+              [5, 6]])     # 3 筆資料、2 個特徵：形狀 (3, 2)
+w = np.array([0.5, -1.0])  # 形狀 (2,)
+print(X @ w)               # [-1.5 -2.5 -3.5]
+print(X.shape, X.T.shape)  # (3, 2) (2, 3)
+
+a, b = np.array([1, 0]), np.array([1, 1])
+cos = a @ b / (np.linalg.norm(a) * np.linalg.norm(b))
+print(round(cos, 3))       # 0.707，夾角 45 度</code></pre></div>
+<div class="keys"><h4>考點速記</h4><ul><li>資料是矩陣、一筆資料是向量、影像批次是張量。</li><li>(m×n)(n×p)＝(m×p)，中間維度要相同。</li><li>內積是線性模型的核心；餘弦相似度用於比較嵌入向量。</li><li>L1 範數＝絕對值和；L2 範數＝向量長度。</li><li>神經網路每層＝線性轉換＋非線性啟動。</li><li>PCA 取共變異數矩陣最大特徵值對應的方向來降維。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. 矩陣 A 為 2×3、B 為 3×5，AB 的維度是？</p><label><input type="radio" name="linalgq0">A. 2×5</label><label><input type="radio" name="linalgq0">B. 3×3</label><label><input type="radio" name="linalgq0">C. 5×2</label><label><input type="radio" name="linalgq0">D. 無法相乘</label><div class="ex"><b>答案 A</b>　中間維度 3 相同可以相乘，結果取外側維度 2×5。</div></div><div class="q" data-a="1"><p>2. RAG 系統比較問題與文件段落的語意接近程度，最常用的是？</p><label><input type="radio" name="linalgq1">A. 矩陣反轉</label><label><input type="radio" name="linalgq1">B. 餘弦相似度</label><label><input type="radio" name="linalgq1">C. 行列式</label><label><input type="radio" name="linalgq1">D. L0 範數</label><div class="ex"><b>答案 B</b>　嵌入向量之間常用餘弦相似度衡量語意接近程度。</div></div><div class="q" data-a="1"><p>3. PCA 降維時保留的方向是？</p><label><input type="radio" name="linalgq2">A. 變異最小的方向</label><label><input type="radio" name="linalgq2">B. 共變異數矩陣最大特徵值對應的特徵向量</label><label><input type="radio" name="linalgq2">C. 隨機方向</label><label><input type="radio" name="linalgq2">D. 與標籤最相關的方向</label><div class="ex"><b>答案 B</b>　PCA 是非監督方法，保留資料變異最大的方向，也就是最大特徵值對應的特徵向量。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#opt">下一章：數值優化技術與方法</a></div>
+</div></section><section class="ch" id="opt"><div class="w">
+<div class="chhead"><div><div class="code">L23103・第 3 章</div><h2>數值優化技術與方法</h2></div><span class="bk">對照課本 篇2 第3章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>解釋損失函數、梯度與學習率</li><li>比較批次、隨機、小批次梯度下降</li><li>分辨 SGD、Momentum、RMSProp、Adam</li><li>說明反向傳播與優化器如何合作</li></ul></div>
+<div class="body"><h3>3-1 模型優化的重要概念</h3><p>訓練模型就是找一組參數，讓<b>損失函數</b>最小。<b>梯度</b>是損失對每個參數的偏微分，指向損失上升最快的方向；往反方向走一小步，損失就會下降。這就是<b>梯度下降</b>：w ← w － η·∇L，其中 η 是<b>學習率</b>。</p><div class="cards"><div><h4>學習率太大</h4>步伐太大，在谷底兩側來回震盪，甚至發散。</div><div><h4>學習率太小</h4>收斂很慢，也容易卡在平坦區域。</div><div><h4>局部最小值與鞍點</h4>非凸函數有許多低點，梯度為 0 不代表是全域最小。</div><div><h4>凸函數</h4>只有一個最低點，例如線性迴歸的 MSE，梯度下降保證能找到。</div></div><div class="scroll"><table><thead><tr><th>方法</th><th>每次更新用多少資料</th><th>特性</th></tr></thead><tbody><tr><td>批次梯度下降</td><td>全部資料</td><td>穩定但慢、記憶體需求大</td></tr><tr><td>隨機梯度下降（SGD）</td><td>一筆</td><td>快、雜訊大，有助跳出局部低點</td></tr><tr><td>小批次（Mini-batch）</td><td>一小批，例如 32、64 筆</td><td>兼顧速度與穩定，最常用</td></tr></tbody></table></div><p>名詞：一個 <b>epoch</b> 是所有訓練資料都看過一次；<b>batch size</b> 是一批的筆數；<b>iteration</b> 是更新一次參數。1,000 筆資料、batch size 100，一個 epoch 有 10 次 iteration。</p><h3>3-2 優化器的種類</h3><div class="scroll"><table><thead><tr><th>優化器</th><th>做法</th><th>特色</th></tr></thead><tbody><tr><td>SGD</td><td>只用目前梯度</td><td>簡單，需要仔細調學習率</td></tr><tr><td>Momentum</td><td>累積過去梯度當作慣性</td><td>加速收斂、減少震盪</td></tr><tr><td>AdaGrad</td><td>依各參數歷史梯度平方和調整學習率</td><td>適合稀疏特徵，但學習率會越來越小</td></tr><tr><td>RMSProp</td><td>用梯度平方的移動平均調整學習率</td><td>改善 AdaGrad 學習率衰減過快</td></tr><tr><td>Adam</td><td>結合 Momentum 與 RMSProp</td><td>自適應、收斂快，深度學習最常用的預設選擇</td></tr></tbody></table></div><p>另一種調整方式是<b>學習率排程</b>：一開始用較大學習率，再逐步降低，例如階梯衰減、餘弦退火，或在開頭加入暖身（warm-up）。</p><h3>3-3 反向傳播（BP）與優化器的完美協作</h3><div class="steps"><div><h4>前向傳播</h4>輸入資料一路算到輸出與損失。</div><div><h4>反向傳播</h4>用<b>連鎖律</b>從輸出層往回算每個參數的梯度。</div><div><h4>優化器更新</h4>依梯度與規則（如 Adam）更新參數。</div><div><h4>重複</h4>換下一批資料，直到收斂。</div></div><div class="tip"><b>考點提醒　</b><b>反向傳播負責「算梯度」，優化器負責「用梯度更新參數」</b>，兩者分工不同。深層網路反向傳播時梯度可能越乘越小（梯度消失）或越來越大（梯度爆炸），可用 ReLU、批次正規化、殘差連接、梯度裁剪緩解。</div><h3>3-4 ML 的數值優化流程與 3-5 範例</h3><pre class="code"><code>import numpy as np
+
+# 用梯度下降擬合 y = 2x + 1
+x = np.array([0., 1., 2., 3.])
+y = 2 * x + 1
+w, b, lr = 0.0, 0.0, 0.05
+for epoch in range(500):
+    y_hat = w * x + b
+    err = y_hat - y
+    dw = 2 * (err * x).mean()   # MSE 對 w 的偏微分
+    db = 2 * err.mean()         # MSE 對 b 的偏微分
+    w -= lr * dw                # 往梯度反方向更新
+    b -= lr * db
+print(round(w, 2), round(b, 2)) # 接近 2.0 1.0</code></pre><p>把 lr 改成 0.5 試試看：損失會越來越大而發散，這就是學習率太大的效果。</p></div>
+<div class="keys"><h4>考點速記</h4><ul><li>梯度下降：w ← w － η·∇L。</li><li>學習率太大會震盪或發散，太小收斂慢。</li><li>小批次梯度下降最常用；epoch、batch、iteration 要會換算。</li><li>Adam＝Momentum＋RMSProp，是深度學習常用預設。</li><li>反向傳播用連鎖律算梯度，優化器用梯度更新參數。</li><li>梯度消失可用 ReLU、批次正規化、殘差連接緩解；梯度爆炸可用梯度裁剪。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="0"><p>1. 訓練時損失不降反升、數值越來越大，最可能需要調整？</p><label><input type="radio" name="optq0">A. 調低學習率</label><label><input type="radio" name="optq0">B. 增加 epoch</label><label><input type="radio" name="optq0">C. 增加特徵</label><label><input type="radio" name="optq0">D. 改用更大的模型</label><div class="ex"><b>答案 A</b>　損失發散常是學習率過大，步伐越過最低點，應調低學習率。</div></div><div class="q" data-a="1"><p>2. 有 2,000 筆訓練資料，batch size 為 50，訓練 3 個 epoch 共更新參數幾次？</p><label><input type="radio" name="optq1">A. 40</label><label><input type="radio" name="optq1">B. 120</label><label><input type="radio" name="optq1">C. 150</label><label><input type="radio" name="optq1">D. 6,000</label><div class="ex"><b>答案 B</b>　每個 epoch 有 2000÷50＝40 次 iteration，3 個 epoch 共 120 次。</div></div><div class="q" data-a="2"><p>3. 結合動量與自適應學習率的優化器是？</p><label><input type="radio" name="optq2">A. SGD</label><label><input type="radio" name="optq2">B. AdaGrad</label><label><input type="radio" name="optq2">C. Adam</label><label><input type="radio" name="optq2">D. 批次梯度下降</label><div class="ex"><b>答案 C</b>　Adam 結合 Momentum 的一階動量與 RMSProp 的二階動量。</div></div><div class="q" data-a="1"><p>4. 下列關於反向傳播的敘述何者正確？</p><label><input type="radio" name="optq3">A. 它是一種優化器</label><label><input type="radio" name="optq3">B. 它利用連鎖律計算各參數的梯度</label><label><input type="radio" name="optq3">C. 它只用於線性迴歸</label><label><input type="radio" name="optq3">D. 它負責決定學習率</label><div class="ex"><b>答案 B</b>　反向傳播是計算梯度的方法；更新規則由優化器決定。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L23101～L23103。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>Goodfellow, Bengio & Courville, Deep Learning, MIT Press, 2016，第 2～4、8 章。<a href="https://www.deeplearningbook.org/">線上版</a></li><li>Kingma & Ba, 2014, Adam: A Method for Stochastic Optimization。<a href="https://arxiv.org/abs/1412.6980">arXiv</a></li><li>Rumelhart, Hinton & Williams, 1986, Learning representations by back-propagating errors, Nature 323。</li><li>NumPy 官方文件。<a href="https://numpy.org/doc/stable/">numpy.org</a></li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>

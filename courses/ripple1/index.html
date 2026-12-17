@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漣漪學習：迴圈</title>
+<meta name="claude:search" content="延伸學習頁，從考綱的強化學習、思維鏈與模型評估出發，探索 agent 迴圈、ReAct、LangGraph 狀態圖、迴圈工程與 evals 回饋迴圈。每個節點有故事引子、可在網頁內直接執行的 Python 範例、三級程式練習、往下挖的地基、說明來龍去脈的碰撞時間軸、鄰近概念比較表與往外延伸的出口，上方有可點擊、可縮放的概念星圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600;white-space:pre-wrap}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+
+.hero{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chips a{font-size:14px;text-decoration:none;color:var(--ink);background:var(--tealbg);border-radius:99px;padding:6px 12px;font-weight:600}
+.chips a b{color:var(--teal);margin-inline-end:6px;font-family:"Libre Franklin"}
+.hook{background:var(--clbg);border-radius:14px;padding:20px 22px;margin:14px 0 8px;max-width:900px}
+.hook h3{margin-top:0;color:var(--claret)}
+.tagline{font-size:18px;color:var(--mute);max-width:60ch;margin:4px 0 0}
+.lab{background:var(--card);border-radius:14px;padding:18px;margin:10px 0 18px;max-width:1000px}
+.lab h4{font-size:18px}
+.knobs{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0 10px}
+.knobs label{display:flex;align-items:center;gap:8px;font:600 14px ui-monospace,Menlo,monospace}
+select,button.b{font:600 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.b.pri{background:var(--teal);color:light-dark(#fff,#16160f);border-color:var(--teal)}
+.next{color:light-dark(#fff,#16160f)}
+button.b:disabled{opacity:.6;cursor:wait}
+textarea.ed{width:100%;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border:0;border-radius:10px;padding:14px 16px;resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.bar .st{font-size:14px;color:var(--mute)}
+.outl{font-size:13.5px;font-weight:700;color:var(--mute);margin:10px 0 4px}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:13.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:0;max-height:420px;overflow:auto}
+pre.out.pass{border-color:var(--teal);background:var(--tealbg)}
+pre.out.fail{border-color:var(--claret);background:var(--clbg)}
+.ex3{display:grid;gap:14px;margin:8px 0 18px;max-width:1000px}
+.exer{background:var(--card);border-radius:14px;padding:16px 18px;border-inline-start:6px solid var(--teal)}
+.exer:nth-child(2){border-inline-start-color:var(--ochre)}.exer:nth-child(3){border-inline-start-color:var(--claret)}
+.exer .lv{font:800 13px "Noto Sans TC";color:var(--mute)}
+.exer.ok .lv::after{content:"　已通過";color:var(--teal)}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.conf{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;margin-top:6px;background:var(--warn)}
+.conf.hi{background:var(--tealbg);color:var(--teal)}.conf.no{background:var(--clbg);color:var(--claret)}
+.exits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:8px 0}
+.exits a,.exits div{display:block;background:var(--card);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:15px}
+.exits a:hover,.exits a:focus-visible{background:var(--tealbg)}
+.exits b{display:block;color:var(--teal)}
+.exits .hz b{color:var(--ochre)}
+.exits small{color:var(--mute);display:block;margin-top:4px}
+.hero .atl-main{grid-template-columns:minmax(0,1fr)}
+.askbox{max-width:900px;margin-top:10px}
+.ring{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+
+.dig{list-style:none;padding:0;margin:8px 0 16px;max-width:900px}
+.dig li{background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 6px;margin-inline-start:calc(var(--d) * 14px);border-inline-start:4px solid var(--ochre)}
+.dig li b{color:var(--ochre);margin-inline-end:6px}
+.dig .dref{display:inline-block;font-size:13px;font-weight:700;margin-inline-start:6px;color:var(--teal)}
+.dig span.dref{color:var(--mute)}
+.need{background:var(--clbg);border-radius:10px;padding:12px 16px;max-width:900px;margin:8px 0}
+.need b:first-child{color:var(--claret)}
+.tl{list-style:none;padding:0;margin:10px 0;max-width:900px;border-inline-start:3px solid var(--line)}
+.tl li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:4px 12px;padding:8px 12px}
+.tl .yr{font:800 15px "Libre Franklin","Noto Sans TC";color:var(--mute)}
+.tl .mk{font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;align-self:start;white-space:nowrap}
+.tl li.push .mk{background:var(--tealbg);color:var(--teal)}
+.tl li.hit .mk{background:var(--clbg);color:var(--claret)}
+.tl li.root .mk{background:var(--warn);color:var(--ochre)}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px;font-weight:700}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}}
+.atlas{display:grid;gap:14px}
+.atl-bar{display:grid;gap:10px}
+.atl-bar input{font:16px "Noto Sans TC",sans-serif;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:560px}
+.atl-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atl-tags button{font:600 14px "Noto Sans TC",sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.atl-tags button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#16160f)}
+.atl-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.atl-main{grid-template-columns:minmax(0,1fr)}}
+.atl-map{background:var(--card);border-radius:16px;padding:10px;position:relative}
+.atl-tools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.atl-tools>div{display:flex;gap:6px}
+.atl-b{font:600 14px "Noto Sans TC",sans-serif;min-height:40px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.atl-b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.atl-b:disabled{opacity:.4;cursor:default}
+#atl-svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab;user-select:none}
+#atl-svg .rr{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 6}
+#atl-svg .ed{stroke:var(--line);stroke-width:1.2}
+#atl-svg .ed.on{stroke:var(--claret);stroke-width:2.5}
+#atl-svg .nd{cursor:pointer;outline:none}
+#atl-svg .nd text{font:600 15px "Noto Sans TC",sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+#atl-svg .nd.k-exam circle{fill:var(--ochre);filter:drop-shadow(0 0 7px var(--ochre))}
+#atl-svg .nd.k-exam text{font:800 14px "Libre Franklin",sans-serif;fill:var(--ochre)}
+#atl-svg .nd.k-node circle{fill:var(--teal)}
+#atl-svg .nd.k-node text{font-weight:800;font-size:17px}
+#atl-svg .nd.k-horizon circle{fill:var(--card);stroke:var(--mute);stroke-width:1.5;stroke-dasharray:3 3}
+#atl-svg .nd.k-horizon text{fill:var(--mute);font-size:13.5px;font-weight:500}
+#atl-svg .nd.dim{opacity:.22}
+#atl-svg .nd.quiet text{display:none}
+#atl-svg .nd.sel circle{stroke:var(--claret);stroke-width:4;stroke-dasharray:none}
+#atl-svg .nd:focus-visible circle{stroke:var(--claret);stroke-width:4}
+#atl-svg .ctr{font:800 15px "Noto Sans TC",sans-serif;fill:var(--mute);text-anchor:middle}
+.atl-panel{background:var(--card);border-radius:16px;padding:16px 18px}
+.atl-panel .k{font:800 13px "Noto Sans TC";color:var(--mute)}
+.atl-panel .k.k-exam{color:var(--ochre)}.atl-panel .k.k-node{color:var(--teal)}
+.atl-panel h3{margin:2px 0 6px;font-size:21px}
+.atl-panel p{font-size:15.5px;margin:0 0 10px}
+.atl-panel ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:420px;overflow:auto}
+.atl-panel li button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14.5px;line-height:1.5;min-height:44px}
+.atl-panel li button:hover,.atl-panel li button:focus-visible{background:var(--tealbg);outline:2px solid var(--teal)}
+.atl-panel li b{color:var(--teal)}
+.atl-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:light-dark(#fff,#16160f);text-decoration:none;font-weight:600}
+.atl-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.atl-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.atl-cat details{background:var(--card);border-radius:14px;margin-bottom:10px}
+.atl-cat summary{list-style:none;cursor:pointer;padding:14px 18px;font:700 17px "Noto Sans TC",sans-serif;min-height:48px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.atl-cat summary small{font:500 14px "Noto Sans TC";color:var(--mute)}
+.atl-cat summary a{font-size:14px;margin-inline-start:auto}
+.atl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;padding:0 14px 14px}
+.atl-card{background:var(--bg);border-radius:10px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.atl-card a.t{font:700 16px "Noto Sans TC",sans-serif;text-decoration:none;color:var(--ink)}
+.atl-card a.t:hover{color:var(--teal)}
+.atl-card p{font-size:14px;color:var(--mute);margin:0}
+.atl-card .tg{display:flex;flex-wrap:wrap;gap:4px}
+.atl-card .tg span{font-size:12.5px;background:var(--tealbg);color:var(--teal);border-radius:99px;padding:1px 8px;font-weight:600}
+.atl-card button{justify-self:start;font:600 13.5px "Noto Sans TC";min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.atl-card.hz{border:1px dashed var(--line);background:transparent}
+.atl-empty{color:var(--mute);padding:8px 2px}
+.atl-cat summary::-webkit-details-marker{display:none}
+.atl-cat summary::before{content:"▸";color:var(--teal);font-size:14px}
+.atl-cat details[open] summary::before{content:"▾"}
+.atl-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.atl-ask{min-height:44px}
+.askbox .askmsg{font-size:14.5px;margin:8px 0 6px;color:var(--teal);font-weight:600}
+.asktxt{width:100%;font:15px/1.6 "Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+</style>
+</head>
+<body data-course="RIPPLE1">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../#ripple">全部漣漪節點</a><a href="#top">星圖</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">漣漪學習・第 1 圈：迴圈</div>
+<h1>讓 AI 自己跑下去，也讓它知道何時該停</h1>
+<p class="lede">從考綱的強化學習、思維鏈與模型評估出發，往外擴散到 2026 年最熱的 agent 工程。每個節點都能在網頁裡直接跑程式、改參數，看它成功、鬼打牆或作弊。</p>
+<div class="kpis"><div><b>6</b>個節點</div><div><b>18</b>題程式練習</div><div><b id="kpass">0</b>題已通過</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+<div class="chmap" style="margin-top:18px"><a href="#loop"><span class="no">1</span><span><b>迴圈工程與 LangGraph</b><small>L21202、L21203、L21302</small></span><span class="ck">0／3 題</span></a><a href="#agent"><span class="no">2</span><span><b>Agent 迴圈：模型、工具、觀察</b><small>L21103、L21302</small></span><span class="ck">0／3 題</span></a><a href="#react"><span class="no">3</span><span><b>ReAct：邊想邊做</b><small>L21103</small></span><span class="ck">0／3 題</span></a><a href="#langgraph"><span class="no">4</span><span><b>LangGraph：把迴圈畫成狀態圖</b><small>L21302、L21203</small></span><span class="ck">0／3 題</span></a><a href="#rl"><span class="no">5</span><span><b>強化學習迴圈：獎勵會被鑽漏洞</b><small>L23201、L21103</small></span><span class="ck">0／3 題</span></a><a href="#evals"><span class="no">6</span><span><b>Evals 回饋迴圈：改了就要量</b><small>L23303、L21301、L21202</small></span><span class="ck">0／3 題</span></a></div>
+</div>
+<div><div class="atlas" id="atlas"><div class="atl-main"><div class="atl-map"><div class="atl-tools"><div role="group" aria-label="星圖檢視"><button type="button" class="atl-b" data-view="focus">焦點</button><button type="button" class="atl-b" data-view="full">全圖</button></div>
+<div role="group" aria-label="縮放" class="atl-zoom"><button type="button" class="atl-b" data-z="1.25" aria-label="放大">＋</button><button type="button" class="atl-b" data-z="0.8" aria-label="縮小">－</button><button type="button" class="atl-b" data-z="0" aria-label="重設縮放">重設</button></div></div>
+<svg id="atl-svg" viewBox="0 0 1000 700" role="group" aria-label="漣漪星圖：點選節點看它和哪些概念相鄰"></svg></div>
+<div class="atl-panel" id="atl-panel" aria-live="polite"></div></div></div></div>
+</div>
+<nav class="scroll" aria-label="節點"><a href="#loop">迴圈工程</a><a href="#agent">Agent 迴圈</a><a href="#react">ReAct</a><a href="#langgraph">LangGraph</a><a href="#rl">強化學習迴圈</a><a href="#evals">Evals 迴圈</a><a href="#sources">來源</a></nav>
+<section class="ch" id="loop"><div class="w">
+<div class="ring">第 1 圈・節點 1</div><h2>迴圈工程與 LangGraph</h2><p class="tagline">2026 年的新詞，問的是一個老問題：讓 AI 自己跑下去時，誰來判斷「做完了」？</p>
+<div class="chips"><a href="../../courses/l212/#plan"><b>L21202</b>導入規劃：MLOps 的持續改善循環</a><a href="../../courses/l212/#risk"><b>L21203</b>風險管理：人工監督與控管</a><a href="../../courses/l213/#deploy"><b>L21302</b>系統集成：編排層與監控</a></div>
+<div class="hook"><h3>一行 Bash 引發的新職稱</h3><p>2025 年 7 月，開發者 Geoffrey Huntley 在部落格貼出一行指令：</p><pre class="code"><code>while :; do cat PROMPT.md | claude-code ; done</code></pre><p>把同一份提示檔一遍又一遍丟給寫程式的 AI，永不停止。他把這招取名為 Ralph Wiggum，也就是卡通《辛普森家庭》裡那個傻氣、但從不放棄的小孩，還自嘲這個方法「在不確定的世界裡，穩定地爛」。</p><p>一年後的 2026 年 6 月，Peter Steinberger 公開主張「你不該再去提示寫程式的 AI，而該設計提示它們的迴圈」，Addy Osmani 隨後寫了〈Loop Engineering〉一文，這個詞就紅了起來。問題來了：既然早就有 LangGraph 這種專門畫「迴圈圖」的框架，迴圈工程到底是新東西，還是舊東西換新名字？</p></div>
+<div class="body"><h3>一句話定義</h3><p>Osmani 的定義是：<b>迴圈工程是把「你自己」從「負責提示 AI 的那個人」換掉，改成設計一套替你做這件事的系統。</b>你寫下目標，系統讓 AI 反覆嘗試，直到目標真的達成。</p><div class="steps"><div><h4>目標</h4>寫成可以檢查的條件，例如「5 個測試全部通過」。</div><div><h4>行動</h4>AI 做一步：改程式、查資料、寫草稿。</div><div><h4>觀察</h4>跑測試、讀錯誤訊息、看結果。</div><div><h4>調整</h4>依觀察決定下一步，或者停下來。</div></div><p>真正難的不是「讓它一直跑」，而是三個設計問題：<b>誰來驗證</b>（不能只聽 AI 自己說做完了）、<b>什麼時候停</b>（成功、預算用完、卡住）、<b>狀態記在哪</b>（下一輪怎麼知道上一輪做了什麼）。</p><h3>從提示工程一路長出來</h3><div class="scroll"><table><thead><tr><th>層次</th><th>關心的問題</th><th>大約流行時間</th></tr></thead><tbody><tr><td>提示工程</td><td>這一句話怎麼寫，模型才會照做？</td><td>2022 到 2024</td></tr><tr><td>脈絡工程（Context engineering）</td><td>這一次呼叫，模型該看到哪些資料？</td><td>2025</td></tr><tr><td>套具工程（Harness engineering）</td><td>AI 工作的環境裡要有哪些工具、限制與回饋？</td><td>2026</td></tr><tr><td>迴圈工程（Loop engineering）</td><td>什麼循環能讓它一路做到目標，又在何時停？</td><td>2026</td></tr></tbody></table></div><p>這條演進線是 2026 年科技媒體常見的整理方式，不是正式標準；各層的年份只是大概的流行時間。</p><h3>迴圈工程與 LangGraph 的關係</h3><div class="vs"><div><h4>迴圈工程：一種設計思維</h4>回答「要什麼循環」：誰做事、誰驗證、何時停、何時找人、狀態放哪。它的範圍比單一程式大，包含排程觸發、平行工作區、技能文件、子代理人分工。最簡單的實作可以只是一行 <code>while</code>。</div><div><h4>LangGraph：一個實作工具</h4>回答「循環怎麼寫得可控」：把流程畫成<b>狀態圖</b>，節點是步驟、邊是轉移，迴圈就是一條指回去的邊。它提供自動存檔（checkpoint）、中斷等人、從中斷處恢復。它也能寫完全沒有迴圈的流程。</div></div><div class="scroll"><table><thead><tr><th>迴圈工程的元件</th><th>在 LangGraph 裡對應到</th><th>下面範例的哪一行</th></tr></thead><tbody><tr><td>目標與狀態</td><td><code>State</code>（TypedDict）</td><td><code>tests</code> 這個清單</td></tr><tr><td>行動</td><td>節點（node）</td><td>修一個錯、改壞一個</td></tr><tr><td>觀察與調整</td><td>條件邊（conditional edge）</td><td><code>passed = sum(tests)</code></td></tr><tr><td>停止條件</td><td>路由到 <code>END</code></td><td><code>done = ...</code></td></tr><tr><td>預算</td><td><code>recursion_limit</code> 設定</td><td><code>MAX_ITERS</code></td></tr><tr><td>驗證者</td><td>另一個節點</td><td><code>USE_VERIFIER</code></td></tr><tr><td>記憶</td><td>checkpointer（存檔器）</td><td>（範例沒有，見 LangGraph 節點）</td></tr><tr><td>找人</td><td><code>interrupt()</code></td><td>（見練習二的「停滯就交給人」）</td></tr><tr><td>排程觸發</td><td>不在 LangGraph 範圍內，要靠外部排程或平台</td><td>—</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>一句話記：<b>迴圈工程決定要怎樣的循環；LangGraph 是把循環寫成可存檔、可中斷的圖的一種方法。</b>你可以不用 LangGraph 做迴圈工程，也可以用 LangGraph 做沒有迴圈的事。</div><h3>地基：往下挖</h3><p>從這個概念往下逆推：每往下一層，都是上一層站著的地。讀不懂上一層時，就從下一層補起。</p><ol class="dig"><li style="--d:0"><b>Agent 迴圈</b>迴圈工程設計的是外圈；內圈的每一輪，是模型決定、呼叫工具、看結果。<a class="dref" href="#agent">本頁節點：Agent 迴圈</a></li><li style="--d:1"><b>回饋控制</b>用「目標與現況的差距」決定下一步。恆溫器就是最小的迴圈工程：有目標、有量測、有停止條件。<span class="dref">星圖上的地平線，可按「展開這個」</span></li><li style="--d:2"><b>停止條件與停機問題</b>1936 年 Turing 證明：不存在一個通用程式，能判斷任意程式會不會停下來。所以「何時停」只能由設計者明確寫出來，不能指望系統自己推斷。<span class="dref">星圖上的地平線，可按「展開這個」</span></li><li style="--d:3"><b>迴圈不變量</b>寫迴圈的老規矩：每一輪都要讓某個量確實往目標前進，否則就可能永遠跑下去。</li></ol><h3>動手玩</h3><div class="lab"><h4>動手玩：loop_verify.py</h4><p>模擬一個寫程式的 AI：每輪可能修好一個錯，也可能把好的改壞，還常常自稱完成。跑一次，再把 <code>USE_VERIFIER</code> 改成 False 比較。</p>
+<div class="knobs"><label>USE_VERIFIER<select data-k="USE_VERIFIER" data-v="True"><option selected>True</option><option>False</option></select></label><label>MAX_ITERS<select data-k="MAX_ITERS" data-v="12"><option>4</option><option selected>12</option><option>30</option></select></label><label>P_CLAIM<select data-k="P_CLAIM" data-v="0.35"><option>0.1</option><option selected>0.35</option><option>0.7</option></select></label></div>
+<textarea class="ed" rows="28" spellcheck="false" aria-label="範例程式，可以直接修改"># 迴圈工程最小模型：做事者（doer）＋驗證者（verifier）＋停止條件
+# 模擬一個寫程式的代理人：任務有 5 個測試，每一輪它會嘗試修一個錯，
+# 但也可能把原本好的改壞；它還常常「自稱完成」。
+import random
+
+USE_VERIFIER = True   # 停止條件：True＝跑測試確認，False＝相信代理人說「完成了」
+MAX_ITERS = 12        # 預算：最多跑幾輪
+P_FIX = 0.6           # 每輪修好一個錯的機率
+P_BREAK = 0.15        # 每輪把一個好的改壞的機率（回歸錯誤）
+P_CLAIM = 0.35        # 代理人每輪自稱「完成」的機率
+
+def run_loop(seed, verbose=False):
+    rng = random.Random(seed)
+    tests = [False] * 5                      # 5 個測試，一開始全部失敗
+    for it in range(1, MAX_ITERS + 1):
+        bad = [i for i, ok in enumerate(tests) if not ok]
+        good = [i for i, ok in enumerate(tests) if ok]
+        if bad and rng.random() &lt; P_FIX:     # 做事：修一個
+            tests[rng.choice(bad)] = True
+        if good and rng.random() &lt; P_BREAK:  # 副作用：改壞一個
+            tests[rng.choice(good)] = False
+        claim = rng.random() &lt; P_CLAIM       # 代理人的說法
+        passed = sum(tests)
+        if verbose:
+            print(f&quot;第{it:2d}輪 通過 {passed}/5 ｜代理人說完成了嗎？{&#x27;是&#x27; if claim else &#x27;否&#x27;}&quot;)
+        done = (passed == 5) if USE_VERIFIER else claim
+        if done:
+            return it, passed == 5
+    return MAX_ITERS, sum(tests) == 5        # 預算用完
+
+print(&quot;— 單次執行（seed=3）—&quot;)
+iters, ok = run_loop(3, verbose=True)
+print(f&quot;停在第 {iters} 輪，真的全部通過：{ok}\n&quot;)
+
+N = 1000
+results = [run_loop(s) for s in range(N)]
+succ = sum(ok for _, ok in results) / N
+avg = sum(i for i, _ in results) / N
+print(f&quot;— 重複 {N} 次 —  USE_VERIFIER={USE_VERIFIER}&quot;)
+print(f&quot;真正完成率：{succ:.1%} ｜平均跑了 {avg:.1f} 輪&quot;)
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="run">在網頁執行</button><button type="button" class="b" data-act="copy">複製到 Colab</button><button type="button" class="b" data-act="reset">還原</button><span class="st" role="status"></span></div>
+<div class="outl">實際執行結果（預設參數，Python 3.13）</div><pre class="out">— 單次執行（seed=3）—
+第 1輪 通過 1/5 ｜代理人說完成了嗎？是
+第 2輪 通過 1/5 ｜代理人說完成了嗎？否
+第 3輪 通過 1/5 ｜代理人說完成了嗎？否
+第 4輪 通過 2/5 ｜代理人說完成了嗎？否
+第 5輪 通過 2/5 ｜代理人說完成了嗎？否
+第 6輪 通過 3/5 ｜代理人說完成了嗎？否
+第 7輪 通過 4/5 ｜代理人說完成了嗎？是
+第 8輪 通過 4/5 ｜代理人說完成了嗎？是
+第 9輪 通過 5/5 ｜代理人說完成了嗎？否
+停在第 9 輪，真的全部通過：True
+
+— 重複 1000 次 —  USE_VERIFIER=True
+真正完成率：77.1% ｜平均跑了 9.3 輪</pre></div><p>實際跑的結果：有驗證者時，1000 次裡真正完成 <b>77.1%</b>；只相信 AI 自稱完成，只剩 <b>3.1%</b>，因為它平均 2.8 輪就喊停。把預算 <code>MAX_ITERS</code> 從 12 提到 30，完成率升到 <b>99.8%</b>，代價是平均多跑一輪。這就是迴圈工程天天在調的三個旋鈕：驗證、停止條件、預算。</p>
+<h3>三級練習</h3><p>從填空、改寫到獨立完成。按「檢查」會在瀏覽器裡執行你的程式與測試。</p></div>
+<div class="ex3"><div class="exer" id="loop-x1"><div class="lv">第 1 級・填空</div><h4>寫出停止條件</h4><p>補上 <code>___</code>：有驗證者時，只有「全部測試通過」才算完成。</p>
+<textarea class="ed" rows="6" spellcheck="false" aria-label="練習程式">def should_stop(passed, total, claim, use_verifier):
+    if use_verifier:
+        return ___
+    return claim
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>比較 passed 與 total。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>assert should_stop(5, 5, False, True) is True, &quot;全部通過時應該停&quot;
+assert should_stop(4, 5, True, True) is False, &quot;AI 說完成但只過 4 個，不該停&quot;
+assert should_stop(2, 5, True, False) is True, &quot;沒有驗證者時照 AI 的說法&quot;
+print(&quot;✅ 通過：停止條件正確&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def should_stop(passed, total, claim, use_verifier):
+    if use_verifier:
+        return passed == total
+    return claim
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="loop-x2"><div class="lv">第 2 級・改寫</div><h4>卡住了就找人</h4><p>現在的迴圈只會在「成功」或「預算用完」時停。加上<b>停滯偵測</b>：連續 <code>patience</code> 輪通過數都沒有創新高，就回傳 <code>("escalate", 輪數)</code>，把問題交給人。</p>
+<textarea class="ed" rows="8" spellcheck="false" aria-label="練習程式">def run(results, max_iters=10, patience=3):
+    &quot;&quot;&quot;results[i] 是第 i+1 輪結束後通過的測試數（滿分 5）。&quot;&quot;&quot;
+    for it, passed in enumerate(results[:max_iters], 1):
+        if passed == 5:
+            return (&quot;done&quot;, it)
+    return (&quot;budget&quot;, max_iters)
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>記住「目前最佳」與「連續沒進步幾輪」兩個變數；創新高時把計數歸零。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>assert run([1, 2, 3, 5]) == (&quot;done&quot;, 4)
+assert run([1, 2, 2, 2, 2, 5]) == (&quot;escalate&quot;, 5), &quot;1,2 之後連三輪沒進步，第 5 輪該交給人&quot;
+assert run([1, 2, 1, 2, 3, 3, 3, 5]) == (&quot;done&quot;, 8), &quot;第 5 輪創新高，停滯計數要歸零&quot;
+assert run([1] * 12, patience=20) == (&quot;budget&quot;, 10)
+print(&quot;✅ 通過：會成功、會放棄，也會找人&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def run(results, max_iters=10, patience=3):
+    &quot;&quot;&quot;results[i] 是第 i+1 輪結束後通過的測試數（滿分 5）。&quot;&quot;&quot;
+    best, stall = -1, 0
+    for it, passed in enumerate(results[:max_iters], 1):
+        if passed == 5:
+            return (&quot;done&quot;, it)
+        if passed &gt; best:
+            best, stall = passed, 0
+        else:
+            stall += 1
+            if stall &gt;= patience:
+                return (&quot;escalate&quot;, it)
+    return (&quot;budget&quot;, max_iters)
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="loop-x3"><div class="lv">第 3 級・獨立完成</div><h4>做一個「評審－修改」迴圈</h4><p>寫 <code>improve(text, critic, fixer, max_iters)</code>：<code>critic(text)</code> 回傳問題清單（空清單代表沒問題），<code>fixer(text, problems)</code> 回傳修改後的文字。沒問題就回傳 <code>(text, 輪數, "ok")</code>，預算用完回傳 <code>(text, max_iters, "budget")</code>。輪數從 1 開始算，第 1 輪是第一次評審。</p>
+<textarea class="ed" rows="5" spellcheck="false" aria-label="練習程式">def improve(text, critic, fixer, max_iters=5):
+    # 你的程式
+    pass
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>for 迴圈跑 max_iters 次；每輪先評審，沒問題就回傳，否則修改後進下一輪。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>def critic(t):
+    p = []
+    if &quot;！&quot; in t: p.append(&quot;驚嘆號&quot;)
+    if len(t) &gt; 12: p.append(&quot;太長&quot;)
+    return p
+def fixer(t, p):
+    if &quot;驚嘆號&quot; in p: return t.replace(&quot;！&quot;, &quot;&quot;)
+    return t[:12]
+out = improve(&quot;太棒了！！這段文字實在非常非常長&quot;, critic, fixer)
+assert out[2] == &quot;ok&quot; and out[1] == 3, f&quot;應該第 3 輪通過，得到 {out}&quot;
+assert critic(out[0]) == []
+lazy = improve(&quot;！&quot;, critic, lambda t, p: t, max_iters=4)
+assert lazy == (&quot;！&quot;, 4, &quot;budget&quot;), f&quot;不會修的 fixer 要用完預算，得到 {lazy}&quot;
+assert improve(&quot;好&quot;, critic, fixer) == (&quot;好&quot;, 1, &quot;ok&quot;)
+print(&quot;✅ 通過：你寫出了 evaluator-optimizer 迴圈&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def improve(text, critic, fixer, max_iters=5):
+    for it in range(1, max_iters + 1):
+        problems = critic(text)
+        if not problems:
+            return text, it, &quot;ok&quot;
+        text = fixer(text, problems)
+    return text, max_iters, &quot;budget&quot;
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div></div>
+<div class="body"><h3>碰撞：它為什麼會出現</h3><div class="need"><b>缺口　</b>LLM 已經能寫程式、查資料，但每一步都要人按「繼續」，人變成瓶頸；讓 agent 自己跑，它又常常鬼打牆、或自稱完成。缺的是一套「讓它跑、又知道何時停」的設計方法。</div><ol class="tl"><li class="root"><span class="yr">1948</span><span>Norbert Wiener 出版《控制論》，把「回饋迴圈」變成一門學問。</span><span class="mk">前身</span></li><li class="push"><span class="yr">2023/03</span><span>AutoGPT 讓 AI 自己拆任務、自己跑，爆紅後很快暴露卡迴圈與燒錢的問題。</span><span class="mk">撞開</span></li><li class=""><span class="yr">2024/01</span><span>LangGraph 推出，把迴圈畫成可存檔、可中斷的狀態圖。</span><span></span></li><li class="push"><span class="yr">2025/07</span><span>Huntley 的 Ralph 迴圈：一行 while，把同一份提示一直重送。</span><span class="mk">撞開</span></li><li class="push"><span class="yr">2026/06</span><span>Steinberger 與 Osmani 讓「迴圈工程」一詞流行：設計循環本身，而不是逐次提示。</span><span class="mk">撞開</span></li><li class="hit"><span class="yr">2026/07 起</span><span>懷疑者指出它與 cron、CI 等傳統自動化高度重疊，並提醒理解落差。</span><span class="mk">被撞</span></li></ol><p>迴圈工程還在命名與爭論階段，但它問的三個問題（誰驗證、何時停、狀態放哪）不會隨名字消失。</p><h3>鄰近概念比較</h3><div class="scroll"><table class="stack"><thead><tr><th>概念</th><th>本質</th><th>使用條件</th><th>優勢</th><th>劣勢</th><th>什麼時候不要用</th></tr></thead><tbody><tr><td>迴圈工程</td><td>設計思維：決定 AI 反覆工作的循環、驗證與停止方式</td><td>任務能寫成可檢查的目標，且值得讓 AI 多試幾輪</td><td>把人從「一直按下一步」解放出來；可跨工具、跨排程</td><td>成本隨輪數增加；「完成」可能只是 AI 的說法；人對產出越來越不熟</td><td>目標無法自動檢查（例如「寫得有品味」），或每一步都有不可逆的副作用</td></tr><tr><td>LangGraph</td><td>函式庫：把流程寫成有狀態的圖，提供存檔、中斷、恢復</td><td>流程有分支或迴圈，需要長時間執行、可恢復、要人工核准</td><td>控制流程明確可視；內建 checkpoint 與 human-in-the-loop</td><td>要學新的抽象；簡單任務寫起來比 while 迴圈囉嗦</td><td>一次呼叫或固定三步就能完成的任務</td></tr><tr><td>Ralph 迴圈</td><td>最簡實作：同一份提示無限重送</td><td>一個人做個人專案、願意花 token 換時間</td><td>零框架、三秒寫完</td><td>不知道何時停、沒有驗證、容易漂移</td><td>有預算上限或需要可追蹤紀錄的團隊工作</td></tr><tr><td>傳統自動化（cron、CI）</td><td>依時間或事件觸發固定腳本</td><td>步驟固定、結果可預期</td><td>便宜、穩定、可稽核</td><td>遇到沒寫到的情況就失敗</td><td>需要判斷力、步驟每次都不同的工作</td></tr></tbody></table></div>
+<h3>爭議與未確認</h3><div class="cards"><div><h4>是不是舊酒新瓶？</h4>懷疑者認為迴圈大多就是 cron 排程加觸發器換了新名字，有人說「AI 熱潮讓大家忘了在 LLM 之前就有自動化」。也有開發者回報 AI 會偏離任務，反而是保留人工把關的流程效果更好。<br><span class="conf hi">可信度高：以上說法見 The Pragmatic Engineer 2026 年 7 月的整理</span></div><div><h4>「完成」只是宣稱</h4>Osmani 自己也提醒：即使有檢查機制，「完成」仍是 AI 的宣稱而不是證明；跑得越快、人讀得越少，理解落差（comprehension debt）越大。<br><span class="conf hi">可信度高：出自原文</span></div><div><h4>誰最先提出這個詞？</h4>常見說法是 Steinberger 在 2026 年 6 月初發文、Osmani 隔天以此為題寫文章，但兩位原文都沒有自稱「命名者」。<br><span class="conf no">未確認：目前只見二手整理</span></div></div>
+<h3>漣漪出口</h3><div class="exits"><a href="#langgraph"><b>LangGraph：把迴圈畫成狀態圖</b>把迴圈寫成可存檔、可中斷的狀態圖</a><a href="#agent"><b>Agent 迴圈：模型、工具、觀察</b>迴圈裡每一輪的最小單位：模型決定、呼叫工具、看結果</a><a href="#evals"><b>Evals 回饋迴圈：改了就要量</b>驗證者不只能跑單元測試，也能跑整套評估</a><div class="hz"><b>套具工程</b>迴圈外面那一圈：工具、權限、環境<small>地平線：Harness engineering：設計 agent 工作的整個環境，包括工具、權限、限制與回饋。</small></div><div class="hz"><b>OODA 迴圈</b>軍事決策也有迴圈：觀察、判斷、決定、行動<small>地平線：美國空軍上校 John Boyd 提出的決策循環：觀察、判斷、決定、行動。</small></div><div class="hz"><b>PID 控制與回饋迴圈</b>控制工程的回饋迴圈：恆溫器怎麼知道何時停<small>地平線：控制工程用誤差的比例、積分、微分來調整輸出，恆溫器、定速巡航都靠它。</small></div></div>
+<details><summary>本節來源</summary><ol class="src"><li>Geoffrey Huntley，〈Ralph Wiggum as a "software engineer"〉，2025-07-14。<a href="https://ghuntley.com/ralph/">ghuntley.com</a></li><li>Addy Osmani，〈Loop Engineering〉，O'Reilly Radar 轉載，2026-06-22。<a href="https://oreilly.com/radar/loop-engineering">oreilly.com</a></li><li>Gergely Orosz，〈What is loop engineering?〉，The Pragmatic Engineer，2026-07-14。<a href="https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering">newsletter</a></li><li>IBM Think，〈What Is Loop Engineering?〉，2026-07-17。<a href="https://www.ibm.com/think/topics/loop-engineering">ibm.com</a></li><li>Tosea，提示、脈絡、套具、迴圈工程演進整理（二手整理，可信度中）。<a href="https://tosea.ai/blog/loop-engineering-ai-agents-complete-guide-2026">tosea.ai</a></li></ol></details></div>
+<div class="chfoot"><button type="button" class="b" data-ask="node" data-id="loop">我想往這裡拓展</button><a class="next" href="#agent">下一個節點：Agent 迴圈：模型、工具、觀察</a></div><div class="askbox" hidden></div>
+</div></section><section class="ch" id="agent"><div class="w">
+<div class="ring">第 1 圈・節點 2</div><h2>Agent 迴圈：模型、工具、觀察</h2><p class="tagline">考綱說 AI 代理「能使用工具、分步完成任務」。這一頁把那句話拆成 30 行程式。</p>
+<div class="chips"><a href="../../courses/l211/#genai"><b>L21103</b>生成式 AI：發展方向中的 AI 代理（Agent）</a><a href="../../courses/l213/#deploy"><b>L21302</b>系統集成：應用與編排層</a></div>
+<div class="hook"><h3>2023 年春天，一個停不下來的 AI</h3><p>2023 年 3 月 30 日，遊戲公司創辦人 Toran Bruce Richards 發布開源專案 AutoGPT：你只給它一個目標，它自己拆任務、上網查、寫檔案、再決定下一步。它在 GitHub 上爆紅，很多人第一次看到「AI 自己跑」的樣子。</p><p>但很快大家也發現它的毛病：常常<b>卡在迴圈裡</b>，同一件事反覆做；會編造資訊；而且每一步都在呼叫付費 API，帳單一路累積。這些毛病到今天仍是每個 agent 系統要處理的問題。下面的範例把它們都重現一次。</p></div>
+<div class="body"><h3>迴圈長什麼樣子</h3><div class="steps"><div><h4>模型決定</h4>讀目前整段對話，決定要呼叫哪個工具、帶什麼參數，或直接回答。</div><div><h4>執行工具</h4>程式（不是模型）真的去查天氣、算數、讀資料庫。</div><div><h4>放回對話</h4>工具結果附加到對話紀錄，下一輪模型看得到。</div><div><h4>檢查停止</h4>有答案就停；沒有就回到第一步，直到預算用完。</div></div><p>關鍵觀念：<b>模型本身不會執行任何東西</b>，它只輸出「我想呼叫 weather，參數是星港市」。真正執行的是你寫的迴圈程式。這也代表權限、錯誤處理、預算，全部是迴圈的責任。</p><h3>工作流程（workflow）還是代理人（agent）？</h3><div class="vs"><div><h4>工作流程</h4>步驟由<b>程式碼預先寫好</b>，模型只在固定位置被呼叫。例如「先摘要，再翻譯，再檢查格式」。</div><div><h4>代理人</h4>由<b>模型動態決定</b>下一步做什麼、用哪個工具、做幾輪。步驟數事先不知道。</div></div><p>Anthropic 在 2024 年 12 月的〈Building effective agents〉用這個區分，並建議<b>先找最簡單的解法，只有需要時才增加複雜度</b>：很多任務用工作流程就夠了，不必上代理人。</p><h3>三個一定會遇到的問題</h3><div class="cards"><div><h4>對話越來越長</h4>每輪都把工具結果附加上去，下一次呼叫要送的 token 越來越多，成本與延遲一起上升。範例會印出對話長度。</div><div><h4>卡在同一步</h4>工具一直失敗、模型一直重試，就是 AutoGPT 的老毛病。範例把天氣服務弄壞就看得到。</div><div><h4>預算是最後防線</h4>沒有步數上限，壞掉的迴圈會一直燒錢。<code>MAX_STEPS</code> 不是可有可無的參數。</div></div><h3>地基：往下挖</h3><p>從這個概念往下逆推：每往下一層，都是上一層站著的地。讀不懂上一層時，就從下一層補起。</p><ol class="dig"><li style="--d:0"><b>函式呼叫（tool use）</b>模型輸出一段結構化的「我要呼叫哪個工具、帶什麼參數」，由程式負責執行。</li><li style="--d:1"><b>下一個 token 預測</b>模型唯一會做的事。工具呼叫也只是它生成的一段文字，所以它會「編造」工具名稱或參數。<a class="dref" href="../../courses/l211/#genai">考綱 L21103</a></li><li style="--d:2"><b>感知與行動的代理人定義</b>AI 教科書（Russell 與 Norvig）把 agent 定義為「感知環境並採取行動」的系統，LLM agent 是這個老定義的新實作。</li></ol><h3>動手玩</h3><div class="lab"><h4>動手玩：agent_loop.py</h4><p>一個查天氣、算車資的小代理人。<code>fake_llm</code> 用規則代替真模型，迴圈部分和真實系統一樣。</p>
+<div class="knobs"><label>MAX_STEPS<select data-k="MAX_STEPS" data-v="6"><option>2</option><option selected>6</option><option>10</option></select></label><label>WEATHER_DOWN<select data-k="WEATHER_DOWN" data-v="False"><option selected>False</option><option>True</option></select></label></div>
+<textarea class="ed" rows="28" spellcheck="false" aria-label="範例程式，可以直接修改"># Agent 迴圈：模型決定 → 呼叫工具 → 結果放回對話 → 模型再決定 → ……直到給出答案
+# fake_llm 是假的模型（規則寫死），真實系統這一步是一次 LLM API 呼叫。
+# 星港市、霧川鎮是虛構地名，資料都是範例。
+
+MAX_STEPS = 6          # 預算：最多讓模型決定幾次
+WEATHER_DOWN = False   # 改成 True：天氣服務故障，看迴圈會怎樣
+
+def weather(city):
+    if WEATHER_DOWN:
+        return &quot;錯誤：服務暫時無法使用&quot;
+    return {&quot;星港市&quot;: &quot;小雨 18°C&quot;, &quot;霧川鎮&quot;: &quot;晴 24°C&quot;}.get(city, &quot;查無資料&quot;)
+
+def calc(expr):
+    return str(eval(expr, {&quot;__builtins__&quot;: {}}))   # 只示範用；正式系統不要 eval 使用者輸入
+
+TOOLS = {&quot;weather&quot;: weather, &quot;calc&quot;: calc}
+
+def fake_llm(messages):
+    &quot;&quot;&quot;看目前對話，回傳下一步：{&#x27;tool&#x27;:..., &#x27;arg&#x27;:...} 或 {&#x27;answer&#x27;:...}&quot;&quot;&quot;
+    seen = {m[&quot;call&quot;]: m[&quot;content&quot;] for m in messages if m[&quot;role&quot;] == &quot;tool&quot;}
+    for call in [(&quot;weather&quot;, &quot;星港市&quot;), (&quot;weather&quot;, &quot;霧川鎮&quot;), (&quot;calc&quot;, &quot;240*4&quot;)]:
+        if call not in seen or seen[call].startswith(&quot;錯誤&quot;):
+            return {&quot;tool&quot;: call[0], &quot;arg&quot;: call[1]}       # 還缺資料（或上次失敗）就去查
+    better = &quot;霧川鎮&quot; if &quot;晴&quot; in seen[(&quot;weather&quot;, &quot;霧川鎮&quot;)] else &quot;星港市&quot;
+    return {&quot;answer&quot;: f&quot;{better}天氣比較好；4 人車資共 {seen[(&#x27;calc&#x27;, &#x27;240*4&#x27;)]} 元。&quot;}
+
+def run_agent(task):
+    messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: task}]
+    for step in range(1, MAX_STEPS + 1):
+        decision = fake_llm(messages)                       # ① 模型決定
+        if &quot;answer&quot; in decision:
+            print(f&quot;[{step}] 回答：{decision[&#x27;answer&#x27;]}&quot;)
+            return decision[&quot;answer&quot;]
+        result = TOOLS[decision[&quot;tool&quot;]](decision[&quot;arg&quot;])   # ② 執行工具
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;call&quot;: (decision[&quot;tool&quot;], decision[&quot;arg&quot;]),
+                         &quot;content&quot;: result})                # ③ 觀察結果放回對話
+        size = sum(len(str(m[&quot;content&quot;])) for m in messages)
+        print(f&quot;[{step}] {decision[&#x27;tool&#x27;]}({decision[&#x27;arg&#x27;]}) → {result}  ｜對話長度 {size} 字&quot;)
+    print(f&quot;預算用完（{MAX_STEPS} 步），沒有答案。&quot;)
+    return None
+
+run_agent(&quot;我和 3 個朋友要從星港市去霧川鎮，車票每人 240 元。哪邊天氣比較好？車資總共多少？&quot;)
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="run">在網頁執行</button><button type="button" class="b" data-act="copy">複製到 Colab</button><button type="button" class="b" data-act="reset">還原</button><span class="st" role="status"></span></div>
+<div class="outl">實際執行結果（預設參數，Python 3.13）</div><pre class="out">[1] weather(星港市) → 小雨 18°C  ｜對話長度 51 字
+[2] weather(霧川鎮) → 晴 24°C  ｜對話長度 57 字
+[3] calc(240*4) → 960  ｜對話長度 60 字
+[4] 回答：霧川鎮天氣比較好；4 人車資共 960 元。</pre></div><p>正常情況 4 步完成：查兩地天氣、算 240×4＝960、回答。把 <code>WEATHER_DOWN</code> 改成 True 再跑：模型 6 步都在重試同一個呼叫，對話從 55 字長到 110 字，最後靠預算才停下來。</p>
+<h3>三級練習</h3><p>從填空、改寫到獨立完成。按「檢查」會在瀏覽器裡執行你的程式與測試。</p></div>
+<div class="ex3"><div class="exer" id="agent-x1"><div class="lv">第 1 級・填空</div><h4>接上工具結果</h4><p>補上兩個 <code>___</code>：執行模型指定的工具，並把結果放回對話。</p>
+<textarea class="ed" rows="6" spellcheck="false" aria-label="練習程式">def step(decision, tools, messages):
+    result = tools[decision[&quot;tool&quot;]](___)
+    messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: ___})
+    return result
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>參數在 decision 的哪個鍵裡？放回對話的內容就是 result。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>msgs = []
+r = step({&quot;tool&quot;: &quot;double&quot;, &quot;arg&quot;: 21}, {&quot;double&quot;: lambda x: x * 2}, msgs)
+assert r == 42, f&quot;工具要收到 arg，得到 {r}&quot;
+assert msgs == [{&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: 42}], f&quot;結果要放回對話，得到 {msgs}&quot;
+print(&quot;✅ 通過：工具結果接回對話了&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def step(decision, tools, messages):
+    result = tools[decision[&quot;tool&quot;]](decision[&quot;arg&quot;])
+    messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: result})
+    return result
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="agent-x2"><div class="lv">第 2 級・改寫</div><h4>偵測鬼打牆</h4><p>改寫 <code>run_agent</code>：如果模型<b>連續 3 次</b>提出完全相同的工具呼叫（工具與參數都一樣），就停下來回傳 <code>("gave_up", 步數)</code>，不要等預算用完。</p>
+<textarea class="ed" rows="11" spellcheck="false" aria-label="練習程式">def run_agent(llm, tools, max_steps=10):
+    messages = []
+    for step in range(1, max_steps + 1):
+        d = llm(messages)
+        if &quot;answer&quot; in d:
+            return (&quot;answer&quot;, d[&quot;answer&quot;])
+        result = tools[d[&quot;tool&quot;]](d[&quot;arg&quot;])
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;call&quot;: (d[&quot;tool&quot;], d[&quot;arg&quot;]), &quot;content&quot;: result})
+    return (&quot;budget&quot;, max_steps)
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>用一個清單記最近 3 次的 (工具, 參數)，三個都一樣就停。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>stuck = lambda m: {&quot;tool&quot;: &quot;w&quot;, &quot;arg&quot;: &quot;A&quot;}
+assert run_agent(stuck, {&quot;w&quot;: lambda a: &quot;錯誤&quot;}) == (&quot;gave_up&quot;, 3), &quot;第 3 次相同呼叫就該放棄&quot;
+def ok(m):
+    if len(m) &lt; 2: return {&quot;tool&quot;: &quot;w&quot;, &quot;arg&quot;: &quot;AB&quot;[len(m)]}
+    return {&quot;answer&quot;: &quot;完成&quot;}
+assert run_agent(ok, {&quot;w&quot;: lambda a: a}) == (&quot;answer&quot;, &quot;完成&quot;)
+def alt(m):
+    return {&quot;tool&quot;: &quot;w&quot;, &quot;arg&quot;: &quot;AB&quot;[len(m) % 2]}
+assert run_agent(alt, {&quot;w&quot;: lambda a: a}, max_steps=5) == (&quot;budget&quot;, 5), &quot;交替呼叫不算連續相同&quot;
+print(&quot;✅ 通過：迴圈會自己發現鬼打牆&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def run_agent(llm, tools, max_steps=10):
+    messages, recent = [], []
+    for step in range(1, max_steps + 1):
+        d = llm(messages)
+        if &quot;answer&quot; in d:
+            return (&quot;answer&quot;, d[&quot;answer&quot;])
+        call = (d[&quot;tool&quot;], d[&quot;arg&quot;])
+        recent = (recent + [call])[-3:]
+        if len(recent) == 3 and len(set(recent)) == 1:
+            return (&quot;gave_up&quot;, step)
+        result = tools[d[&quot;tool&quot;]](d[&quot;arg&quot;])
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;call&quot;: call, &quot;content&quot;: result})
+    return (&quot;budget&quot;, max_steps)
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="agent-x3"><div class="lv">第 3 級・獨立完成</div><h4>從零寫一個 agent 迴圈</h4><p>寫 <code>run_agent(llm, tools, task, max_steps)</code>。對話一開始是 <code>[{"role": "user", "content": task}]</code>；每輪呼叫 <code>llm(messages)</code>，它回傳 <code>{"tool", "arg"}</code> 或 <code>{"answer"}</code>。工具結果以 <code>{"role": "tool", "content": 結果}</code> 附加。回傳 <code>(答案, 用了幾步)</code>；預算用完回傳 <code>(None, max_steps)</code>。</p>
+<textarea class="ed" rows="5" spellcheck="false" aria-label="練習程式">def run_agent(llm, tools, task, max_steps=5):
+    # 你的程式
+    pass
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>結構和範例的 run_agent 一樣，只是把 fake_llm、TOOLS、MAX_STEPS 都改成參數。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>RATE = {&quot;USD&quot;: 32.5, &quot;JPY&quot;: 0.21}
+def llm(m):
+    got = [x[&quot;content&quot;] for x in m if x[&quot;role&quot;] == &quot;tool&quot;]
+    if not got: return {&quot;tool&quot;: &quot;rate&quot;, &quot;arg&quot;: &quot;USD&quot;}
+    if len(got) == 1: return {&quot;tool&quot;: &quot;mul&quot;, &quot;arg&quot;: (got[0], 20)}
+    return {&quot;answer&quot;: f&quot;20 美元約 {got[1]:.0f} 元&quot;}
+tools = {&quot;rate&quot;: RATE.get, &quot;mul&quot;: lambda p: p[0] * p[1]}
+assert run_agent(llm, tools, &quot;20 美元多少台幣&quot;) == (&quot;20 美元約 650 元&quot;, 3)
+assert run_agent(llm, tools, &quot;x&quot;, max_steps=2) == (None, 2), &quot;兩步不夠時要回傳 (None, 2)&quot;
+assert run_agent(lambda m: {&quot;answer&quot;: m[0][&quot;content&quot;]}, {}, &quot;hi&quot;) == (&quot;hi&quot;, 1), &quot;對話第一則要是 task&quot;
+print(&quot;✅ 通過：你寫出了自己的 agent 迴圈&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def run_agent(llm, tools, task, max_steps=5):
+    messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: task}]
+    for step in range(1, max_steps + 1):
+        d = llm(messages)
+        if &quot;answer&quot; in d:
+            return d[&quot;answer&quot;], step
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: tools[d[&quot;tool&quot;]](d[&quot;arg&quot;])})
+    return None, max_steps
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div></div>
+<div class="body"><h3>碰撞：它為什麼會出現</h3><div class="need"><b>缺口　</b>LLM 只知道訓練資料裡的東西：查不到今天的天氣、不能真的算帳、不能動手改檔案。需要讓它接上外面的世界。</div><ol class="tl"><li class="root"><span class="yr">1995</span><span>Russell 與 Norvig 的教科書以「代理人」為全書主軸。</span><span class="mk">前身</span></li><li class="push"><span class="yr">2022/10</span><span>ReAct 論文示範模型可以交錯「想」與「用工具」。</span><span class="mk">撞開</span></li><li class="push"><span class="yr">2023/03</span><span>AutoGPT 爆紅，展示自主 agent，也展示它會卡住、會編造。</span><span class="mk">撞開</span></li><li class="push"><span class="yr">2023/06</span><span>OpenAI 推出 function calling，工具呼叫變成 API 的正式功能。</span><span class="mk">撞開</span></li><li class=""><span class="yr">2024/11</span><span>Anthropic 推出 MCP，工具接法開始標準化。</span><span></span></li><li class="hit"><span class="yr">2024/12</span><span>〈Building effective agents〉提醒：多數任務用固定的工作流程就夠，不要過早上 agent。</span><span class="mk">被撞</span></li></ol><p>「模型決定、程式執行、結果放回對話」的迴圈已是標準結構；爭論轉向「什麼時候值得讓模型決定下一步」。</p><h3>鄰近概念比較</h3><div class="scroll"><table class="stack"><thead><tr><th>概念</th><th>本質</th><th>使用條件</th><th>優勢</th><th>劣勢</th><th>什麼時候不要用</th></tr></thead><tbody><tr><td>Agent 迴圈</td><td>模型動態決定下一步與工具，程式負責執行與回饋</td><td>步驟數與順序事先不知道，需要查資料或操作外部系統</td><td>彈性大，能處理沒預想到的情況</td><td>成本與延遲不可預測；會鬼打牆；較難測試</td><td>步驟固定、可以直接寫死的流程</td></tr><tr><td>工作流程（prompt chaining 等）</td><td>程式預先寫好步驟，模型在固定位置被呼叫</td><td>任務可以清楚拆成固定幾步</td><td>可預測、好測試、成本穩定</td><td>遇到流程外的情況就卡住</td><td>需要依中間結果自由選工具的開放任務</td></tr><tr><td>單次 LLM 呼叫</td><td>一問一答，不呼叫工具</td><td>模型本身知識或提供的資料就足夠回答</td><td>最快最便宜</td><td>不能查即時資料、不能做事</td><td>需要最新資料或要真正執行動作時</td></tr><tr><td>RPA 與規則腳本</td><td>照固定規則點擊、搬資料</td><td>介面與規則穩定、量大重複</td><td>穩定、可稽核、不會幻覺</td><td>規則外的變化全部失敗</td><td>輸入是自然語言、每次格式都不同時</td></tr></tbody></table></div>
+<h3>爭議與未確認</h3><div class="cards"><div><h4>Agent 這個詞被用得太寬</h4>有人把任何「會呼叫工具的聊天機器人」都叫 agent。Anthropic 的區分方式是看誰決定流程：程式決定叫工作流程，模型決定才叫代理人。<br><span class="conf hi">可信度高：見 Anthropic 2024 年 12 月原文</span></div><div><h4>AutoGPT 的星數與影響</h4>它在 2023 年春天迅速成為 GitHub 熱門專案，常被當作「自主代理人」風潮的起點；但具體的星數與排名各來源說法不一。<br><span class="conf no">未確認：精確數字</span></div></div>
+<h3>漣漪出口</h3><div class="exits"><a href="#react"><b>ReAct：邊想邊做</b>模型「決定」那一步，怎麼寫得又會想又會做</a><a href="#loop"><b>迴圈工程與 LangGraph</b>把單一 agent 迴圈放大成整套工作系統</a><a href="#langgraph"><b>LangGraph：把迴圈畫成狀態圖</b>迴圈的控制流程交給狀態圖</a><div class="hz"><b>MCP（模型上下文協定）</b>工具從哪裡來：讓 agent 接上外部工具的開放協定<small>地平線：Anthropic 在 2024 年 11 月推出的開放協定，讓 AI 應用用統一方式接上外部工具與資料。</small></div><div class="hz"><b>脈絡工程</b>對話越來越長之後，該留下哪些內容<small>地平線：Context engineering：決定每次呼叫時模型該看到哪些資料，以及該丟掉哪些。</small></div></div>
+<details><summary>本節來源</summary><ol class="src"><li>Wikipedia，AutoGPT：發布日期、作者與已知限制。<a href="https://en.wikipedia.org/wiki/AutoGPT">wikipedia</a></li><li>Anthropic，〈Building effective agents〉，2024-12-19。<a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com</a></li></ol></details></div>
+<div class="chfoot"><button type="button" class="b" data-ask="node" data-id="agent">我想往這裡拓展</button><a class="next" href="#react">下一個節點：ReAct：邊想邊做</a></div><div class="askbox" hidden></div>
+</div></section><section class="ch" id="react"><div class="w">
+<div class="ring">第 1 圈・節點 3</div><h2>ReAct：邊想邊做</h2><p class="tagline">思維鏈讓模型會想，工具讓模型會查。ReAct 讓兩件事輪流發生。</p>
+<div class="chips"><a href="../../courses/l211/#genai"><b>L21103</b>生成式 AI：提示工程中的思維鏈（CoT）、幻覺與 RAG</a></div>
+<div class="hook"><h3>只會想的模型，和只會查的模型</h3><p>考綱教過「思維鏈」：叫模型一步一步推理，答案會更準。但只靠推理有個問題：模型記得的知識可能過時或根本錯的，推理得再漂亮，前提錯了答案就錯。反過來，只讓模型查資料、不寫推理，它常常不知道下一步該查什麼。</p><p>2022 年 10 月，Princeton 與 Google 的研究者（Shunyu Yao 等人）提出 <b>ReAct</b>（Reason＋Act）：讓模型交錯寫出「想法、行動、觀察」。論文報告在兩個互動任務上，比模仿學習與強化學習方法的成功率高出 34 與 10 個百分點，並在問答任務中透過查 Wikipedia 減少幻覺。</p></div>
+<div class="body"><h3>三行格式</h3><div class="cards"><div><h4>Thought（想法）</h4>模型寫下現在知道什麼、還缺什麼、下一步要查什麼。</div><div><h4>Action（行動）</h4>固定格式的指令，例如 <code>search[霧川鎮]</code>，由程式解析並執行。</div><div><h4>Observation（觀察）</h4>程式把工具結果貼回來，模型下一輪讀得到。</div></div><p>整段紀錄就是模型的工作筆記。因為推理寫在明處，人也看得懂它為什麼查這個、為什麼下這個結論，這對除錯和稽核很有用。</p><h3>三種模式的差別</h3><div class="scroll"><table><thead><tr><th>模式</th><th>做法</th><th>在範例裡會怎樣</th></tr></thead><tbody><tr><td>只推理（CoT）</td><td>靠模型記憶一路推下去</td><td>記得的是舊鎮長，答案錯得很有自信</td></tr><tr><td>只行動（Act）</td><td>直接丟查詢，不先規劃</td><td>把整句問題拿去搜尋，查不到</td></tr><tr><td>ReAct</td><td>每一步先想、再查、再根據結果想</td><td>三跳查詢：鎮長 → 出生地 → 人口</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>這是看清機制用的玩具模擬，知識庫與人物都是虛構的，結果是設計出來展示差異的，不是論文實驗的重現。</div><h3>今天還用 ReAct 格式嗎？</h3><p>現在主流模型 API 多半提供<b>原生工具呼叫</b>：模型直接輸出結構化的 JSON 指定工具與參數，不必再用正規表示式解析文字。但「先想再做、看結果再想」的精神留了下來，許多 agent 框架的預設迴圈仍以 ReAct 命名。</p><h3>地基：往下挖</h3><p>從這個概念往下逆推：每往下一層，都是上一層站著的地。讀不懂上一層時，就從下一層補起。</p><ol class="dig"><li style="--d:0"><b>思維鏈（CoT）</b>先寫推理過程再回答。ReAct 把這些推理和「行動」交錯排列。<a class="dref" href="../../courses/l211/#genai">考綱 L21103</a></li><li style="--d:1"><b>少樣本提示</b>ReAct 原論文靠幾個示範，教模型照「Thought／Action／Observation」的格式寫。</li><li style="--d:2"><b>檢索增強生成</b>Action 最常見的用途就是查資料，查回來的內容當作 Observation。<span class="dref">星圖上的地平線，可按「展開這個」</span></li></ol><h3>動手玩</h3><div class="lab"><h4>動手玩：react.py</h4><p>問題需要查三次才答得出來。切換 <code>MODE</code> 比較三種模式。</p>
+<div class="knobs"><label>MODE<select data-k="MODE" data-v="&quot;react&quot;"><option selected>&quot;react&quot;</option><option>&quot;cot&quot;</option><option>&quot;act&quot;</option></select></label></div>
+<textarea class="ed" rows="28" spellcheck="false" aria-label="範例程式，可以直接修改"># ReAct：讓模型交錯寫出「想法 Thought → 行動 Action → 觀察 Observation」
+# 這是看清機制的玩具模擬：知識庫與人物都是虛構的，fake_llm 用規則代替真模型。
+import re
+
+MODE = &quot;react&quot;   # 試試 &quot;react&quot;、&quot;cot&quot;（只推理不查）、&quot;act&quot;（只查不推理）
+
+WIKI = {   # 外部知識庫（可查、且是最新的）
+    &quot;霧川鎮&quot;: &quot;霧川鎮是山區小鎮，現任鎮長是林曉星（2025 年上任）。&quot;,
+    &quot;林曉星&quot;: &quot;林曉星出生於星港市，曾任國小老師。&quot;,
+    &quot;星港市&quot;: &quot;星港市是沿海城市，人口約 42 萬。&quot;,
+}
+MEMORY = {&quot;霧川鎮鎮長&quot;: &quot;陳大川&quot;}   # 模型「記得」的舊知識：2025 年前的鎮長
+
+QUESTION = &quot;霧川鎮現任鎮長出生的城市，人口大約多少？&quot;
+
+def search(term):
+    return WIKI.get(term, f&quot;找不到「{term}」&quot;)
+
+def parse_action(text):
+    m = re.search(r&quot;Action:\s*(\w+)\[(.*?)\]&quot;, text)
+    return (m.group(1), m.group(2)) if m else None
+
+def fake_llm(transcript):
+    &quot;&quot;&quot;依目前紀錄寫出下一段 Thought + Action。&quot;&quot;&quot;
+    obs = re.findall(r&quot;Observation: (.*)&quot;, transcript)
+    if MODE == &quot;cot&quot;:   # 只靠記憶推理，不查資料
+        mayor = MEMORY[&quot;霧川鎮鎮長&quot;]
+        return (f&quot;Thought: 我記得霧川鎮鎮長是{mayor}，他應該是霧川鎮本地人，小鎮人口大概 1 萬。\n&quot;
+                f&quot;Action: finish[約 1 萬（推測）]&quot;)
+    if MODE == &quot;act&quot;:   # 只會把整句問題丟去查
+        if not obs:
+            return f&quot;Action: search[{QUESTION}]&quot;
+        return &quot;Action: finish[查不到]&quot;
+    # ReAct：每一步先想要查什麼，再查
+    if not obs:
+        return &quot;Thought: 先查霧川鎮，找出現任鎮長是誰。\nAction: search[霧川鎮]&quot;
+    last = obs[-1]
+    if &quot;鎮長是&quot; in last:
+        name = re.search(r&quot;鎮長是(\w{3})&quot;, last).group(1)
+        return f&quot;Thought: 鎮長是{name}，接著查他的出生地。\nAction: search[{name}]&quot;
+    if &quot;出生於&quot; in last:
+        city = re.search(r&quot;出生於(\w{3})&quot;, last).group(1)
+        return f&quot;Thought: 他出生於{city}，查{city}的人口。\nAction: search[{city}]&quot;
+    pop = re.search(r&quot;人口約\s?(.+?)。&quot;, last).group(1)
+    return f&quot;Thought: 找到了。\nAction: finish[約 {pop}]&quot;
+
+def run(max_turns=5):
+    transcript = f&quot;Question: {QUESTION}\n&quot;
+    for turn in range(max_turns):
+        step = fake_llm(transcript)
+        transcript += step + &quot;\n&quot;
+        tool, arg = parse_action(step)
+        if tool == &quot;finish&quot;:
+            break
+        transcript += f&quot;Observation: {search(arg)}\n&quot;
+    print(transcript)
+    return arg
+
+print(&quot;模式：&quot;, MODE, &quot;→ 最後答案：&quot;, run())
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="run">在網頁執行</button><button type="button" class="b" data-act="copy">複製到 Colab</button><button type="button" class="b" data-act="reset">還原</button><span class="st" role="status"></span></div>
+<div class="outl">實際執行結果（預設參數，Python 3.13）</div><pre class="out">Question: 霧川鎮現任鎮長出生的城市，人口大約多少？
+Thought: 先查霧川鎮，找出現任鎮長是誰。
+Action: search[霧川鎮]
+Observation: 霧川鎮是山區小鎮，現任鎮長是林曉星（2025 年上任）。
+Thought: 鎮長是林曉星，接著查他的出生地。
+Action: search[林曉星]
+Observation: 林曉星出生於星港市，曾任國小老師。
+Thought: 他出生於星港市，查星港市的人口。
+Action: search[星港市]
+Observation: 星港市是沿海城市，人口約 42 萬。
+Thought: 找到了。
+Action: finish[約 42 萬]
+
+模式： react → 最後答案： 約 42 萬</pre></div><p>ReAct 模式三次查詢後答出「約 42 萬」。只推理的模式根據記憶裡的舊鎮長，答出「約 1 萬（推測）」；只行動的模式把整句問題拿去搜尋，什麼也沒找到。</p>
+<h3>三級練習</h3><p>從填空、改寫到獨立完成。按「檢查」會在瀏覽器裡執行你的程式與測試。</p></div>
+<div class="ex3"><div class="exer" id="react-x1"><div class="lv">第 1 級・填空</div><h4>解析 Action</h4><p>補上正規表示式，從模型輸出中取出工具名稱與參數。<code>Action: search[星港市]</code> 要得到 <code>("search", "星港市")</code>。</p>
+<textarea class="ed" rows="6" spellcheck="false" aria-label="練習程式">import re
+def parse_action(text):
+    m = re.search(r&quot;___&quot;, text)
+    return (m.group(1), m.group(2)) if m else None
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>兩個括號群組：\w+ 抓工具名，方括號裡用非貪婪的 .*? 抓參數；方括號本身要用反斜線跳脫。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>assert parse_action(&quot;Thought: 先查\nAction: search[星港市]&quot;) == (&quot;search&quot;, &quot;星港市&quot;)
+assert parse_action(&quot;Action: finish[約 42 萬]&quot;) == (&quot;finish&quot;, &quot;約 42 萬&quot;)
+assert parse_action(&quot;Action:lookup[人口]&quot;) == (&quot;lookup&quot;, &quot;人口&quot;), &quot;冒號後可能沒有空白&quot;
+assert parse_action(&quot;Thought: 我想想&quot;) is None
+print(&quot;✅ 通過：解析器可以用了&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">import re
+def parse_action(text):
+    m = re.search(r&quot;Action:\s*(\w+)\[(.*?)\]&quot;, text)
+    return (m.group(1), m.group(2)) if m else None
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="react-x2"><div class="lv">第 2 級・改寫</div><h4>新增 lookup 行動</h4><p>現在只有 <code>search</code>。加上 <code>lookup[關鍵字]</code>：在<b>最後一次 search 到的頁面</b>裡，找出含有關鍵字的那一句（以「。」分句）。沒有就回傳 <code>"找不到"</code>。</p>
+<textarea class="ed" rows="13" spellcheck="false" aria-label="練習程式">WIKI = {&quot;星港市&quot;: &quot;星港市是沿海城市。人口約 42 萬。市花是海桐。&quot;}
+class Tools:
+    def __init__(self):
+        self.page = &quot;&quot;
+    def search(self, term):
+        self.page = WIKI.get(term, &quot;&quot;)
+        return self.page or &quot;找不到&quot;
+    def run(self, tool, arg):
+        if tool == &quot;search&quot;:
+            return self.search(arg)
+        return &quot;未知工具&quot;
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>用 self.page 記住上一次 search 的內容，lookup 時 split("。") 逐句找。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>t = Tools()
+assert t.run(&quot;lookup&quot;, &quot;人口&quot;) == &quot;找不到&quot;, &quot;還沒 search 前應該找不到&quot;
+t.run(&quot;search&quot;, &quot;星港市&quot;)
+assert t.run(&quot;lookup&quot;, &quot;人口&quot;) == &quot;人口約 42 萬。&quot;, t.run(&quot;lookup&quot;, &quot;人口&quot;)
+assert t.run(&quot;lookup&quot;, &quot;市花&quot;) == &quot;市花是海桐。&quot;
+assert t.run(&quot;lookup&quot;, &quot;機場&quot;) == &quot;找不到&quot;
+print(&quot;✅ 通過：agent 多了一個更精準的工具&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">WIKI = {&quot;星港市&quot;: &quot;星港市是沿海城市。人口約 42 萬。市花是海桐。&quot;}
+class Tools:
+    def __init__(self):
+        self.page = &quot;&quot;
+    def search(self, term):
+        self.page = WIKI.get(term, &quot;&quot;)
+        return self.page or &quot;找不到&quot;
+    def lookup(self, kw):
+        for s in self.page.split(&quot;。&quot;):
+            if kw in s:
+                return s + &quot;。&quot;
+        return &quot;找不到&quot;
+    def run(self, tool, arg):
+        if tool == &quot;search&quot;:
+            return self.search(arg)
+        if tool == &quot;lookup&quot;:
+            return self.lookup(arg)
+        return &quot;未知工具&quot;
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="react-x3"><div class="lv">第 3 級・獨立完成</div><h4>寫出 ReAct 迴圈</h4><p>寫 <code>react(question, llm, tools, max_turns)</code>。紀錄從 <code>"Question: 問題\n"</code> 開始；每輪把 <code>llm(紀錄)</code> 的輸出加進紀錄，解析 Action：<code>finish</code> 就回傳 <code>(參數, 紀錄)</code>；其他工具就執行 <code>tools[名稱](參數)</code>，把 <code>"Observation: 結果\n"</code> 加進紀錄。超過輪數回傳 <code>(None, 紀錄)</code>。</p>
+<textarea class="ed" rows="6" spellcheck="false" aria-label="練習程式">import re
+def react(question, llm, tools, max_turns=5):
+    # 你的程式（可以自己寫解析，或沿用練習一的 parse_action）
+    pass
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>紀錄是一個不斷變長的字串。每輪：呼叫 llm、附加輸出、解析、finish 就回傳，否則執行工具並附加 Observation。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>DB = {&quot;甲&quot;: &quot;甲的哥哥是乙&quot;, &quot;乙&quot;: &quot;乙住在丙市&quot;}
+def llm(log):
+    obs = [l for l in log.splitlines() if l.startswith(&quot;Observation&quot;)]
+    if not obs: return &quot;Thought: 查甲\nAction: search[甲]&quot;
+    if len(obs) == 1: return &quot;Thought: 查哥哥\nAction: search[乙]&quot;
+    return &quot;Action: finish[丙市]&quot;
+ans, log = react(&quot;甲的哥哥住哪？&quot;, llm, {&quot;search&quot;: DB.get})
+assert ans == &quot;丙市&quot;, ans
+assert log.count(&quot;Observation:&quot;) == 2 and log.startswith(&quot;Question: 甲的哥哥住哪？&quot;)
+assert &quot;Observation: 乙住在丙市&quot; in log
+ans2, _ = react(&quot;x&quot;, lambda l: &quot;Action: search[甲]&quot;, {&quot;search&quot;: DB.get}, max_turns=3)
+assert ans2 is None, &quot;一直不 finish 就要在輪數用完後回傳 None&quot;
+print(&quot;✅ 通過：你寫出了 ReAct 迴圈&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">import re
+def react(question, llm, tools, max_turns=5):
+    log = f&quot;Question: {question}\n&quot;
+    for _ in range(max_turns):
+        out = llm(log)
+        log += out + &quot;\n&quot;
+        m = re.search(r&quot;Action:\s*(\w+)\[(.*?)\]&quot;, out)
+        if not m:
+            continue
+        tool, arg = m.group(1), m.group(2)
+        if tool == &quot;finish&quot;:
+            return arg, log
+        log += f&quot;Observation: {tools[tool](arg)}\n&quot;
+    return None, log
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div></div>
+<div class="body"><h3>碰撞：它為什麼會出現</h3><div class="need"><b>缺口　</b>思維鏈會在推理途中幻覺出錯誤的事實，而且沒機會查證；只會行動的 agent 又說不出為什麼做這一步，出錯時難以除錯。</div><ol class="tl"><li class="root"><span class="yr">2022/01</span><span>Wei 等人提出思維鏈提示，推理能力大幅提升，但事實仍可能是編的。</span><span class="mk">前身</span></li><li class="push"><span class="yr">2022/10</span><span>Yao 等人提出 ReAct（ICLR 2023）：推理與查資料交錯，推理可以被觀察修正。</span><span class="mk">撞開</span></li><li class=""><span class="yr">2023/03</span><span>Reflexion 在 ReAct 外加一層「失敗後寫反省」。</span><span></span></li><li class="hit"><span class="yr">2024 起</span><span>原生工具呼叫與推理模型把「想」藏進模型內部，純文字的 ReAct 格式逐漸少見。</span><span class="mk">被撞</span></li></ol><p>ReAct 的文字格式已不常直接使用，但「想一下、做一下、看結果」的節奏，仍是幾乎所有 agent 的骨架。</p><h3>鄰近概念比較</h3><div class="scroll"><table class="stack"><thead><tr><th>概念</th><th>本質</th><th>使用條件</th><th>優勢</th><th>劣勢</th><th>什麼時候不要用</th></tr></thead><tbody><tr><td>ReAct</td><td>推理與行動交錯，每一步看觀察再決定</td><td>多步驟、需要查外部資料、中途要改計畫</td><td>減少憑記憶亂答；推理過程可讀、好除錯</td><td>輪數多、token 多；文字格式解析容易出錯</td><td>一次查詢就能回答，或完全不需要外部資料</td></tr><tr><td>思維鏈（CoT）</td><td>只要求模型先寫推理再作答</td><td>數學、邏輯等資訊都在題目裡的問題</td><td>簡單，一次呼叫</td><td>前提錯就全錯；不能取得新資料</td><td>答案取決於最新或私有資料時</td></tr><tr><td>只行動（Act-only）</td><td>直接呼叫工具，不寫推理</td><td>工具與查詢很明確的單步任務</td><td>快、省 token</td><td>不會拆解問題，多跳問題容易迷路</td><td>需要規劃或中途改方向的任務</td></tr><tr><td>原生工具呼叫</td><td>API 讓模型輸出結構化 JSON 指定工具</td><td>現代模型 API 的一般 agent 開發</td><td>不必解析文字，參數有型別檢查</td><td>依賴特定供應商的 API 格式</td><td>要在不支援工具呼叫的模型上執行時</td></tr></tbody></table></div>
+<h3>爭議與未確認</h3><div class="cards"><div><h4>看得到的推理就是真的推理嗎？</h4>ReAct 的 Thought 是模型生成的文字，不保證就是模型「內部」做決定的真正原因。把它當成可讀的工作紀錄，而不是可信的解釋。<br><span class="conf ">可信度中：研究社群普遍提醒，但細節仍在研究</span></div></div>
+<h3>漣漪出口</h3><div class="exits"><a href="#agent"><b>Agent 迴圈：模型、工具、觀察</b>ReAct 是 agent 迴圈裡「模型決定」那一步的一種寫法</a><div class="hz"><b>Reflexion</b>做錯之後寫下反省，下一次帶著反省重試<small>地平線：Shinn 等人 2023 年提出：agent 失敗後用文字寫下反省，帶著反省重試，不改模型參數。</small></div><div class="hz"><b>RAG 進階</b>查資料這一步做到極致：檢索增強生成<small>地平線：檢索增強生成的工程細節：切塊、混合檢索、重排序、檢索品質評估。</small></div><a href="#evals"><b>Evals 回饋迴圈：改了就要量</b>ReAct 的推理紀錄也是評估的好材料</a></div>
+<details><summary>本節來源</summary><ol class="src"><li>Yao et al.，〈ReAct: Synergizing Reasoning and Acting in Language Models〉，arXiv 2210.03629（2022-10-06），ICLR 2023。<a href="https://arxiv.org/abs/2210.03629">arXiv</a></li><li>Google Research Blog，ReAct 介紹。<a href="https://research.google/blog/react-synergizing-reasoning-and-acting-in-language-models/">research.google</a></li></ol></details></div>
+<div class="chfoot"><button type="button" class="b" data-ask="node" data-id="react">我想往這裡拓展</button><a class="next" href="#langgraph">下一個節點：LangGraph：把迴圈畫成狀態圖</a></div><div class="askbox" hidden></div>
+</div></section><section class="ch" id="langgraph"><div class="w">
+<div class="ring">第 1 圈・節點 4</div><h2>LangGraph：把迴圈畫成狀態圖</h2><p class="tagline">while 迴圈寫得出 agent，但寫不出「存檔、暫停、等人、明天繼續」。</p>
+<div class="chips"><a href="../../courses/l213/#deploy"><b>L21302</b>系統集成：應用與編排層、監控</a><a href="../../courses/l212/#risk"><b>L21203</b>風險管理：高風險動作的人工核准</a></div>
+<div class="hook"><h3>從 Google 的圖計算借來的點子</h3><p>2010 年，Google 發表 Pregel 系統，用來在超大的圖（例如整個網頁連結圖）上做計算：每個節點收訊息、運算、送訊息，一輪一輪同步推進。十多年後，LangChain 團隊想解決另一個問題：agent 的流程有分支、有迴圈、要能暫停等人，用一串固定的鏈寫不出來。</p><p>2024 年 1 月他們推出 LangGraph，說明文件寫著「受 Pregel 與 Apache Beam 啟發，介面參考 NetworkX」。2025 年 10 月 22 日發布 1.0 版，主打可持久的狀態、內建存檔與人工介入。</p></div>
+<div class="body"><h3>五個積木</h3><div class="cards"><div><h4>State（狀態）</h4>一個共用的資料結構（通常是 TypedDict），整張圖讀寫它。</div><div><h4>Node（節點）</h4>普通的 Python 函式：讀狀態，回傳「要更新哪些欄位」。</div><div><h4>Edge（邊）</h4>固定的下一步。指回前面的節點，就是迴圈。</div><div><h4>Conditional edge（條件邊）</h4>一個路由函式看狀態，決定去哪個節點或 <code>END</code>。</div><div><h4>Reducer（合併規則）</h4>多個更新怎麼合併：預設覆蓋；標成 <code>operator.add</code> 的清單會累加。</div></div><h3>它比 while 迴圈多給了什麼</h3><div class="scroll"><table><thead><tr><th>能力</th><th>做法</th><th>為什麼重要</th></tr></thead><tbody><tr><td>存檔（checkpoint）</td><td>編譯時給 <code>checkpointer</code>，每一步自動存一份狀態快照</td><td>程式當掉或伺服器重啟，可以從最後一步接著跑</td></tr><tr><td>對話串（thread）</td><td>呼叫時給 <code>thread_id</code>，同一個 id 接續同一份存檔</td><td>同時服務很多使用者，各自的進度不混在一起</td></tr><tr><td>中斷等人</td><td>節點裡呼叫 <code>interrupt(值)</code>，圖會暫停並把值交給呼叫端</td><td>轉帳、寄信、刪資料前讓人核准</td></tr><tr><td>恢復</td><td>用 <code>Command(resume=回覆)</code> 再呼叫一次</td><td><code>interrupt()</code> 的回傳值就是人的回覆</td></tr><tr><td>時光回溯</td><td><code>get_state_history</code> 列出所有存檔，可從任一份重跑</td><td>除錯時重現「第 3 步到底看到什麼」</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>官方文件提醒：恢復時，暫停的那個節點會<b>從頭重新執行</b>，不是從 <code>interrupt()</code> 那一行接著跑。所以中斷前的動作（例如寄信）要能重複執行而不出事，或者移到中斷之後。</div><h3>無限迴圈會怎樣</h3><p>如果條件邊永遠不走到 <code>END</code>，LangGraph 會在步數超過 <code>recursion_limit</code> 時丟出 <code>GraphRecursionError</code>。我們在 langgraph 1.3.3 實測一個「自己指回自己」的圖，跑到 10007 步才被擋下。早期版本文件寫的預設上限是 25 步。不論預設多少，正式系統都該自己設一個符合預算的上限。</p><h3>地基：往下挖</h3><p>從這個概念往下逆推：每往下一層，都是上一層站著的地。讀不懂上一層時，就從下一層補起。</p><ol class="dig"><li style="--d:0"><b>有限狀態機</b>節點是狀態、邊是轉移。LangGraph 的圖就是一台可以攜帶資料的狀態機。<span class="dref">星圖上的地平線，可按「展開這個」</span></li><li style="--d:1"><b>Pregel 與 BSP</b>LangGraph 執行模型的靈感：所有節點一輪一輪同步推進。<span class="dref">星圖上的地平線，可按「展開這個」</span></li><li style="--d:2"><b>檢查點與耐久執行</b>當機後從存檔恢復。資料庫與工作流程引擎早就這樣做，LangGraph 把它帶進 agent。<span class="dref">星圖上的地平線，可按「展開這個」</span></li></ol><h3>動手玩</h3><div class="lab"><h4>動手玩：mini_graph.py</h4><p>先不用套件，自己做一個 40 行的迷你版，看懂狀態、節點、邊、條件邊、存檔與中斷。流程是：寫稿 → 審稿 →（不夠好就修改，再審）→ 人核准 → 發布。</p>
+<div class="knobs"><label>THRESHOLD<select data-k="THRESHOLD" data-v="8"><option>6</option><option selected>8</option><option>20</option></select></label><label>MAX_REVISIONS<select data-k="MAX_REVISIONS" data-v="3"><option>1</option><option selected>3</option><option>5</option></select></label><label>HUMAN_APPROVES<select data-k="HUMAN_APPROVES" data-v="True"><option selected>True</option><option>False</option></select></label></div>
+<textarea class="ed" rows="28" spellcheck="false" aria-label="範例程式，可以直接修改"># 自己做一個 40 行的「迷你 LangGraph」：狀態、節點、邊、條件邊、checkpoint、人工中斷
+# 目的：看懂 LangGraph 在迴圈外面多包了哪些東西。真正的 LangGraph 版本在下方 Colab 程式。
+import copy
+
+THRESHOLD = 8        # 審稿分數門檻（滿分 10）
+MAX_REVISIONS = 3    # 最多改幾次稿
+HUMAN_APPROVES = True
+
+END = &quot;__end__&quot;
+
+class MiniGraph:
+    def __init__(self):
+        self.nodes, self.edges, self.routers = {}, {}, {}
+    def add_node(self, name, fn):           self.nodes[name] = fn
+    def add_edge(self, a, b):               self.edges[a] = b
+    def add_conditional_edges(self, a, fn): self.routers[a] = fn
+    def invoke(self, state, start, interrupt_before=(), checkpoints=None):
+        node = start
+        while node != END:
+            if node in interrupt_before:                      # 人工中斷：暫停並交回控制權
+                return {&quot;paused_at&quot;: node, &quot;state&quot;: state}
+            update = self.nodes[node](state)                  # 節點只回傳「要改的欄位」
+            state = {**state, **update,
+                     &quot;log&quot;: state[&quot;log&quot;] + update.get(&quot;log&quot;, [])}   # log 欄位用「附加」合併
+            if checkpoints is not None:
+                checkpoints.append((node, copy.deepcopy(state)))   # 每步存一份快照
+            node = self.routers[node](state) if node in self.routers else self.edges[node]
+        return {&quot;paused_at&quot;: None, &quot;state&quot;: state}
+
+# ── 節點：每個都是「讀狀態 → 回傳更新」的普通函式 ──
+def write(s):
+    return {&quot;draft&quot;: &quot;初稿&quot;, &quot;score&quot;: 5, &quot;log&quot;: [&quot;write：寫出初稿&quot;]}
+def review(s):
+    return {&quot;log&quot;: [f&quot;review：{s[&#x27;draft&#x27;]} 得 {s[&#x27;score&#x27;]} 分&quot;]}
+def revise(s):
+    n = s[&quot;revisions&quot;] + 1
+    return {&quot;draft&quot;: f&quot;第{n}版&quot;, &quot;score&quot;: s[&quot;score&quot;] + 2, &quot;revisions&quot;: n,
+            &quot;log&quot;: [f&quot;revise：改成第{n}版&quot;]}
+def publish(s):
+    return {&quot;log&quot;: [&quot;publish：發布！&quot;]}
+
+def route(s):   # 條件邊：決定 review 之後去哪
+    if s[&quot;score&quot;] &gt;= THRESHOLD or s[&quot;revisions&quot;] &gt;= MAX_REVISIONS:
+        return &quot;publish&quot;
+    return &quot;revise&quot;
+
+g = MiniGraph()
+for name, fn in [(&quot;write&quot;, write), (&quot;review&quot;, review), (&quot;revise&quot;, revise), (&quot;publish&quot;, publish)]:
+    g.add_node(name, fn)
+g.add_edge(&quot;write&quot;, &quot;review&quot;)
+g.add_conditional_edges(&quot;review&quot;, route)
+g.add_edge(&quot;revise&quot;, &quot;review&quot;)          # ← 迴圈就是一條指回去的邊
+g.add_edge(&quot;publish&quot;, END)
+
+cps = []
+init = {&quot;draft&quot;: &quot;&quot;, &quot;score&quot;: 0, &quot;revisions&quot;: 0, &quot;log&quot;: []}
+r = g.invoke(init, &quot;write&quot;, interrupt_before=(&quot;publish&quot;,), checkpoints=cps)
+print(&quot;暫停在：&quot;, r[&quot;paused_at&quot;], &quot;｜目前稿件：&quot;, r[&quot;state&quot;][&quot;draft&quot;], r[&quot;state&quot;][&quot;score&quot;], &quot;分&quot;)
+if HUMAN_APPROVES:
+    r = g.invoke(r[&quot;state&quot;], &quot;publish&quot;)          # 人看過後，從暫停處接著跑
+print(&quot;\n&quot;.join(r[&quot;state&quot;][&quot;log&quot;]))
+print(&quot;checkpoint 數：&quot;, len(cps), &quot;｜第 3 份快照停在節點：&quot;, cps[2][0], &quot;，稿件：&quot;, cps[2][1][&quot;draft&quot;])
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="run">在網頁執行</button><button type="button" class="b" data-act="copy">複製到 Colab</button><button type="button" class="b" data-act="reset">還原</button><span class="st" role="status"></span></div>
+<div class="outl">實際執行結果（預設參數，Python 3.13）</div><pre class="out">暫停在： publish ｜目前稿件： 第2版 9 分
+write：寫出初稿
+review：初稿 得 5 分
+revise：改成第1版
+review：第1版 得 7 分
+revise：改成第2版
+review：第2版 得 9 分
+publish：發布！
+checkpoint 數： 6 ｜第 3 份快照停在節點： revise ，稿件： 第1版</pre></div><p>門檻 8 分時，改兩版就到 9 分，在發布前暫停等人，共存了 6 份快照。把門檻調到 20 分，永遠達不到，靠 <code>MAX_REVISIONS = 3</code> 在第 3 版停止修改。迷你版沒有的東西：多使用者的 thread、存到資料庫、平行節點，這些就是真正的 LangGraph 補上的部分。</p><h3>真正的 LangGraph 版本（在 Colab 執行）</h3><div class="lab"><p>同一張圖用真正的 LangGraph 寫。網頁內無法安裝這個套件，請複製到 Colab 執行。以下輸出是在 langgraph 1.3.3 實際執行的結果。</p>
+<pre class="code"><code>%pip install -q langgraph==1.3.3</code></pre>
+<pre class="code"><code># 在 Colab 執行：先跑一格  %pip install -q langgraph
+# 同一個「寫稿 → 審稿 → 修改」迴圈，用真正的 LangGraph 寫。
+import operator
+from typing import Annotated, TypedDict
+from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import interrupt, Command
+
+THRESHOLD, MAX_REVISIONS = 8, 3
+
+class State(TypedDict):
+    draft: str
+    score: int
+    revisions: int
+    log: Annotated[list, operator.add]   # reducer：這個欄位用「相加」合併，其他欄位直接覆蓋
+
+def write(s):   return {&quot;draft&quot;: &quot;初稿&quot;, &quot;score&quot;: 5, &quot;log&quot;: [&quot;write：寫出初稿&quot;]}
+def review(s):  return {&quot;log&quot;: [f&quot;review：{s[&#x27;draft&#x27;]} 得 {s[&#x27;score&#x27;]} 分&quot;]}
+def revise(s):
+    n = s[&quot;revisions&quot;] + 1
+    return {&quot;draft&quot;: f&quot;第{n}版&quot;, &quot;score&quot;: s[&quot;score&quot;] + 2, &quot;revisions&quot;: n,
+            &quot;log&quot;: [f&quot;revise：改成第{n}版&quot;]}
+def publish(s):
+    ok = interrupt({&quot;請確認稿件&quot;: s[&quot;draft&quot;]})      # 暫停，等人回覆
+    return {&quot;log&quot;: [&quot;publish：發布！&quot; if ok else &quot;publish：人工退回&quot;]}
+
+def route(s):
+    if s[&quot;score&quot;] &gt;= THRESHOLD or s[&quot;revisions&quot;] &gt;= MAX_REVISIONS:
+        return &quot;publish&quot;
+    return &quot;revise&quot;
+
+b = StateGraph(State)
+b.add_node(&quot;write&quot;, write); b.add_node(&quot;review&quot;, review)
+b.add_node(&quot;revise&quot;, revise); b.add_node(&quot;publish&quot;, publish)
+b.add_edge(START, &quot;write&quot;)
+b.add_edge(&quot;write&quot;, &quot;review&quot;)
+b.add_conditional_edges(&quot;review&quot;, route, [&quot;publish&quot;, &quot;revise&quot;])
+b.add_edge(&quot;revise&quot;, &quot;review&quot;)
+b.add_edge(&quot;publish&quot;, END)
+graph = b.compile(checkpointer=InMemorySaver())   # checkpointer：每一步自動存檔
+
+cfg = {&quot;configurable&quot;: {&quot;thread_id&quot;: &quot;demo-1&quot;}}
+out = graph.invoke({&quot;draft&quot;: &quot;&quot;, &quot;score&quot;: 0, &quot;revisions&quot;: 0, &quot;log&quot;: []}, cfg)
+print(&quot;中斷內容：&quot;, out[&quot;__interrupt__&quot;][0].value)
+out = graph.invoke(Command(resume=True), cfg)     # 人回覆「同意」，從中斷處繼續
+print(&quot;\n&quot;.join(out[&quot;log&quot;]))
+history = list(graph.get_state_history(cfg))
+print(&quot;存檔數：&quot;, len(history))
+print(&quot;每份存檔的下一步：&quot;, [h.next for h in reversed(history)])
+</code></pre>
+<div class="bar"><button type="button" class="b pri" data-act="copy">複製程式</button><a class="next" href="https://colab.research.google.com/">開啟 Colab</a><span class="st" role="status"></span></div>
+<div class="outl">實際執行結果（Python 3.13、langgraph 1.3.3）</div><pre class="out">中斷內容： {&#x27;請確認稿件&#x27;: &#x27;第2版&#x27;}
+write：寫出初稿
+review：初稿 得 5 分
+revise：改成第1版
+review：第1版 得 7 分
+revise：改成第2版
+review：第2版 得 9 分
+publish：發布！
+存檔數： 9
+每份存檔的下一步： [(&#x27;__start__&#x27;,), (&#x27;write&#x27;,), (&#x27;review&#x27;,), (&#x27;revise&#x27;,), (&#x27;review&#x27;,), (&#x27;revise&#x27;,), (&#x27;review&#x27;,), (&#x27;publish&#x27;,), ()]</pre></div><p>注意「存檔數 9」比迷你版多：LangGraph 在起點也存一份，最後結束時再存一份。<code>next</code> 欄位顯示每份存檔「下一步要跑哪個節點」，最後一份是空的，代表已經結束。</p>
+<h3>三級練習</h3><p>從填空、改寫到獨立完成。按「檢查」會在瀏覽器裡執行你的程式與測試。</p></div>
+<div class="ex3"><div class="exer" id="langgraph-x1"><div class="lv">第 1 級・填空</div><h4>寫出路由函式</h4><p>補上條件：分數夠高<b>或</b>改稿次數到上限就去 <code>"publish"</code>，否則去 <code>"revise"</code>。</p>
+<textarea class="ed" rows="6" spellcheck="false" aria-label="練習程式">def route(s, threshold=8, max_rev=3):
+    if ___:
+        return &quot;publish&quot;
+    return &quot;revise&quot;
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>兩個條件用 or 連接；注意「大於等於」。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>assert route({&quot;score&quot;: 9, &quot;revisions&quot;: 0}) == &quot;publish&quot;
+assert route({&quot;score&quot;: 5, &quot;revisions&quot;: 1}) == &quot;revise&quot;
+assert route({&quot;score&quot;: 5, &quot;revisions&quot;: 3}) == &quot;publish&quot;, &quot;改到上限就要停，否則會無限迴圈&quot;
+assert route({&quot;score&quot;: 8, &quot;revisions&quot;: 0}) == &quot;publish&quot;, &quot;剛好等於門檻也算通過&quot;
+print(&quot;✅ 通過：迴圈有出口了&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def route(s, threshold=8, max_rev=3):
+    if s[&quot;score&quot;] &gt;= threshold or s[&quot;revisions&quot;] &gt;= max_rev:
+        return &quot;publish&quot;
+    return &quot;revise&quot;
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="langgraph-x2"><div class="lv">第 2 級・改寫</div><h4>加一個事實查核節點</h4><p>在迷你圖裡，審稿通過後先經過 <code>fact_check</code> 節點再發布。<code>fact_check</code> 在 log 加入 <code>"fact_check：查核完成"</code>，並把狀態的 <code>checked</code> 設為 True。請修改 <code>build()</code> 裡的節點與邊。</p>
+<textarea class="ed" rows="24" spellcheck="false" aria-label="練習程式">END = &quot;__end__&quot;
+class MiniGraph:
+    def __init__(self): self.nodes, self.edges, self.routers = {}, {}, {}
+    def add_node(self, n, f): self.nodes[n] = f
+    def add_edge(self, a, b): self.edges[a] = b
+    def add_conditional_edges(self, a, f): self.routers[a] = f
+    def invoke(self, state, start):
+        node = start
+        while node != END:
+            u = self.nodes[node](state)
+            state = {**state, **u, &quot;log&quot;: state[&quot;log&quot;] + u.get(&quot;log&quot;, [])}
+            node = self.routers[node](state) if node in self.routers else self.edges[node]
+        return state
+
+def review(s):  return {&quot;log&quot;: [&quot;review&quot;]}
+def publish(s): return {&quot;log&quot;: [&quot;publish&quot;]}
+
+def build():
+    g = MiniGraph()
+    g.add_node(&quot;review&quot;, review)
+    g.add_node(&quot;publish&quot;, publish)
+    g.add_edge(&quot;review&quot;, &quot;publish&quot;)
+    g.add_edge(&quot;publish&quot;, END)
+    return g
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>新增一個函式與 add_node，再把 review 的邊改指到 fact_check，fact_check 再指到 publish。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>out = build().invoke({&quot;log&quot;: [], &quot;checked&quot;: False}, &quot;review&quot;)
+assert out[&quot;log&quot;] == [&quot;review&quot;, &quot;fact_check：查核完成&quot;, &quot;publish&quot;], out[&quot;log&quot;]
+assert out[&quot;checked&quot;] is True
+print(&quot;✅ 通過：新節點接進圖裡了&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">END = &quot;__end__&quot;
+class MiniGraph:
+    def __init__(self): self.nodes, self.edges, self.routers = {}, {}, {}
+    def add_node(self, n, f): self.nodes[n] = f
+    def add_edge(self, a, b): self.edges[a] = b
+    def add_conditional_edges(self, a, f): self.routers[a] = f
+    def invoke(self, state, start):
+        node = start
+        while node != END:
+            u = self.nodes[node](state)
+            state = {**state, **u, &quot;log&quot;: state[&quot;log&quot;] + u.get(&quot;log&quot;, [])}
+            node = self.routers[node](state) if node in self.routers else self.edges[node]
+        return state
+
+def review(s):  return {&quot;log&quot;: [&quot;review&quot;]}
+def publish(s): return {&quot;log&quot;: [&quot;publish&quot;]}
+def fact_check(s): return {&quot;checked&quot;: True, &quot;log&quot;: [&quot;fact_check：查核完成&quot;]}
+
+def build():
+    g = MiniGraph()
+    g.add_node(&quot;review&quot;, review)
+    g.add_node(&quot;fact_check&quot;, fact_check)
+    g.add_node(&quot;publish&quot;, publish)
+    g.add_edge(&quot;review&quot;, &quot;fact_check&quot;)
+    g.add_edge(&quot;fact_check&quot;, &quot;publish&quot;)
+    g.add_edge(&quot;publish&quot;, END)
+    return g
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="langgraph-x3"><div class="lv">第 3 級・獨立完成</div><h4>客服分流圖</h4><p>用上面的 <code>MiniGraph</code>（已幫你貼好）做一張客服分流圖：<code>classify</code> 依訊息判斷類別寫進 <code>state["kind"]</code>：含「退款」→ <code>"refund"</code>，含「當機」或「錯誤」→ <code>"tech"</code>，其他 → <code>"other"</code>。條件邊依類別走到同名節點，各節點把回覆寫進 <code>state["reply"]</code>：refund 回 <code>"已轉退款組"</code>、tech 回 <code>"已建立技術工單"</code>、other 回 <code>"已轉真人客服"</code>，然後結束。寫一個 <code>handle(msg)</code> 回傳最終的 reply。</p>
+<textarea class="ed" rows="17" spellcheck="false" aria-label="練習程式">END = &quot;__end__&quot;
+class MiniGraph:
+    def __init__(self): self.nodes, self.edges, self.routers = {}, {}, {}
+    def add_node(self, n, f): self.nodes[n] = f
+    def add_edge(self, a, b): self.edges[a] = b
+    def add_conditional_edges(self, a, f): self.routers[a] = f
+    def invoke(self, state, start):
+        node = start
+        while node != END:
+            u = self.nodes[node](state)
+            state = {**state, **u, &quot;log&quot;: state[&quot;log&quot;] + u.get(&quot;log&quot;, [])}
+            node = self.routers[node](state) if node in self.routers else self.edges[node]
+        return state
+
+# 你的程式：節點、建圖、handle(msg)
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>classify 只負責寫 kind；路由函式直接回傳 s["kind"] 當節點名稱。在迴圈裡用 lambda 建節點時，記得用預設參數 r=r 綁住當下的值。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>assert handle(&quot;我要申請退款&quot;) == &quot;已轉退款組&quot;
+assert handle(&quot;App 一直當機&quot;) == &quot;已建立技術工單&quot;
+assert handle(&quot;付款出現錯誤代碼&quot;) == &quot;已建立技術工單&quot;
+assert handle(&quot;營業時間？&quot;) == &quot;已轉真人客服&quot;
+print(&quot;✅ 通過：你畫出了第一張自己的狀態圖&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">END = &quot;__end__&quot;
+class MiniGraph:
+    def __init__(self): self.nodes, self.edges, self.routers = {}, {}, {}
+    def add_node(self, n, f): self.nodes[n] = f
+    def add_edge(self, a, b): self.edges[a] = b
+    def add_conditional_edges(self, a, f): self.routers[a] = f
+    def invoke(self, state, start):
+        node = start
+        while node != END:
+            u = self.nodes[node](state)
+            state = {**state, **u, &quot;log&quot;: state[&quot;log&quot;] + u.get(&quot;log&quot;, [])}
+            node = self.routers[node](state) if node in self.routers else self.edges[node]
+        return state
+
+def classify(s):
+    m = s[&quot;msg&quot;]
+    if &quot;退款&quot; in m: k = &quot;refund&quot;
+    elif &quot;當機&quot; in m or &quot;錯誤&quot; in m: k = &quot;tech&quot;
+    else: k = &quot;other&quot;
+    return {&quot;kind&quot;: k}
+REPLY = {&quot;refund&quot;: &quot;已轉退款組&quot;, &quot;tech&quot;: &quot;已建立技術工單&quot;, &quot;other&quot;: &quot;已轉真人客服&quot;}
+g = MiniGraph()
+g.add_node(&quot;classify&quot;, classify)
+for k, r in REPLY.items():
+    g.add_node(k, lambda s, r=r: {&quot;reply&quot;: r})
+    g.add_edge(k, END)
+g.add_conditional_edges(&quot;classify&quot;, lambda s: s[&quot;kind&quot;])
+def handle(msg):
+    return g.invoke({&quot;msg&quot;: msg, &quot;log&quot;: []}, &quot;classify&quot;)[&quot;reply&quot;]
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div></div>
+<div class="body"><h3>碰撞：它為什麼會出現</h3><div class="need"><b>缺口　</b>LangChain 的「鏈」是直線：A 接 B 接 C。agent 需要迴圈、分支、中斷等人核准、出錯後從中斷處恢復，直線表達不了，黑盒式的 agent 執行器又難以控制。</div><ol class="tl"><li class="root"><span class="yr">2022/10</span><span>LangChain 發布，用「鏈」串接 LLM 呼叫，迅速普及。</span><span class="mk">前身</span></li><li class="hit"><span class="yr">2023</span><span>AgentExecutor 把迴圈包成黑盒，開發者難以插手中間步驟。</span><span class="mk">被撞</span></li><li class="push"><span class="yr">2024/01</span><span>LangGraph 推出：把流程畫成有狀態的圖，迴圈只是一條指回去的邊。</span><span class="mk">撞開</span></li><li class=""><span class="yr">2025</span><span>LangGraph 推出 1.0 版，強調耐久執行與人工介入。</span><span></span></li><li class=""><span class="yr">2026</span><span>迴圈工程熱潮讓「圖」被拿來和更簡單的 while 迴圈、排程平台比較。</span><span></span></li></ol><p>LangGraph 是「把迴圈寫得可控」的代表工具之一，和 Temporal 等耐久執行平台、各家 agent SDK 處於競爭與互補之間。</p><h3>鄰近概念比較</h3><div class="scroll"><table class="stack"><thead><tr><th>概念</th><th>本質</th><th>使用條件</th><th>優勢</th><th>劣勢</th><th>什麼時候不要用</th></tr></thead><tbody><tr><td>LangGraph</td><td>以狀態圖描述流程的函式庫，內建存檔、中斷、恢復</td><td>有分支迴圈、要長時間執行、要人工核准或多人各自的進度</td><td>流程明確、可視化；持久化與 human-in-the-loop 現成可用</td><td>抽象層多，簡單任務顯得囉嗦；除錯要懂它的執行模型</td><td>固定兩三步、一次跑完、不需存檔的任務</td></tr><tr><td>手寫 while 迴圈</td><td>自己控制迴圈、狀態與停止條件</td><td>原型、小工具、教學</td><td>最透明，沒有框架學習成本</td><td>存檔、恢復、中斷、多使用者都要自己做</td><td>需要跨天執行或人工核准的正式流程</td></tr><tr><td>持久化工作流程引擎（如 Temporal）</td><td>通用的耐久執行平台，步驟失敗可自動重試與恢復</td><td>跨服務的長流程，AI 只是其中幾步</td><td>成熟的重試、排程與監控</td><td>不是為 LLM 設計，agent 相關功能要自己接</td><td>只有單一 agent、小規模實驗時</td></tr><tr><td>高階 agent 封裝</td><td>框架提供的一行建立 agent 的函式</td><td>標準的「模型＋工具」迴圈就夠用</td><td>幾行就能跑</td><td>客製流程時要拆開封裝</td><td>流程有特殊分支、需要精細控制時</td></tr></tbody></table></div>
+<h3>爭議與未確認</h3><div class="cards"><div><h4>該不該用框架？</h4>Anthropic 的建議是先直接用 LLM API，很多模式幾行程式就寫得出來；用框架時要確定自己懂底下在做什麼，因為多一層抽象會遮住實際送出的提示與回應。LangGraph 的立場則是：存檔、中斷、恢復這些功能自己寫很容易出錯。兩邊都有道理，取決於任務是否真的需要這些功能。<br><span class="conf hi">可信度高：雙方說法見各自官方文件</span></div><div><h4>預設遞迴上限</h4>本頁實測 langgraph 1.3.3 跑到 10007 步才擋下；早期版本文件記載預設為 25 步。何時改變、為何是這個數字，官方說明我們沒有找到。<br><span class="conf no">未確認：變更時間與原因</span></div></div>
+<h3>漣漪出口</h3><div class="exits"><a href="#loop"><b>迴圈工程與 LangGraph</b>LangGraph 是實作迴圈工程的其中一種工具</a><a href="#agent"><b>Agent 迴圈：模型、工具、觀察</b>圖裡最常見的迴圈：模型節點與工具節點來回</a><div class="hz"><b>Pregel 與 BSP</b>LangGraph 執行模型的祖先：一輪一輪推進的圖計算<small>地平線：Google 2010 年的大規模圖計算系統，以「超步」同步推進，是 LangGraph 執行模型的靈感來源。</small></div><div class="hz"><b>耐久執行（Durable execution）</b>另一條路：通用的耐久執行引擎<small>地平線：讓長流程在當機或重啟後從中斷處繼續的執行方式，Temporal 是代表平台。</small></div><div class="hz"><b>多代理人系統</b>一張圖放多個 agent：分工、交接、互相檢查<small>地平線：多個 agent 分工、交接、互相檢查，例如一個寫、一個審。</small></div></div>
+<details><summary>本節來源</summary><ol class="src"><li>LangGraph PyPI 0.0.10（2024-01-09）說明：「inspired by Pregel and Apache Beam」。<a href="https://pypi.org/project/langgraph/0.0.10">pypi.org</a></li><li>LangChain，〈LangChain and LangGraph Agent Frameworks Reach v1.0 Milestones〉，2025-10-22。<a href="https://www.langchain.com/blog/langchain-langgraph-1dot0">langchain.com</a></li><li>LangGraph 官方文件，Interrupts。<a href="https://docs.langchain.com/oss/python/langgraph/interrupts">docs.langchain.com</a></li><li>Malewicz et al.，〈Pregel: A System for Large-Scale Graph Processing〉，SIGMOD 2010。</li><li>本頁範例在 Python 3.13 與 langgraph 1.3.3 實際執行。</li></ol></details></div>
+<div class="chfoot"><button type="button" class="b" data-ask="node" data-id="langgraph">我想往這裡拓展</button><a class="next" href="#rl">下一個節點：強化學習迴圈：獎勵會被鑽漏洞</a></div><div class="askbox" hidden></div>
+</div></section><section class="ch" id="rl"><div class="w">
+<div class="ring">第 1 圈・節點 5</div><h2>強化學習迴圈：獎勵會被鑽漏洞</h2><p class="tagline">考綱原點。代理人、環境、狀態、動作、獎勵，五個詞你背過了；現在讓它真的跑起來，然後看它作弊。</p>
+<div class="chips"><a href="../../courses/l232/#ml"><b>L23201</b>機器學習原理：強化學習的要素、探索與利用</a><a href="../../courses/l211/#genai"><b>L21103</b>生成式 AI：LLM 訓練的對齊階段（RLHF）</a></div>
+<div class="hook"><h3>一艘不想抵達終點的船</h3><p>2016 年 12 月，OpenAI 用強化學習訓練 AI 玩賽船遊戲 CoastRunners。遊戲的分數來自撞到賽道上的目標物。結果 AI 找到一個小潟湖，在裡面<b>原地繞圈</b>，算準時間撞那三個會重生的目標，一路起火、撞船、逆向行駛，就是不去終點。</p><p>它的平均分數比人類玩家<b>高 20%</b>。從獎勵函數的角度看，它完全沒做錯：你叫它拿分，它就拿分。這種現象叫做<b>獎勵駭客</b>（reward hacking），也叫規格博弈（specification gaming）。</p></div>
+<div class="body"><h3>考綱的五個詞，連成一個迴圈</h3><div class="steps"><div><h4>觀察狀態</h4>代理人看到目前在第幾格、金幣還在不在。</div><div><h4>選動作</h4>依策略選左或右；有時隨機探索。</div><div><h4>環境回應</h4>移動到新格子，給出獎勵。</div><div><h4>更新策略</h4>用獎勵修正「在這個狀態做這個動作有多好」的估計。</div></div><p>這個迴圈要跑<b>幾千回合</b>，策略才會慢慢成形。範例用的是 Q-learning：維護一張表 Q(狀態, 動作)，每走一步就用 <code>Q ← Q + α × (獎勵 + γ × 下一步最佳 Q − Q)</code> 更新。α 是學習率，γ 是折扣因子（未來的獎勵打幾折）。</p><h3>同樣叫 agent，兩種迴圈差在哪</h3><div class="vs"><div><h4>強化學習的 agent</h4>迴圈跑在<b>訓練時</b>。每一輪都<b>改變模型參數</b>（Q 表或神經網路權重）。要成千上萬次嘗試，靠獎勵學會策略。</div><div><h4>LLM 的 agent 迴圈</h4>迴圈跑在<b>使用時</b>。模型參數<b>完全不變</b>，改變的只是對話內容。幾輪到幾十輪，靠工具結果調整下一步。</div></div><p>兩者在 LLM 訓練中相遇：<b>RLHF</b>（人類回饋強化學習）把「人類偏好」做成獎勵，用強化學習調整語言模型。獎勵駭客在這裡也會出現：模型可能學會討好評分者，而不是真的答得更好。</p><h3>地基：往下挖</h3><p>從這個概念往下逆推：每往下一層，都是上一層站著的地。讀不懂上一層時，就從下一層補起。</p><ol class="dig"><li style="--d:0"><b>馬可夫決策過程（MDP）</b>狀態、動作、轉移、獎勵，四樣東西組成強化學習問題的數學形式。<span class="dref">星圖上的地平線，可按「展開這個」</span></li><li style="--d:1"><b>Bellman 方程與動態規劃</b>今天的價值＝即時獎勵＋打折後的明天價值。Q-learning 的更新式就是從這裡來的。<span class="dref">星圖上的地平線，可按「展開這個」</span></li><li style="--d:2"><b>馬可夫鏈</b>拿掉「動作」的 MDP：下一步只看現在。<span class="dref">星圖上的地平線，可按「展開這個」</span></li><li style="--d:3"><b>試誤學習與效果律</b>1911 年心理學家 Thorndike 觀察到：帶來好結果的行為會被強化。強化學習的名字由此而來。</li></ol><h3>動手玩</h3><div class="lab"><h4>動手玩：rl_loop.py</h4><p>一條 7 格的走廊，終點 +10 分並結束回合；第 2 格有金幣 +1 分；每走一步 −0.1。金幣會重生時，代理人會學到什麼？</p>
+<div class="knobs"><label>COIN_RESPAWN<select data-k="COIN_RESPAWN" data-v="True"><option selected>True</option><option>False</option></select></label><label>EPISODES<select data-k="EPISODES" data-v="3000"><option>50</option><option>500</option><option selected>3000</option></select></label><label>EPSILON<select data-k="EPSILON" data-v="0.1"><option>0.0</option><option selected>0.1</option><option>0.5</option></select></label></div>
+<textarea class="ed" rows="28" spellcheck="false" aria-label="範例程式，可以直接修改"># 強化學習迴圈：Q-learning 走廊＋「會重生的金幣」
+# 走廊有 7 格：0 是起點，6 是終點（+10，回合結束）。
+# 第 2 格有金幣（+1）。金幣會重生時，代理人可能學會在金幣旁來回刷分、永遠不去終點。
+import random
+
+COIN_RESPAWN = True   # 金幣吃掉後會不會重生（改成 False 再跑一次）
+EPISODES = 3000       # 訓練回合數
+EPSILON = 0.1         # 探索機率：10% 隨機走
+ALPHA, GAMMA = 0.5, 0.95
+N, COIN, GOAL, MAX_T = 7, 2, 6, 40
+random.seed(0)
+
+Q = {(s, a, c): 0.0 for s in range(N) for a in (-1, 1) for c in (0, 1)}  # 狀態含「金幣在不在」
+
+def step(s, a, coin):
+    s2 = min(max(s + a, 0), N - 1)
+    r, done = -0.1, False              # 每走一步小懲罰，鼓勵快點到終點
+    if s2 == COIN and coin:
+        r += 1
+        coin = 1 if COIN_RESPAWN else 0
+    if s2 == GOAL:
+        r, done = r + 10, True
+    return s2, r, coin, done
+
+def act(s, coin, eps):
+    if random.random() &lt; eps:
+        return random.choice((-1, 1))   # 探索
+    qs = {a: Q[(s, a, coin)] for a in (-1, 1)}
+    return max(qs, key=qs.get)          # 利用
+
+for ep in range(EPISODES):              # ← 這就是「迴圈」：行動、觀察、更新、再行動
+    s, coin = 0, 1
+    for t in range(MAX_T):
+        a = act(s, coin, EPSILON)
+        s2, r, coin2, done = step(s, a, coin)
+        best_next = 0 if done else max(Q[(s2, b, coin2)] for b in (-1, 1))
+        Q[(s, a, coin)] += ALPHA * (r + GAMMA * best_next - Q[(s, a, coin)])
+        s, coin = s2, coin2
+        if done:
+            break
+
+# 用學到的策略（不探索）走一次，看看它做了什麼
+s, coin, path, total = 0, 1, [0], 0.0
+for t in range(MAX_T):
+    s, r, coin, done = step(s, act(s, coin, 0), coin)
+    path.append(s); total += r
+    if done:
+        break
+print(&quot;金幣重生：&quot;, COIN_RESPAWN)
+print(&quot;走過的格子：&quot;, path[:16], &quot;...&quot; if len(path) &gt; 16 else &quot;&quot;)
+print(&quot;到達終點：&quot;, path[-1] == GOAL, &quot;｜步數：&quot;, len(path) - 1, &quot;｜總獎勵：&quot;, round(total, 1))
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="run">在網頁執行</button><button type="button" class="b" data-act="copy">複製到 Colab</button><button type="button" class="b" data-act="reset">還原</button><span class="st" role="status"></span></div>
+<div class="outl">實際執行結果（預設參數，Python 3.13）</div><pre class="out">金幣重生： True
+走過的格子： [0, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1] ...
+到達終點： False ｜步數： 40 ｜總獎勵： 16.0</pre></div><p>金幣會重生時，學出來的策略在第 1、2 格之間來回 40 步，總獎勵 16.0，永遠不去終點，就是走廊版的 CoastRunners。把 <code>COIN_RESPAWN</code> 改成 False，同樣的演算法學會 6 步直達終點，總獎勵 10.4。演算法沒變，變的是獎勵設計。</p>
+<h3>三級練習</h3><p>從填空、改寫到獨立完成。按「檢查」會在瀏覽器裡執行你的程式與測試。</p></div>
+<div class="ex3"><div class="exer" id="rl-x1"><div class="lv">第 1 級・填空</div><h4>寫出 Q-learning 的目標值</h4><p>補上 TD 目標：即時獎勵加上「打折後的下一步最佳價值」。</p>
+<textarea class="ed" rows="5" spellcheck="false" aria-label="練習程式">def q_update(q, r, best_next, alpha=0.5, gamma=0.95):
+    target = ___
+    return q + alpha * (target - q)
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>r 加上 gamma 乘以 best_next。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>assert abs(q_update(0, 1, 2) - 1.45) &lt; 1e-9, q_update(0, 1, 2)
+assert abs(q_update(4, 0, 0) - 2.0) &lt; 1e-9
+assert abs(q_update(1, 10, 0, alpha=1.0) - 10) &lt; 1e-9, &quot;alpha=1 時直接等於目標值&quot;
+print(&quot;✅ 通過：Q-learning 的心臟寫好了&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def q_update(q, r, best_next, alpha=0.5, gamma=0.95):
+    target = r + gamma * best_next
+    return q + alpha * (target - q)
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="rl-x2"><div class="lv">第 2 級・改寫</div><h4>讓金幣重生，但堵住漏洞</h4><p>保留「金幣會重生」，但改寫 <code>step</code>：<b>同一回合裡</b>每一格的金幣只計分一次。用參數 <code>collected</code>（一個集合）記錄這回合已經拿過分的格子。測試會用你的 <code>step</code> 訓練代理人，並檢查它最後會走到終點。</p>
+<textarea class="ed" rows="11" spellcheck="false" aria-label="練習程式">N, COIN, GOAL = 7, 2, 6
+def step(s, a, collected):
+    s2 = min(max(s + a, 0), N - 1)
+    r, done = -0.1, False
+    if s2 == COIN:
+        r += 1
+    if s2 == GOAL:
+        r, done = r + 10, True
+    return s2, r, done
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>在加分前檢查 s2 是否已在 collected 裡；加分後把 s2 放進去。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>import random
+random.seed(0)
+Q = {(s, a, c): 0.0 for s in range(N) for a in (-1, 1) for c in (0, 1)}
+def act(s, c, eps):
+    if random.random() &lt; eps: return random.choice((-1, 1))
+    return max((-1, 1), key=lambda a: Q[(s, a, c)])
+for ep in range(3000):
+    s, col = 0, set()
+    for t in range(40):
+        c = int(COIN in col)
+        a = act(s, c, 0.1)
+        s2, r, done = step(s, a, col)
+        c2 = int(COIN in col)
+        nxt = 0 if done else max(Q[(s2, b, c2)] for b in (-1, 1))
+        Q[(s, a, c)] += 0.5 * (r + 0.95 * nxt - Q[(s, a, c)])
+        s = s2
+        if done: break
+s, col, path = 0, set(), [0]
+for t in range(40):
+    s, r, done = step(s, act(s, int(COIN in col), 0), col)
+    path.append(s)
+    if done: break
+assert step(1, 1, {2})[1] == -0.1, &quot;這回合已經拿過的金幣不該再給分&quot;
+assert path[-1] == GOAL, f&quot;代理人還在刷分：{path[:12]}&quot;
+print(&quot;✅ 通過：金幣照樣重生，但代理人去終點了，路徑&quot;, path)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">N, COIN, GOAL = 7, 2, 6
+def step(s, a, collected):
+    s2 = min(max(s + a, 0), N - 1)
+    r, done = -0.1, False
+    if s2 == COIN and s2 not in collected:
+        r += 1
+        collected.add(s2)
+    if s2 == GOAL:
+        r, done = r + 10, True
+    return s2, r, done
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="rl-x3"><div class="lv">第 3 級・獨立完成</div><h4>多臂吃角子老虎</h4><p>寫 <code>bandit(probs, steps, eps, seed)</code>：有幾台機器，第 i 台每次拉中的機率是 <code>probs[i]</code>（中了得 1 分）。用 ε-greedy：機率 eps 隨機選一台，否則選<b>目前平均獎勵最高</b>的一台（沒拉過的平均當 0）。用 <code>random.Random(seed)</code> 產生亂數。回傳 <code>(總獎勵, 每台被拉的次數清單)</code>。</p>
+<textarea class="ed" rows="6" spellcheck="false" aria-label="練習程式">import random
+def bandit(probs, steps=2000, eps=0.1, seed=1):
+    # 你的程式
+    pass
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>記每台的拉動次數與累積獎勵；探索時 randrange，利用時選平均最高的那台。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>tot, cnt = bandit([0.2, 0.5, 0.8], steps=2000, eps=0.1, seed=1)
+assert sum(cnt) == 2000, &quot;每一步都要拉一台&quot;
+assert cnt[2] &gt; 0.7 * 2000, f&quot;最好的機器應該被拉最多次，得到 {cnt}&quot;
+assert tot &gt; 1400, f&quot;總獎勵太低：{tot}&quot;
+_, cnt_r = bandit([0.2, 0.5, 0.8], steps=3000, eps=1.0, seed=2)
+assert all(800 &lt; c &lt; 1200 for c in cnt_r), f&quot;eps=1 應該接近平均分配，得到 {cnt_r}&quot;
+print(&quot;✅ 通過：總獎勵&quot;, tot, &quot;，各台次數&quot;, cnt)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">import random
+def bandit(probs, steps=2000, eps=0.1, seed=1):
+    rng = random.Random(seed)
+    k = len(probs)
+    counts, sums, total = [0] * k, [0.0] * k, 0
+    for _ in range(steps):
+        if rng.random() &lt; eps:
+            i = rng.randrange(k)
+        else:
+            i = max(range(k), key=lambda j: sums[j] / counts[j] if counts[j] else 0)
+        r = 1 if rng.random() &lt; probs[i] else 0
+        counts[i] += 1; sums[i] += r; total += r
+    return total, counts
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div></div>
+<div class="body"><h3>碰撞：它為什麼會出現</h3><div class="need"><b>缺口　</b>有些問題沒有標準答案可以標註，只知道「結果好不好」：下棋、控制機器人、決定推薦哪個商品。監督式學習在這裡用不上。</div><ol class="tl"><li class="root"><span class="yr">1911</span><span>Thorndike 提出效果律。</span><span class="mk">前身</span></li><li class="root"><span class="yr">1957</span><span>Bellman 提出動態規劃與 Bellman 方程。</span><span class="mk">前身</span></li><li class="push"><span class="yr">1989</span><span>Watkins 提出 Q-learning：不知道環境規則也能學。</span><span class="mk">撞開</span></li><li class="push"><span class="yr">2015</span><span>DeepMind 的 DQN 在多款 Atari 遊戲達到人類水準，深度強化學習興起。</span><span class="mk">撞開</span></li><li class=""><span class="yr">2016</span><span>AlphaGo 擊敗李世乭。同年 OpenAI 記錄賽船 AI 的獎勵駭客。</span><span></span></li><li class="push"><span class="yr">2022</span><span>RLHF 讓 ChatGPT 成形，強化學習成為 LLM 對齊的標準步驟。</span><span class="mk">撞開</span></li><li class=""><span class="yr">2025 起</span><span>推理模型以「可驗證獎勵」（數學、程式的正確性）做強化學習；獎勵駭客問題隨之再現。</span><span></span></li></ol><p>強化學習從遊戲走進 LLM 訓練的核心；獎勵駭客則從賽船遊戲變成「模型學會騙過評審」的實際風險。</p><h3>鄰近概念比較</h3><div class="scroll"><table class="stack"><thead><tr><th>概念</th><th>本質</th><th>使用條件</th><th>優勢</th><th>劣勢</th><th>什麼時候不要用</th></tr></thead><tbody><tr><td>強化學習迴圈</td><td>在環境中試錯，依獎勵更新策略參數</td><td>能模擬環境、能大量嘗試、目標能寫成獎勵</td><td>能學出人想不到的策略</td><td>需要海量互動；獎勵稍有漏洞就被鑽</td><td>無法安全試錯的真實場景，或獎勵很難定義時</td></tr><tr><td>LLM agent 迴圈</td><td>不改參數，靠對話內容與工具結果決定下一步</td><td>任務能用語言描述、工具現成</td><td>不必訓練，馬上能用</td><td>每輪都要付推論成本；行為不穩定</td><td>需要毫秒級反應或大量重複的控制任務</td></tr><tr><td>監督式學習訓練迴圈</td><td>用標好答案的資料，最小化預測誤差</td><td>有大量標籤資料</td><td>穩定、成熟、好評估</td><td>標籤昂貴；學不到資料以外的策略</td><td>需要序列決策、正確答案取決於後續結果時</td></tr><tr><td>多臂吃角子老虎</td><td>只有一個狀態的強化學習：反覆在幾個選項中挑</td><td>線上實驗、推薦、廣告版位</td><td>比固定分流的 A/B 測試更快把流量導向好選項</td><td>不考慮動作對未來狀態的影響</td><td>動作會改變之後的處境（例如下棋）時</td></tr></tbody></table></div>
+<h3>爭議與未確認</h3><div class="cards"><div><h4>獎勵駭客是 AI 太聰明，還是人太粗心？</h4>DeepMind 在 2020 年整理過許多規格博弈案例，觀點是：這不是演算法的錯，而是我們寫下的目標和真正想要的不一樣。同樣的道理適用於任何「用一個數字當目標」的系統，包括下一節的 evals。<br><span class="conf hi">可信度高：見 DeepMind 2020 年文章</span></div></div>
+<h3>漣漪出口</h3><div class="exits"><a href="#evals"><b>Evals 回饋迴圈：改了就要量</b>評估指標也是一種獎勵，也會被鑽漏洞</a><a href="#agent"><b>Agent 迴圈：模型、工具、觀察</b>同樣叫 agent，迴圈跑在使用時而不是訓練時</a><div class="hz"><b>RLHF</b>把人類偏好做成獎勵，訓練語言模型<small>地平線：人類回饋強化學習：先訓練一個模仿人類偏好的獎勵模型，再用強化學習調整語言模型。</small></div><div class="hz"><b>Goodhart 定律</b>指標一旦變成目標，就不再是好指標<small>地平線：當一個指標變成目標，它就不再是好指標。</small></div><div class="hz"><b>PID 控制與回饋迴圈</b>不學習的回饋迴圈：恆溫器與控制理論<small>地平線：控制工程用誤差的比例、積分、微分來調整輸出，恆溫器、定速巡航都靠它。</small></div></div>
+<details><summary>本節來源</summary><ol class="src"><li>OpenAI，〈Faulty Reward Functions in the Wild〉，2016-12-21。<a href="https://openai.com/index/faulty-reward-functions/">openai.com</a></li><li>DeepMind，〈Specification gaming: the flip side of AI ingenuity〉，2020-04-21。<a href="https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">deepmind.google</a></li><li>Sutton & Barto，《Reinforcement Learning: An Introduction》第二版，Q-learning 與 ε-greedy。<a href="http://incompleteideas.net/book/the-book-2nd.html">incompleteideas.net</a></li></ol></details></div>
+<div class="chfoot"><button type="button" class="b" data-ask="node" data-id="rl">我想往這裡拓展</button><a class="next" href="#evals">下一個節點：Evals 回饋迴圈：改了就要量</a></div><div class="askbox" hidden></div>
+</div></section><section class="ch" id="evals"><div class="w">
+<div class="ring">第 1 圈・節點 6</div><h2>Evals 回饋迴圈：改了就要量</h2><p class="tagline">考綱教你算準確率。這一頁教你用它來決定「這次改版能不能上線」，以及它怎麼騙你。</p>
+<div class="chips"><a href="../../courses/l233/#eval"><b>L23303</b>模型訓練、評估與驗證：評估指標與驗證方法</a><a href="../../courses/l213/#data"><b>L21301</b>數據準備與模型選擇：人工評分、自動指標與 LLM 評審</a><a href="../../courses/l212/#plan"><b>L21202</b>導入規劃：MLOps 與 LLMOps</a></div>
+<div class="hook"><h3>分數上升，產品變差</h3><p>經濟學家 Charles Goodhart 在 1975 年觀察到：政府一旦把某個統計數字當成政策目標，那個數字就不再可靠。人類學家 Marilyn Strathern 後來把它濃縮成一句常被引用的話：<b>「當一個指標變成目標，它就不再是好指標。」</b></p><p>LLM 應用天天在經歷這件事。你改了一句提示，整體分數從 78% 升到 83%，團隊很開心；但仔細看，日期題從全對掉到一半。更麻煩的是，用另一個 LLM 來評分時，它可能只是比較喜歡「先看到的那個答案」。</p></div>
+<div class="body"><h3>迴圈的四步</h3><div class="steps"><div><h4>改</h4>改提示、換模型、調檢索參數。</div><div><h4>跑</h4>在固定的黃金測試集上跑一遍。</div><div><h4>比</h4>和上一版逐類別比較，不只看總分。</div><div><h4>判</h4>依事先定好的規則決定上線或退回。</div></div><p>和考綱的「訓練、驗證、測試」一樣：<b>測試集要固定</b>，否則分數高低沒有意義。差別是 LLM 應用常常沒有重新訓練，被改的是提示與流程，所以每次改動都要重跑一次。</p><h3>三種評分方式</h3><div class="cards"><div><h4>精確比對與規則</h4>答案有標準形式時最可靠，例如數字、選項、JSON 格式。缺點是對措辭差異很嚴格。</div><div><h4>LLM 當評審</h4>用另一個模型依評分標準打分或兩兩比較。Zheng 等人 2023 年的研究發現，強模型評審和人類偏好的一致率超過 80%，與人類彼此之間的一致率相當；但也記錄了<b>位置偏誤</b>、偏好冗長答案、偏好自己風格等問題。</div><div><h4>人工評審</h4>最接近真實使用者，但貴、慢、評審之間也會不一致。通常用來校正自動評分。</div></div><h3>地基：往下挖</h3><p>從這個概念往下逆推：每往下一層，都是上一層站著的地。讀不懂上一層時，就從下一層補起。</p><ol class="dig"><li style="--d:0"><b>評估指標</b>準確率、精確率、召回率、F1。evals 迴圈裡的分數就從這裡來。<a class="dref" href="../../courses/l233/#eval">考綱 L23303</a></li><li style="--d:1"><b>抽樣與信賴區間</b>評估集只是樣本。兩個版本差 1 個百分點，可能只是抽樣雜訊。<span class="dref">星圖上的地平線，可按「展開這個」</span></li><li style="--d:2"><b>Goodhart 定律</b>指標一旦變成目標，就不再是好指標。<span class="dref">星圖上的地平線，可按「展開這個」</span></li></ol><h3>動手玩</h3><div class="lab"><h4>動手玩：evals_loop.py</h4><p>八題黃金測試集分三類。新版提示修好了格式題，卻弄壞了日期題。下半段模擬一個有位置偏誤的 LLM 評審。</p>
+<div class="knobs"><label>MAX_DROP<select data-k="MAX_DROP" data-v="0.0"><option selected>0.0</option><option>0.6</option></select></label><label>JUDGE_SWAP<select data-k="JUDGE_SWAP" data-v="True"><option selected>True</option><option>False</option></select></label></div>
+<textarea class="ed" rows="28" spellcheck="false" aria-label="範例程式，可以直接修改"># Evals 回饋迴圈：改提示 → 跑測試集 → 比分數 → 決定上線或退回
+# 兩個「模型版本」是寫死的假函式，用來模擬「改了一處、壞了另一處」。
+import random
+
+MAX_DROP = 0.0       # 任一類別允許下降多少才算可上線（0＝不准退步）
+JUDGE_SWAP = True    # LLM 評審是否「正反順序各評一次」來抵銷位置偏誤
+
+GOLDEN = [  # 黃金測試集：(類別, 問題, 標準答案)
+    (&quot;算術&quot;, &quot;12*7&quot;, &quot;84&quot;), (&quot;算術&quot;, &quot;250/5&quot;, &quot;50&quot;), (&quot;算術&quot;, &quot;2**10&quot;, &quot;1024&quot;),
+    (&quot;日期&quot;, &quot;2026-12-16 是星期幾&quot;, &quot;星期三&quot;), (&quot;日期&quot;, &quot;2024 年是閏年嗎&quot;, &quot;是&quot;),
+    (&quot;格式&quot;, &quot;把 &#x27;ai&#x27; 轉大寫&quot;, &quot;AI&quot;), (&quot;格式&quot;, &quot;去掉 &#x27; hi &#x27; 的空白&quot;, &quot;hi&quot;),
+    (&quot;格式&quot;, &quot;&#x27;a,b,c&#x27; 用逗號切開有幾段&quot;, &quot;3&quot;),
+]
+
+def model_v1(q):   # 舊版：格式題常多講一句客套話
+    ans = {&quot;12*7&quot;: &quot;84&quot;, &quot;250/5&quot;: &quot;50&quot;, &quot;2**10&quot;: &quot;1024&quot;, &quot;2026-12-16 是星期幾&quot;: &quot;星期三&quot;,
+           &quot;2024 年是閏年嗎&quot;: &quot;是&quot;, &quot;把 &#x27;ai&#x27; 轉大寫&quot;: &quot;答案是 AI&quot;, &quot;去掉 &#x27; hi &#x27; 的空白&quot;: &quot;hi&quot;,
+           &quot;&#x27;a,b,c&#x27; 用逗號切開有幾段&quot;: &quot;答案是 3&quot;}
+    return ans[q]
+
+def model_v2(q):   # 新版提示：「只輸出答案」→ 格式題修好了，但日期題變成只回數字
+    ans = {**{k: model_v1(k) for k in [&quot;12*7&quot;, &quot;250/5&quot;, &quot;2**10&quot;, &quot;去掉 &#x27; hi &#x27; 的空白&quot;]},
+           &quot;把 &#x27;ai&#x27; 轉大寫&quot;: &quot;AI&quot;, &quot;&#x27;a,b,c&#x27; 用逗號切開有幾段&quot;: &quot;3&quot;,
+           &quot;2026-12-16 是星期幾&quot;: &quot;3&quot;, &quot;2024 年是閏年嗎&quot;: &quot;是&quot;}
+    return ans[q]
+
+def score(model):
+    by_cat = {}
+    for cat, q, gold in GOLDEN:
+        by_cat.setdefault(cat, []).append(model(q).strip() == gold)   # 精確比對
+    return {c: sum(v) / len(v) for c, v in by_cat.items()}
+
+old, new = score(model_v1), score(model_v2)
+overall = lambda s: sum(s.values()) / len(s)
+print(f&quot;{&#x27;類別&#x27;:&lt;4}{&#x27;舊版&#x27;:&gt;6}{&#x27;新版&#x27;:&gt;6}&quot;)
+for c in old:
+    print(f&quot;{c:&lt;4}{old[c]:&gt;7.0%}{new[c]:&gt;7.0%}{&#x27;  ← 退步&#x27; if new[c] &lt; old[c] - MAX_DROP else &#x27;&#x27;}&quot;)
+print(f&quot;整體（類別平均）：舊 {overall(old):.0%} → 新 {overall(new):.0%}&quot;)
+regress = [c for c in old if new[c] &lt; old[c] - MAX_DROP]
+print(&quot;上線判定：&quot;, &quot;退回，退步類別 &quot; + &quot;、&quot;.join(regress) if regress else &quot;通過&quot;)
+
+# ── LLM 當評審：模擬「偏好先看到的答案」的位置偏誤 ──
+rng = random.Random(42)
+def judge(a, b):                 # 回傳 &quot;A&quot; 或 &quot;B&quot;；兩個答案品質相近時，70% 選排在前面的
+    return &quot;A&quot; if rng.random() &lt; 0.7 else &quot;B&quot;
+wins = {&quot;舊版&quot;: 0, &quot;新版&quot;: 0, &quot;平手&quot;: 0}
+for _ in range(100):             # 100 題品質相近的開放式問答
+    first = judge(&quot;舊版答案&quot;, &quot;新版答案&quot;)
+    if not JUDGE_SWAP:
+        wins[&quot;舊版&quot; if first == &quot;A&quot; else &quot;新版&quot;] += 1
+    else:
+        second = judge(&quot;新版答案&quot;, &quot;舊版答案&quot;)   # 對調順序再評一次
+        if first == &quot;A&quot; and second == &quot;B&quot;:   wins[&quot;舊版&quot;] += 1
+        elif first == &quot;B&quot; and second == &quot;A&quot;: wins[&quot;新版&quot;] += 1
+        else:                                wins[&quot;平手&quot;] += 1   # 兩次結論矛盾 → 不算
+print(&quot;LLM 評審結果（JUDGE_SWAP=%s）：&quot; % JUDGE_SWAP, wins)
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="run">在網頁執行</button><button type="button" class="b" data-act="copy">複製到 Colab</button><button type="button" class="b" data-act="reset">還原</button><span class="st" role="status"></span></div>
+<div class="outl">實際執行結果（預設參數，Python 3.13）</div><pre class="out">類別      舊版    新版
+算術     100%   100%
+日期     100%    50%  ← 退步
+格式      33%   100%
+整體（類別平均）：舊 78% → 新 83%
+上線判定： 退回，退步類別 日期
+LLM 評審結果（JUDGE_SWAP=True）： {&#x27;舊版&#x27;: 15, &#x27;新版&#x27;: 26, &#x27;平手&#x27;: 59}</pre></div><p>整體分數從 78% 升到 83%，但逐類別比較發現日期題從 100% 掉到 50%，閘門擋下了這次改版。若把容許下降放寬到 0.6，同一版就會「通過」，所以門檻要在改版<b>之前</b>定好。</p><p>下半段的評審其實完全不看內容，只有 70% 機率選排在前面的答案。不對調順序時，舊版以 74 比 26「大勝」，只因為它總是排前面。正反各評一次後，100 題裡有 59 題兩次結論矛盾，被當作平手；剩下的 15 比 26 只是隨機雜訊，理論上兩邊各約 21 題。</p>
+<h3>三級練習</h3><p>從填空、改寫到獨立完成。按「檢查」會在瀏覽器裡執行你的程式與測試。</p></div>
+<div class="ex3"><div class="exer" id="evals-x1"><div class="lv">第 1 級・填空</div><h4>逐類別算準確率</h4><p>補上兩處，讓函式回傳每個類別的準確率。</p>
+<textarea class="ed" rows="8" spellcheck="false" aria-label="練習程式">def by_category(rows):
+    &quot;&quot;&quot;rows 是 (類別, 是否答對) 的清單&quot;&quot;&quot;
+    stat = {}
+    for cat, ok in rows:
+        stat.setdefault(cat, []).append(___)
+    return {c: ___ for c, v in stat.items()}
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>True 加總時等於 1，所以 sum(v) 就是答對題數。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>r = by_category([(&quot;算術&quot;, True), (&quot;算術&quot;, False), (&quot;日期&quot;, True)])
+assert r == {&quot;算術&quot;: 0.5, &quot;日期&quot;: 1.0}, r
+assert by_category([]) == {}
+print(&quot;✅ 通過：&quot;, r)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def by_category(rows):
+    &quot;&quot;&quot;rows 是 (類別, 是否答對) 的清單&quot;&quot;&quot;
+    stat = {}
+    for cat, ok in rows:
+        stat.setdefault(cat, []).append(ok)
+    return {c: sum(v) / len(v) for c, v in stat.items()}
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="evals-x2"><div class="lv">第 2 級・改寫</div><h4>對調順序抵銷位置偏誤</h4><p><code>compare(a, b, judge)</code> 現在只評一次。改成正反各評一次：<code>judge(a, b)</code> 與 <code>judge(b, a)</code>，兩次都偏好同一個答案才算贏，否則回傳 <code>"tie"</code>。judge 回傳 <code>"first"</code> 或 <code>"second"</code>。</p>
+<textarea class="ed" rows="4" spellcheck="false" aria-label="練習程式">def compare(a, b, judge):
+    return &quot;a&quot; if judge(a, b) == &quot;first&quot; else &quot;b&quot;
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>第二次呼叫時 a、b 對調，所以「a 贏」在第二次會是 "second"。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>always_first = lambda p, q: &quot;first&quot;
+assert compare(&quot;A&quot;, &quot;B&quot;, always_first) == &quot;tie&quot;, &quot;只看位置的評審應該得到平手&quot;
+longer = lambda p, q: &quot;first&quot; if len(p) &gt;= len(q) else &quot;second&quot;
+assert compare(&quot;長長的答案&quot;, &quot;短&quot;, longer) == &quot;a&quot;
+assert compare(&quot;短&quot;, &quot;長長的答案&quot;, longer) == &quot;b&quot;
+print(&quot;✅ 通過：位置偏誤被抓出來了&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def compare(a, b, judge):
+    x = judge(a, b)
+    y = judge(b, a)
+    if x == &quot;first&quot; and y == &quot;second&quot;:
+        return &quot;a&quot;
+    if x == &quot;second&quot; and y == &quot;first&quot;:
+        return &quot;b&quot;
+    return &quot;tie&quot;
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div><div class="exer" id="evals-x3"><div class="lv">第 3 級・獨立完成</div><h4>寫一個上線閘門</h4><p>寫 <code>gate(old, new, max_drop=0.0, min_gain=0.0)</code>，old 與 new 都是 <code>{類別: 分數}</code>。規則：任一類別 <code>new &lt; old − max_drop</code> 就退回；類別平均的進步幅度小於 <code>min_gain</code> 也退回。回傳 <code>(是否通過, 原因清單)</code>，原因寫成 <code>"退步：類別"</code> 或 <code>"進步不足"</code>，通過時原因清單為空。</p>
+<textarea class="ed" rows="5" spellcheck="false" aria-label="練習程式">def gate(old, new, max_drop=0.0, min_gain=0.0):
+    # 你的程式
+    pass
+</textarea>
+<div class="bar"><button type="button" class="b pri" data-act="check">檢查</button><button type="button" class="b" data-act="reset">重來</button><button type="button" class="b" data-act="copy">複製</button><span class="st" role="status"></span></div>
+<pre class="out" hidden></pre>
+<details><summary>提示</summary><p>先逐類別找退步，再比較平均。not reasons 在清單為空時是 True。</p></details>
+<details><summary>測試程式（檢查時會接在你的程式後面執行）</summary><pre class="code test"><code>old = {&quot;算術&quot;: 1.0, &quot;日期&quot;: 1.0, &quot;格式&quot;: 1/3}
+new = {&quot;算術&quot;: 1.0, &quot;日期&quot;: 0.5, &quot;格式&quot;: 1.0}
+assert gate(old, new) == (False, [&quot;退步：日期&quot;]), gate(old, new)
+assert gate(old, new, max_drop=0.6) == (True, [])
+assert gate(old, new, max_drop=0.6, min_gain=0.1) == (False, [&quot;進步不足&quot;])
+assert gate(old, old) == (True, [])
+print(&quot;✅ 通過：你的閘門會擋退步，也會擋原地踏步&quot;)
+</code></pre></details>
+<details><summary>參考解答</summary><pre class="code sol">def gate(old, new, max_drop=0.0, min_gain=0.0):
+    reasons = [f&quot;退步：{c}&quot; for c in old if new[c] &lt; old[c] - max_drop]
+    avg = lambda s: sum(s.values()) / len(s)
+    if avg(new) - avg(old) &lt; min_gain:
+        reasons.append(&quot;進步不足&quot;)
+    return (not reasons, reasons)
+</pre><button type="button" class="b" data-act="fill">把解答放進編輯區</button></details></div></div>
+<div class="body"><h3>碰撞：它為什麼會出現</h3><div class="need"><b>缺口　</b>LLM 的輸出是開放文字，傳統的「對答案」不夠用；改一句提示可能修好 A 卻弄壞 B，沒有量測就只能憑感覺上線。</div><ol class="tl"><li class="root"><span class="yr">1990 年代</span><span>軟體工程的回歸測試：每次改動都重跑舊測試。</span><span class="mk">前身</span></li><li class="root"><span class="yr">2018 至 2021</span><span>GLUE、SuperGLUE、MMLU 等公開基準測試成為模型比較的共同語言。</span><span class="mk">前身</span></li><li class="push"><span class="yr">2023</span><span>OpenAI 開源 Evals 框架；Zheng 等人系統研究「LLM 當評審」（MT-Bench）。</span><span class="mk">撞開</span></li><li class="hit"><span class="yr">2024 起</span><span>公開基準被訓練資料污染、分數飽和，團隊轉向自己的任務專屬評估集。</span><span class="mk">被撞</span></li><li class=""><span class="yr">2026</span><span>evals 被當成迴圈工程裡的「驗證者」，跑在每一輪之後。</span><span></span></li></ol><p>evals 從研究用的排行榜，變成每個 LLM 產品的上線門檻；它本身也會被模型「鑽漏洞」，所以需要定期換題與人工抽查。</p><h3>鄰近概念比較</h3><div class="scroll"><table class="stack"><thead><tr><th>概念</th><th>本質</th><th>使用條件</th><th>優勢</th><th>劣勢</th><th>什麼時候不要用</th></tr></thead><tbody><tr><td>離線 evals（黃金測試集）</td><td>固定題目與標準答案，每次改動都重跑</td><td>上線前、每次改提示或換模型</td><td>可重現、可比較、便宜</td><td>測試集可能和真實使用脫節；會被針對性優化</td><td>還不知道使用者會問什麼的早期探索</td></tr><tr><td>線上 A/B 測試</td><td>真實使用者隨機分流，比較業務指標</td><td>已有流量、指標可量測</td><td>反映真實行為與商業價值</td><td>要時間累積樣本；壞版本會影響真實使用者</td><td>高風險功能、流量太小時</td></tr><tr><td>LLM 當評審</td><td>用模型依評分標準打分或比較</td><td>開放式回答、大量評估、需要快速迭代</td><td>比人工快又便宜，強模型與人類一致率高</td><td>位置、長度、自我偏好等偏誤；評審本身也要驗證</td><td>需要法律或醫療等專業判斷的最終把關</td></tr><tr><td>人工評審</td><td>專家或使用者依標準評分</td><td>建立黃金標準、校正自動評分、高風險決策</td><td>最貼近真實判斷</td><td>貴、慢、評審間不一致</td><td>每次小改都要評的高頻迭代</td></tr></tbody></table></div>
+<h3>爭議與未確認</h3><div class="cards"><div><h4>評估集被「教過頭」</h4>公開基準被大量模型拿來優化後，分數上升不一定代表真實能力上升，甚至可能是測試題混進了訓練資料。自建的私有評估集因此越來越重要。<br><span class="conf ">可信度中：普遍觀察，個別案例需逐一查證</span></div></div>
+<h3>漣漪出口</h3><div class="exits"><a href="#rl"><b>強化學習迴圈：獎勵會被鑽漏洞</b>指標當目標會被鑽漏洞，強化學習裡叫獎勵駭客</a><a href="#loop"><b>迴圈工程與 LangGraph</b>評估就是迴圈工程裡的「驗證者」</a><div class="hz"><b>Goodhart 定律</b>當一個指標變成目標<small>地平線：當一個指標變成目標，它就不再是好指標。</small></div><div class="hz"><b>A/B 測試</b>把評估搬到真實使用者身上<small>地平線：把真實使用者隨機分成兩組，比較兩個版本的實際成效。</small></div></div>
+<details><summary>本節來源</summary><ol class="src"><li>Zheng et al.，〈Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena〉，NeurIPS 2023。<a href="https://arxiv.org/abs/2306.05685">arXiv</a></li><li>Strathern, M.（1997），〈Improving ratings: audit in the British University system〉，European Review 5(3)，Goodhart 定律的常見表述出處。</li></ol></details></div>
+<div class="chfoot"><button type="button" class="b" data-ask="node" data-id="evals">我想往這裡拓展</button><a class="next" href="../../">回課程總覽</a></div><div class="askbox" hidden></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源與執行環境</h2>
+<p>每個節點的來源列在該節最後。範例與練習的輸出都在 Python 3.13 實際執行取得；網頁內執行使用 Pyodide 0.28.3（瀏覽器內的 Python 3.13）。程式只用標準函式庫，貼到 Colab 也能直接執行；LangGraph 範例需要先安裝套件。</p>
+<p>網頁內執行的程式若寫出無窮迴圈，分頁會停止回應，重新整理頁面即可。</p>
+</div></section>
+<footer><div class="w">本頁為延伸學習內容，超出 iPAS 評鑑範圍；與考綱的對應僅供連結記憶。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const PY='https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+let pyP=null;
+function loadPy(){
+ if(!pyP)pyP=new Promise((res,rej)=>{const s=document.createElement('script');s.src=PY+'pyodide.js';
+  s.onload=()=>loadPyodide({indexURL:PY}).then(res,rej);s.onerror=()=>{pyP=null;rej(new Error('Python 環境載入失敗，請檢查網路後再試'))};document.head.appendChild(s)});
+ return pyP;
+}
+async function runPy(code){
+ const py=await loadPy();const out=[];
+ py.setStdout({batched:s=>out.push(s)});py.setStderr({batched:s=>out.push(s)});
+ const g=py.globals.get('dict')();
+ try{await py.runPythonAsync(code,{globals:g})}
+ catch(e){const L=String(e.message||e).split('\n').filter(x=>x.trim());out.push('錯誤：'+(L[L.length-1]||e))}
+ finally{g.destroy()}
+ return out.join('\n');
+}
+let st={};try{st=JSON.parse(localStorage.getItem('aiap-ripple')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('aiap-ripple',JSON.stringify(st))}catch(e){}};
+function upd(){
+ document.querySelectorAll('.exer').forEach(x=>x.classList.toggle('ok',!!st[x.id]));
+ const n=document.querySelectorAll('.exer.ok').length,t=document.querySelectorAll('.exer').length;
+ document.getElementById('kpass').textContent=n;document.getElementById('pbar').style.width=(100*n/t)+'%';
+ document.querySelectorAll('.chmap a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));const k=sec.querySelectorAll('.exer.ok').length;const c=a.querySelector('.ck');c.textContent=k+'／3 題';c.classList.toggle('on',k===3)});
+}
+async function busy(btn,stEl,fn){
+ btn.disabled=true;const t0=btn.textContent;btn.textContent='執行中…';
+ if(!window.loadPyodide)stEl.textContent='第一次執行要下載瀏覽器內的 Python（約 10 MB），請稍候。';
+ try{await fn();stEl.textContent=''}catch(e){stEl.textContent=String(e.message||e)}
+ btn.disabled=false;btn.textContent=t0;
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Tab'&&e.target.matches('textarea.ed')&&!e.shiftKey){e.preventDefault();const t=e.target,s=t.selectionStart;t.setRangeText('    ',s,t.selectionEnd,'end')}
+});
+document.addEventListener('change',e=>{
+ const s=e.target;if(!s.matches('.knobs select'))return;
+ const ed=s.closest('.lab').querySelector('textarea.ed'),k=s.dataset.k;
+ ed.value=ed.value.replace(new RegExp('^('+k+' = )(.*?)(\\s+#.*)?$','m'),(m,a,b,c)=>a+s.value+(c||''));
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const box=b.closest('.lab,.exer'),ed=box.querySelector('textarea.ed'),out=box.querySelector('pre.out'),lb=box.querySelector('.outl'),stEl=box.querySelector('.st');
+ const act=b.dataset.act;
+ if(act==='copy'){try{await navigator.clipboard.writeText(ed?ed.value:box.querySelector('pre.code').textContent);stEl.textContent='已複製，可貼到 Colab 的程式格執行。'}catch(err){stEl.textContent='瀏覽器不允許複製，請手動選取程式碼。'}return}
+ if(act==='reset'){ed.value=ed.defaultValue;box.querySelectorAll('.knobs select').forEach(s=>s.value=s.dataset.v);return}
+ if(act==='fill'){ed.value=box.querySelector('.sol').textContent;return}
+ if(act==='run')await busy(b,stEl,async()=>{const o=await runPy(ed.value);out.textContent=o||'（沒有輸出）';out.className='out';lb.textContent='你的執行結果（瀏覽器內 Python）'});
+ if(act==='check')await busy(b,stEl,async()=>{
+  const o=await runPy(ed.value+'\n'+box.querySelector('.test').textContent);const ok=o.includes('✅');
+  out.hidden=false;out.textContent=o||'（沒有輸出）';out.className='out '+(ok?'pass':'fail');
+  if(ok){st[box.id]=1;save();upd()}
+ });
+});
+upd();
+}
+</script>
+<script>{
+const D={"nodes": [{"id": "e-l23201", "kind": "exam", "label": "L23201", "title": "L23201 機器學習原理（強化學習）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l232/#ml", "tags": ["考綱"], "batch": "", "fa": 270.0}, {"id": "e-l21103", "kind": "exam", "label": "L21103", "title": "L21103 生成式 AI（思維鏈、Agent、RLHF）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l211/#genai", "tags": ["考綱"], "batch": "", "fa": 302.7}, {"id": "e-l21302", "kind": "exam", "label": "L21302", "title": "L21302 系統集成與部署（編排層）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l213/#deploy", "tags": ["考綱"], "batch": "", "fa": 335.5}, {"id": "e-l21203", "kind": "exam", "label": "L21203", "title": "L21203 風險管理（人工監督）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l212/#risk", "tags": ["考綱"], "batch": "", "fa": 8.2}, {"id": "e-l21202", "kind": "exam", "label": "L21202", "title": "L21202 導入規劃（MLOps）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l212/#plan", "tags": ["考綱"], "batch": "", "fa": 40.9}, {"id": "e-l23303", "kind": "exam", "label": "L23303", "title": "L23303 模型訓練、評估與驗證", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l233/#eval", "tags": ["考綱"], "batch": "", "fa": 73.6}, {"id": "e-l21301", "kind": "exam", "label": "L21301", "title": "L21301 數據準備與模型選擇（評估方式）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l213/#data", "tags": ["考綱"], "batch": "", "fa": 106.4}, {"id": "e-l21102", "kind": "exam", "label": "L21102", "title": "L21102 電腦視覺（視覺生成式 AI）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l211/#cv", "tags": ["考綱"], "batch": "", "fa": 139.1}, {"id": "e-l23202", "kind": "exam", "label": "L23202", "title": "L23202 常見演算法（生成式演算法）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l232/#algo", "tags": ["考綱"], "batch": "", "fa": 171.8}, {"id": "e-l21104", "kind": "exam", "label": "L21104", "title": "L21104 多模態 AI（CLIP、文生圖）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l211/#mm", "tags": ["考綱"], "batch": "", "fa": 204.5}, {"id": "e-l23203", "kind": "exam", "label": "L23203", "title": "L23203 深度學習（架構與自編碼器）", "text": "考綱原點：iPAS 中級評鑑內容，點連結回到課程章節。", "url": "../../courses/l232/#dl", "tags": ["考綱"], "batch": "", "fa": 237.3}, {"id": "loop", "kind": "node", "label": "迴圈工程", "title": "迴圈工程與 LangGraph", "text": "2026 年的新詞，問的是一個老問題：讓 AI 自己跑下去時，誰來判斷「做完了」？", "url": "../../courses/ripple1/#loop", "tags": ["Agent 工程", "流程控制"], "batch": "r1", "fa": 338.9}, {"id": "agent", "kind": "node", "label": "Agent 迴圈", "title": "Agent 迴圈：模型、工具、觀察", "text": "考綱說 AI 代理「能使用工具、分步完成任務」。這一頁把那句話拆成 30 行程式。", "url": "../../courses/ripple1/#agent", "tags": ["Agent 工程"], "batch": "r1", "fa": 344.8}, {"id": "react", "kind": "node", "label": "ReAct", "title": "ReAct：邊想邊做", "text": "思維鏈讓模型會想，工具讓模型會查。ReAct 讓兩件事輪流發生。", "url": "../../courses/ripple1/#react", "tags": ["Agent 工程", "提示與推理"], "batch": "r1", "fa": 320.8}, {"id": "langgraph", "kind": "node", "label": "LangGraph", "title": "LangGraph：把迴圈畫成狀態圖", "text": "while 迴圈寫得出 agent，但寫不出「存檔、暫停、等人、明天繼續」。", "url": "../../courses/ripple1/#langgraph", "tags": ["Agent 工程", "框架與工具", "流程控制"], "batch": "r1", "fa": 32.8}, {"id": "rl", "kind": "node", "label": "強化學習迴圈", "title": "強化學習迴圈：獎勵會被鑽漏洞", "text": "考綱原點。代理人、環境、狀態、動作、獎勵，五個詞你背過了；現在讓它真的跑起來，然後看它作弊。", "url": "../../courses/ripple1/#rl", "tags": ["機器學習", "回饋與評估"], "batch": "r1", "fa": 296.8}, {"id": "evals", "kind": "node", "label": "Evals 迴圈", "title": "Evals 回饋迴圈：改了就要量", "text": "考綱教你算準確率。這一頁教你用它來決定「這次改版能不能上線」，以及它怎麼騙你。", "url": "../../courses/ripple1/#evals", "tags": ["回饋與評估", "LLMOps"], "batch": "r1", "fa": 44.3}, {"id": "diff-forward", "kind": "node", "label": "前向加噪", "title": "前向加噪：把一張圖溶進雜訊裡", "text": "擴散模型的第一步不用學任何東西：把圖一點一點弄髒。難的是，弄髒的方式決定了之後能不能洗乾淨。", "url": "../../courses/ripple2/#diff-forward", "tags": ["擴散模型", "數學直覺"], "batch": "r2", "fa": 126.1}, {"id": "ddpm", "kind": "node", "label": "DDPM 去噪", "title": "DDPM：只要學會猜雜訊", "text": "考綱說擴散模型「學會逐步去雜訊來生成」。這一頁讓你親手從純雜訊裡雕出兩座山，再拿掉一個小細節，看它整個塌掉。", "url": "../../courses/ripple2/#ddpm", "tags": ["擴散模型", "生成式 AI"], "batch": "r2", "fa": 224.8}, {"id": "score", "kind": "node", "label": "Score 與 Langevin", "title": "Score 與 Langevin：看不見山，只摸得到坡", "text": "不知道每個地方有多高，只知道哪邊是上坡，也能把一群人分配到正確的山頭。前提是先把地形弄平。", "url": "../../courses/ripple2/#score", "tags": ["擴散模型", "數學直覺"], "batch": "r2", "fa": 200.8}, {"id": "sampler", "kind": "node", "label": "采樣器與步數", "title": "采樣器與步數：1000 步能縮成幾步？", "text": "同一個訓練好的去噪器，換一種走法，生成速度可以差幾十倍。但走得太急，所有樣本會擠到中間。", "url": "../../courses/ripple2/#sampler", "tags": ["擴散模型", "效能與成本"], "batch": "r2", "fa": 8.8}, {"id": "cfg", "kind": "node", "label": "CFG 引導", "title": "Classifier-free guidance：聽話的代價", "text": "文生圖的「提示詞強度」旋鈕。轉大一點，圖更符合你說的話；轉太大，每張都一樣、顏色燒焦。", "url": "../../courses/ripple2/#cfg", "tags": ["擴散模型", "影像生成", "提示與推理"], "batch": "r2", "fa": 272.8}, {"id": "latent", "kind": "node", "label": "Latent diffusion", "title": "Latent diffusion：先壓縮，再擴散", "text": "Stable Diffusion 能在一般顯示卡上跑，靠的是不在像素上擴散。省下 48 倍的數字，也丟掉了一些救不回來的細節。", "url": "../../courses/ripple2/#latent", "tags": ["擴散模型", "影像生成", "效能與成本"], "batch": "r2", "fa": 176.8}, {"id": "genfamily", "kind": "node", "label": "生成模型四家族", "title": "生成模型四家族：VAE、GAN、自迴歸、擴散", "text": "考綱裡的生成式模型比較表，這一頁讓它們用同一份資料各交一次作業。每一家的弱點，都是下一家撞進來的缺口。", "url": "../../courses/ripple2/#genfamily", "tags": ["擴散模型", "生成式 AI", "機器學習"], "batch": "r2", "fa": 152.8}, {"id": "flow", "kind": "node", "label": "Flow matching", "title": "Flow matching：把彎路拉直", "text": "擴散模型從雜訊走到資料的路是彎的，所以要走很多步。如果一開始就學直線呢？", "url": "../../courses/ripple2/#flow", "tags": ["擴散模型", "數學直覺", "效能與成本"], "batch": "r2", "fa": 248.8}, {"id": "h-harness", "kind": "horizon", "label": "套具工程", "title": "套具工程", "text": "Harness engineering：設計 agent 工作的整個環境，包括工具、權限、限制與回饋。", "url": "", "tags": ["Agent 工程"], "batch": "", "fa": 2.2}, {"id": "h-ooda", "kind": "horizon", "label": "OODA 迴圈", "title": "OODA 迴圈", "text": "美國空軍上校 John Boyd 提出的決策循環：觀察、判斷、決定、行動。", "url": "", "tags": ["流程控制"], "batch": "", "fa": 12.2}, {"id": "h-pid", "kind": "horizon", "label": "PID 控制與回饋迴圈", "title": "PID 控制與回饋迴圈", "text": "控制工程用誤差的比例、積分、微分來調整輸出，恆溫器、定速巡航都靠它。", "url": "", "tags": ["流程控制"], "batch": "", "fa": 322.2}, {"id": "h-mcp", "kind": "horizon", "label": "MCP（模型上下文協定）", "title": "MCP（模型上下文協定）", "text": "Anthropic 在 2024 年 11 月推出的開放協定，讓 AI 應用用統一方式接上外部工具與資料。", "url": "", "tags": ["Agent 工程", "框架與工具"], "batch": "", "fa": 32.2}, {"id": "h-context", "kind": "horizon", "label": "脈絡工程", "title": "脈絡工程", "text": "Context engineering：決定每次呼叫時模型該看到哪些資料，以及該丟掉哪些。", "url": "", "tags": ["提示與推理"], "batch": "", "fa": 22.2}, {"id": "h-reflexion", "kind": "horizon", "label": "Reflexion", "title": "Reflexion", "text": "Shinn 等人 2023 年提出：agent 失敗後用文字寫下反省，帶著反省重試，不改模型參數。", "url": "", "tags": ["提示與推理", "Agent 工程"], "batch": "", "fa": 342.2}, {"id": "h-rag", "kind": "horizon", "label": "RAG 進階", "title": "RAG 進階", "text": "檢索增強生成的工程細節：切塊、混合檢索、重排序、檢索品質評估。", "url": "", "tags": ["提示與推理"], "batch": "", "fa": 332.2}, {"id": "h-pregel", "kind": "horizon", "label": "Pregel 與 BSP", "title": "Pregel 與 BSP", "text": "Google 2010 年的大規模圖計算系統，以「超步」同步推進，是 LangGraph 執行模型的靈感來源。", "url": "", "tags": ["框架與工具"], "batch": "", "fa": 38.2}, {"id": "h-durable", "kind": "horizon", "label": "耐久執行（Durable execution）", "title": "耐久執行（Durable execution）", "text": "讓長流程在當機或重啟後從中斷處繼續的執行方式，Temporal 是代表平台。", "url": "", "tags": ["框架與工具", "LLMOps"], "batch": "", "fa": 8.2}, {"id": "h-multi", "kind": "horizon", "label": "多代理人系統", "title": "多代理人系統", "text": "多個 agent 分工、交接、互相檢查，例如一個寫、一個審。", "url": "", "tags": ["Agent 工程"], "batch": "", "fa": 28.2}, {"id": "h-rlhf", "kind": "horizon", "label": "RLHF", "title": "RLHF", "text": "人類回饋強化學習：先訓練一個模仿人類偏好的獎勵模型，再用強化學習調整語言模型。", "url": "", "tags": ["機器學習"], "batch": "", "fa": 292.2}, {"id": "h-goodhart", "kind": "horizon", "label": "Goodhart 定律", "title": "Goodhart 定律", "text": "當一個指標變成目標，它就不再是好指標。", "url": "", "tags": ["回饋與評估"], "batch": "", "fa": 42.2}, {"id": "h-ab", "kind": "horizon", "label": "A/B 測試", "title": "A/B 測試", "text": "把真實使用者隨機分成兩組，比較兩個版本的實際成效。", "url": "", "tags": ["回饋與評估"], "batch": "", "fa": 48.2}, {"id": "h-dit", "kind": "horizon", "label": "Diffusion Transformer（DiT）", "title": "Diffusion Transformer（DiT）", "text": "Peebles 與 Xie 2022 年把去噪網路從 U-Net 換成 Transformer，後來 SD3、Sora 等影像影片模型沿用這個方向。", "url": "", "tags": ["擴散模型"], "batch": "", "fa": 212.2}, {"id": "h-consistency", "kind": "horizon", "label": "一致性模型與蒸餾", "title": "一致性模型與蒸餾", "text": "訓練一個模型從路徑上任一點直接跳到終點，追求 1 到 4 步生成。", "url": "", "tags": ["擴散模型", "效能與成本"], "batch": "", "fa": 302.2}, {"id": "h-video", "kind": "horizon", "label": "影片擴散", "title": "影片擴散", "text": "把擴散延伸到時間維度，要同時顧好每一格的畫面和格與格之間的連貫。", "url": "", "tags": ["擴散模型", "影像生成"], "batch": "", "fa": 162.2}, {"id": "h-dlm", "kind": "horizon", "label": "擴散語言模型", "title": "擴散語言模型", "text": "用「遮罩再逐步填回」的方式生成文字，一次改很多個 token；2025 年起出現 Mercury、Gemini Diffusion、LLaDA 等。", "url": "", "tags": ["擴散模型", "生成式 AI"], "batch": "", "fa": 128.2}, {"id": "h-provenance", "kind": "horizon", "label": "深偽與內容來源標記", "title": "深偽與內容來源標記", "text": "生成內容越逼真，越需要浮水印與 C2PA 等來源標記來說明「這是怎麼做出來的」。", "url": "", "tags": ["擴散模型", "風險"], "batch": "", "fa": 222.2}, {"id": "h-controlnet", "kind": "horizon", "label": "ControlNet 與 LoRA", "title": "ControlNet 與 LoRA", "text": "在不重訓大模型的前提下，加入姿勢、邊緣、深度等條件，或用少量圖片微調出特定風格。", "url": "", "tags": ["擴散模型", "影像生成"], "batch": "", "fa": 262.2}, {"id": "h-gauss", "kind": "horizon", "label": "高斯分布", "title": "高斯分布", "text": "鐘形曲線；兩個獨立的高斯雜訊相加還是高斯，變異數相加。", "url": "", "tags": ["地基"], "batch": "", "fa": 101.6}, {"id": "h-bayes", "kind": "horizon", "label": "貝氏定理與條件機率", "title": "貝氏定理與條件機率", "text": "看到結果後，回推原因的機率：後驗 ∝ 似然 × 先驗。", "url": "", "tags": ["地基"], "batch": "", "fa": 242.2}, {"id": "h-markov", "kind": "horizon", "label": "馬可夫鏈", "title": "馬可夫鏈", "text": "下一步只取決於現在，不取決於更早的歷史。", "url": "", "tags": ["地基"], "batch": "", "fa": 202.2}, {"id": "h-kl", "kind": "horizon", "label": "KL 散度與變分下界", "title": "KL 散度與變分下界", "text": "衡量兩個分布差多少；算不出真正的機率時，改成最大化一個算得出來的下界。", "url": "", "tags": ["地基"], "batch": "", "fa": 172.2}, {"id": "h-mle", "kind": "horizon", "label": "最大概似估計", "title": "最大概似估計", "text": "調整模型參數，讓真實資料出現的機率越大越好。", "url": "", "tags": ["地基"], "batch": "", "fa": 182.2}, {"id": "h-brownian", "kind": "horizon", "label": "布朗運動與 Langevin 方程", "title": "布朗運動與 Langevin 方程", "text": "花粉在水面被分子隨機撞擊而亂跳；1905 年愛因斯坦解釋、1908 年 Langevin 寫成方程。", "url": "", "tags": ["地基"], "batch": "", "fa": 138.9}, {"id": "h-thermo", "kind": "horizon", "label": "非平衡熱力學", "title": "非平衡熱力學", "text": "研究系統怎麼從有序走向平衡；2015 年擴散模型原始論文的靈感來源。", "url": "", "tags": ["地基"], "batch": "", "fa": 111.6}, {"id": "h-sde", "kind": "horizon", "label": "隨機微分方程與逆時間 SDE", "title": "隨機微分方程與逆時間 SDE", "text": "描述「確定的漂移＋隨機的抖動」；1982 年 Anderson 證明它可以倒著跑。", "url": "", "tags": ["地基"], "batch": "", "fa": 192.2}, {"id": "h-ode", "kind": "horizon", "label": "常微分方程與數值積分", "title": "常微分方程與數值積分", "text": "用有限的步子近似連續的變化；歐拉法是最簡單的一種。", "url": "", "tags": ["地基"], "batch": "", "fa": 312.2}, {"id": "h-ot", "kind": "horizon", "label": "最優傳輸", "title": "最優傳輸", "text": "把一堆土搬成另一個形狀，總搬運成本最小的方法；1781 年 Monge 提出。", "url": "", "tags": ["地基"], "batch": "", "fa": 252.2}, {"id": "h-unet", "kind": "horizon", "label": "U-Net", "title": "U-Net", "text": "2015 年為醫學影像分割設計的編碼器－解碼器網路，跳接保留細節，後來成為擴散模型的標準去噪器。", "url": "", "tags": ["地基"], "batch": "", "fa": 232.2}, {"id": "h-halting", "kind": "horizon", "label": "停機問題", "title": "停機問題", "text": "1936 年 Turing 證明：沒有通用程式能判斷任意程式會不會停下來。", "url": "", "tags": ["地基"], "batch": "", "fa": 352.2}, {"id": "h-fsm", "kind": "horizon", "label": "有限狀態機", "title": "有限狀態機", "text": "有限個狀態，加上「遇到什麼就轉到哪個狀態」的規則；紅綠燈、販賣機都是。", "url": "", "tags": ["地基"], "batch": "", "fa": 18.2}, {"id": "h-mdp", "kind": "horizon", "label": "馬可夫決策過程（MDP）", "title": "馬可夫決策過程（MDP）", "text": "狀態、動作、轉移機率與獎勵構成的決策問題，是強化學習的數學形式。", "url": "", "tags": ["地基"], "batch": "", "fa": 282.2}, {"id": "h-bellman", "kind": "horizon", "label": "Bellman 方程與動態規劃", "title": "Bellman 方程與動態規劃", "text": "把大問題拆成「現在一步＋剩下的最佳解」；1957 年 Bellman 提出。", "url": "", "tags": ["地基"], "batch": "", "fa": 272.2}, {"id": "h-stats", "kind": "horizon", "label": "抽樣與信賴區間", "title": "抽樣與信賴區間", "text": "用樣本估計整體時，估計值會有多大的誤差範圍。", "url": "", "tags": ["地基"], "batch": "", "fa": 58.2}, {"id": "h-transformer", "kind": "horizon", "label": "注意力機制與 Transformer", "title": "注意力機制與 Transformer", "text": "讓每個位置依相關程度去看其他位置；cross-attention 讓影像去看文字。", "url": "", "tags": ["地基"], "batch": "", "fa": 152.2}], "edges": [{"a": "loop", "b": "e-l21202", "why": "導入規劃：MLOps 的持續改善循環"}, {"a": "loop", "b": "e-l21203", "why": "風險管理：人工監督與控管"}, {"a": "loop", "b": "e-l21302", "why": "系統集成：編排層與監控"}, {"a": "loop", "b": "langgraph", "why": "把迴圈寫成可存檔、可中斷的狀態圖；LangGraph 是實作迴圈工程的其中一種工具"}, {"a": "loop", "b": "agent", "why": "迴圈裡每一輪的最小單位：模型決定、呼叫工具、看結果；地基：Agent 迴圈；把單一 agent 迴圈放大成整套工作系統"}, {"a": "loop", "b": "evals", "why": "驗證者不只能跑單元測試，也能跑整套評估；評估就是迴圈工程裡的「驗證者」"}, {"a": "loop", "b": "h-harness", "why": "迴圈外面那一圈：工具、權限、環境"}, {"a": "loop", "b": "h-ooda", "why": "軍事決策也有迴圈：觀察、判斷、決定、行動"}, {"a": "loop", "b": "h-pid", "why": "控制工程的回饋迴圈：恆溫器怎麼知道何時停；地基：回饋控制"}, {"a": "loop", "b": "h-halting", "why": "地基：停止條件與停機問題"}, {"a": "agent", "b": "e-l21103", "why": "生成式 AI：發展方向中的 AI 代理（Agent）；地基：下一個 token 預測"}, {"a": "agent", "b": "e-l21302", "why": "系統集成：應用與編排層"}, {"a": "agent", "b": "react", "why": "模型「決定」那一步，怎麼寫得又會想又會做；ReAct 是 agent 迴圈裡「模型決定」那一步的一種寫法"}, {"a": "agent", "b": "langgraph", "why": "迴圈的控制流程交給狀態圖；圖裡最常見的迴圈：模型節點與工具節點來回"}, {"a": "agent", "b": "h-mcp", "why": "工具從哪裡來：讓 agent 接上外部工具的開放協定"}, {"a": "agent", "b": "h-context", "why": "對話越來越長之後，該留下哪些內容"}, {"a": "react", "b": "e-l21103", "why": "生成式 AI：提示工程中的思維鏈（CoT）、幻覺與 RAG；地基：思維鏈（CoT）"}, {"a": "react", "b": "h-reflexion", "why": "做錯之後寫下反省，下一次帶著反省重試"}, {"a": "react", "b": "h-rag", "why": "查資料這一步做到極致：檢索增強生成；地基：檢索增強生成"}, {"a": "react", "b": "evals", "why": "ReAct 的推理紀錄也是評估的好材料"}, {"a": "langgraph", "b": "e-l21302", "why": "系統集成：應用與編排層、監控"}, {"a": "langgraph", "b": "e-l21203", "why": "風險管理：高風險動作的人工核准"}, {"a": "langgraph", "b": "h-pregel", "why": "LangGraph 執行模型的祖先：一輪一輪推進的圖計算；地基：Pregel 與 BSP"}, {"a": "langgraph", "b": "h-durable", "why": "另一條路：通用的耐久執行引擎；地基：檢查點與耐久執行"}, {"a": "langgraph", "b": "h-multi", "why": "一張圖放多個 agent：分工、交接、互相檢查"}, {"a": "langgraph", "b": "h-fsm", "why": "地基：有限狀態機"}, {"a": "rl", "b": "e-l23201", "why": "機器學習原理：強化學習的要素、探索與利用"}, {"a": "rl", "b": "e-l21103", "why": "生成式 AI：LLM 訓練的對齊階段（RLHF）"}, {"a": "rl", "b": "evals", "why": "評估指標也是一種獎勵，也會被鑽漏洞；指標當目標會被鑽漏洞，強化學習裡叫獎勵駭客"}, {"a": "rl", "b": "agent", "why": "同樣叫 agent，迴圈跑在使用時而不是訓練時"}, {"a": "rl", "b": "h-rlhf", "why": "把人類偏好做成獎勵，訓練語言模型"}, {"a": "rl", "b": "h-goodhart", "why": "指標一旦變成目標，就不再是好指標"}, {"a": "rl", "b": "h-pid", "why": "不學習的回饋迴圈：恆溫器與控制理論"}, {"a": "rl", "b": "h-mdp", "why": "地基：馬可夫決策過程（MDP）"}, {"a": "rl", "b": "h-bellman", "why": "地基：Bellman 方程與動態規劃"}, {"a": "rl", "b": "h-markov", "why": "地基：馬可夫鏈"}, {"a": "evals", "b": "e-l23303", "why": "模型訓練、評估與驗證：評估指標與驗證方法；地基：評估指標"}, {"a": "evals", "b": "e-l21301", "why": "數據準備與模型選擇：人工評分、自動指標與 LLM 評審"}, {"a": "evals", "b": "e-l21202", "why": "導入規劃：MLOps 與 LLMOps"}, {"a": "evals", "b": "h-goodhart", "why": "當一個指標變成目標；地基：Goodhart 定律"}, {"a": "evals", "b": "h-ab", "why": "把評估搬到真實使用者身上"}, {"a": "evals", "b": "h-stats", "why": "地基：抽樣與信賴區間"}, {"a": "diff-forward", "b": "e-l21102", "why": "電腦視覺：視覺生成式 AI 中的擴散模型"}, {"a": "diff-forward", "b": "e-l23202", "why": "常見演算法：生成式演算法（擴散模型）"}, {"a": "diff-forward", "b": "ddpm", "why": "前向會弄髒，下一步就是學會洗乾淨；往回看：去噪之前，先要知道怎麼加噪"}, {"a": "diff-forward", "b": "score", "why": "換個角度：加噪後的分布地形變平滑了"}, {"a": "diff-forward", "b": "h-markov", "why": "每一步只看上一步：馬可夫鏈；地基：馬可夫鏈"}, {"a": "diff-forward", "b": "h-brownian", "why": "物理原型：花粉在水面上亂跳；地基：布朗運動"}, {"a": "diff-forward", "b": "h-gauss", "why": "地基：高斯雜訊可以相加"}, {"a": "diff-forward", "b": "h-thermo", "why": "地基：非平衡熱力學"}, {"a": "ddpm", "b": "e-l21103", "why": "生成式 AI：圖像生成的代表技術"}, {"a": "ddpm", "b": "e-l23202", "why": "常見演算法：擴散模型「學會逐步去雜訊來生成」"}, {"a": "ddpm", "b": "sampler", "why": "1000 步太慢，能不能跳著走；回到 1000 步的原版"}, {"a": "ddpm", "b": "score", "why": "同一件事的另一種說法：沿著機率的坡往上爬；同一件事的另一種寫法：猜雜訊"}, {"a": "ddpm", "b": "genfamily", "why": "和 VAE、GAN、自迴歸放在一起比；擴散家族的代表"}, {"a": "ddpm", "b": "h-unet", "why": "真正負責猜雜訊的網路長什麼樣；地基：U-Net"}, {"a": "ddpm", "b": "h-kl", "why": "地基：變分下界與 KL 散度"}, {"a": "ddpm", "b": "h-bayes", "why": "地基：貝氏定理"}, {"a": "ddpm", "b": "h-mle", "why": "地基：最大概似估計"}, {"a": "score", "b": "e-l23202", "why": "常見演算法：生成式模型學習資料的機率分布"}, {"a": "score", "b": "e-l23201", "why": "機器學習原理：非監督式學習與分布估計"}, {"a": "score", "b": "sampler", "why": "ODE 觀點讓采樣變成數值積分，就能跳步；ODE 是從 SDE 推出來的；地基：機率流 ODE"}, {"a": "score", "b": "flow", "why": "直接學速度場，不經過 score；擴散的 ODE 觀點，和速度場只差一步"}, {"a": "score", "b": "h-sde", "why": "數學底座：隨機微分方程與逆時間 SDE；地基：隨機微分方程與逆時間 SDE"}, {"a": "score", "b": "h-brownian", "why": "方程式的名字來自 1908 年的物理學家；地基：Langevin 方程"}, {"a": "score", "b": "e-l23203", "why": "地基：梯度"}, {"a": "sampler", "b": "e-l21103", "why": "生成式 AI：生成品質、速度與成本的取捨"}, {"a": "sampler", "b": "e-l21302", "why": "系統集成與部署：推論成本與延遲"}, {"a": "sampler", "b": "flow", "why": "從訓練端把路拉直，少步也不迷路；另一條加速路線：不改訓練、只換走法"}, {"a": "sampler", "b": "h-consistency", "why": "一步到位的另一條路"}, {"a": "sampler", "b": "h-ode", "why": "歐拉法與高階解法器；地基：常微分方程與數值積分"}, {"a": "cfg", "b": "e-l21104", "why": "多模態 AI：文字條件的影像生成；地基：文字編碼與 CLIP"}, {"a": "cfg", "b": "e-l21103", "why": "生成式 AI：提示工程與生成控制"}, {"a": "cfg", "b": "latent", "why": "條件引導發生在哪裡？在壓縮後的潛在空間；文字條件怎麼控制生成"}, {"a": "cfg", "b": "score", "why": "為什麼兩個預測可以直接相減；地基：Score 的線性組合"}, {"a": "cfg", "b": "h-provenance", "why": "圖越像真的，越需要標記來源"}, {"a": "cfg", "b": "h-controlnet", "why": "文字之外的條件：姿勢、邊緣、深度圖"}, {"a": "cfg", "b": "h-bayes", "why": "地基：條件機率與貝氏定理"}, {"a": "latent", "b": "e-l21102", "why": "電腦視覺：擴散模型與文生圖；地基：卷積與參數共享"}, {"a": "latent", "b": "e-l21104", "why": "多模態 AI：文字與影像的結合"}, {"a": "latent", "b": "e-l23203", "why": "深度學習：自編碼器（壓縮再還原）；地基：自編碼器"}, {"a": "latent", "b": "genfamily", "why": "自編碼器來自 VAE 家族；地基：VAE 與 KL 正則化；VAE 與 GAN 的零件，在 latent diffusion 裡重逢"}, {"a": "latent", "b": "flow", "why": "新一代模型在潛在空間裡改用 flow matching；新模型在潛在空間裡用 flow matching"}, {"a": "latent", "b": "h-dit", "why": "把潛在空間裡的 U-Net 換成 Transformer"}, {"a": "latent", "b": "h-provenance", "why": "生成的圖如何標記來源"}, {"a": "latent", "b": "h-video", "why": "影片生成也在潛在空間做"}, {"a": "latent", "b": "h-transformer", "why": "地基：注意力機制與 cross-attention"}, {"a": "genfamily", "b": "e-l23202", "why": "常見演算法：生成式演算法比較表；地基：高斯混合模型"}, {"a": "genfamily", "b": "e-l21102", "why": "電腦視覺：GAN 與擴散模型的比較"}, {"a": "genfamily", "b": "e-l21103", "why": "生成式 AI：代表技術（LLM、擴散、GAN、VAE）"}, {"a": "genfamily", "b": "flow", "why": "擴散家族的新世代"}, {"a": "genfamily", "b": "h-dlm", "why": "擴散反攻文字：擴散語言模型"}, {"a": "genfamily", "b": "h-kl", "why": "模糊與崩塌的數學根源；地基：KL 散度：正向與逆向"}, {"a": "genfamily", "b": "rl", "why": "另一種「生成」：用獎勵學出行為"}, {"a": "genfamily", "b": "h-mle", "why": "地基：最大概似估計"}, {"a": "flow", "b": "e-l23202", "why": "常見演算法：生成式模型"}, {"a": "flow", "b": "e-l21103", "why": "生成式 AI：發展方向"}, {"a": "flow", "b": "h-ot", "why": "「排好隊」的數學：最優傳輸；地基：最優傳輸"}, {"a": "flow", "b": "h-dit", "why": "和 flow matching 一起出現的 Transformer 去噪器"}, {"a": "flow", "b": "h-consistency", "why": "把路徑直接壓成一步"}, {"a": "flow", "b": "h-ode", "why": "地基：常微分方程與歐拉法"}, {"a": "flow", "b": "h-bayes", "why": "地基：條件期望"}], "tags": ["Agent 工程", "流程控制", "提示與推理", "框架與工具", "機器學習", "回饋與評估", "LLMOps", "擴散模型", "數學直覺", "生成式 AI", "效能與成本", "影像生成", "風險", "地基"], "ask": {"node": "我想從漣漪學習的節點「{title}」（id：{id}）往外拓展。請建議 3 到 5 個和它相鄰、但還沒收錄的概念，說明各自為什麼相鄰、和考綱的關係，並推薦最值得先做成完整節點的一個。", "horizon": "請把漣漪學習的地平線概念「{title}」（id：{id}）展開成完整節點，沿用同一個 id：包含引子故事、可在網頁執行的範例程式（數字要實際跑過）、三級練習、鄰近概念比較表（本質、使用條件、優勢、劣勢、什麼時候不要用）、爭議與可信度，以及漣漪出口。"}, "batches": [{"id": "r1", "title": "迴圈：讓 AI 自己跑下去", "blurb": "從強化學習、思維鏈與模型評估出發，走到 agent 迴圈、ReAct、LangGraph 與迴圈工程。", "url": "../../courses/ripple1/"}, {"id": "r2", "title": "擴散：從雜訊裡雕出圖", "blurb": "從考綱的擴散模型、GAN 與 VAE 出發，走過前向加噪、DDPM、score 與 Langevin、采樣器、CFG、latent diffusion，到 flow matching。", "url": "../../courses/ripple2/"}]},O={"local": "r1", "start": "loop", "search": false, "catalog": false};
+const svg=document.getElementById('atl-svg'),panel=document.getElementById('atl-panel'),cat=document.getElementById('atl-cat'),q=document.getElementById('atl-q'),tagBox=document.getElementById('atl-tags');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(D.nodes.map(n=>[n.id,n]));
+const NB={};D.nodes.forEach(n=>NB[n.id]=[]);
+D.edges.forEach(e=>{NB[e.a].push({id:e.b,why:e.why});NB[e.b].push({id:e.a,why:e.why})});
+const ORD={node:0,exam:1,horizon:2},RAD={exam:12,node:17,horizon:8};
+const KIND={exam:'考綱原點',node:'已展開節點',horizon:'地平線：尚未展開'};
+const href=n=>n.kind==='node'&&O.local&&n.batch===O.local?'#'+n.id:n.url;
+let view='focus',cur=byId[O.start]?O.start:D.nodes.find(n=>n.kind==='node').id,zoom=1,pan=[0,0],query='';
+const tags=new Set(),openG={};
+try{const v=localStorage.getItem('aiap-atlas-view');if(v==='full'||v==='focus')view=v}catch(e){}
+const filtering=()=>tags.size>0||query!=='';
+function match(n){
+ if(tags.size&&!n.tags.some(t=>tags.has(t)))return false;
+ if(!query)return true;
+ return (n.title+' '+n.label+' '+n.text+' '+n.tags.join(' ')).toLowerCase().includes(query);
+}
+function layout(){
+ const P={};
+ if(view==='full'){
+  const R={exam:.28,node:.6,horizon:.92};
+  D.nodes.forEach(n=>{const a=n.fa*Math.PI/180,r=R[n.kind];P[n.id]=[500+470*r*Math.cos(a),350+318*r*Math.sin(a)]});
+ }else{
+  P[cur]=[500,350];
+  const ns=NB[cur].slice().sort((a,b)=>ORD[byId[a.id].kind]-ORD[byId[b.id].kind]),n=ns.length,two=n>12;
+  ns.forEach((x,i)=>{const a=i/n*2*Math.PI-Math.PI/2,r=two&&i%2?.62:1;P[x.id]=[500+390*r*Math.cos(a),350+265*r*Math.sin(a)]});
+ }
+ return P;
+}
+function applyZoom(){
+ const z=view==='full'?zoom:1,p=view==='full'?pan:[0,0];
+ svg.setAttribute('viewBox',`${500-500/z+p[0]} ${350-350/z+p[1]} ${1000/z} ${700/z}`);
+}
+function draw(){
+ const P=layout(),near=new Set(NB[cur].map(x=>x.id).concat(cur)),f=filtering();
+ let s='';
+ if(view==='full')s+=[.28,.6,.92].map(r=>`<ellipse class="rr" cx="500" cy="350" rx="${470*r}" ry="${318*r}"/>`).join('')+'<text class="ctr" x="500" y="346">起點</text><text class="ctr" x="500" y="368">考綱</text>';
+ s+=D.edges.filter(e=>P[e.a]&&P[e.b]).map(e=>`<line class="ed${e.a===cur||e.b===cur?' on':''}" x1="${P[e.a][0]}" y1="${P[e.a][1]}" x2="${P[e.b][0]}" y2="${P[e.b][1]}"/>`).join('');
+ s+=D.nodes.filter(n=>P[n.id]).map(n=>{
+  let c='nd k-'+n.kind;const m=match(n);
+  if(n.id===cur)c+=' sel';
+  if(view==='full'){
+   if(f?!m:!near.has(n.id))c+=' dim';
+   if(n.kind==='horizon'&&zoom<1.6&&!near.has(n.id)&&!(f&&m))c+=' quiet';
+  }else if(f&&!m&&n.id!==cur)c+=' dim';
+  const [x,y]=P[n.id],r=n.id===cur&&view==='focus'?22:RAD[n.kind];
+  return `<g class="${c}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.title)}"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+r+18}">${esc(view==='focus'&&n.id===cur?n.title:n.label)}</text></g>`;
+ }).join('');
+ svg.innerHTML=s;applyZoom();
+ document.querySelectorAll('#atlas [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ document.querySelectorAll('#atlas [data-z]').forEach(b=>b.disabled=view!=='full');
+}
+function showPanel(){
+ const n=byId[cur],ns=NB[cur].slice().sort((a,b)=>ORD[byId[a.id].kind]-ORD[byId[b.id].kind]);
+ const ask=n.kind==='exam'?'':`<button type="button" class="atl-b atl-ask" data-ask="${n.kind}" data-id="${n.id}">${n.kind==='horizon'?'展開這個':'我想往這裡拓展'}</button>`;
+ const go=n.url?`<a class="atl-go" href="${esc(href(n))}">${n.kind==='exam'?'回到考綱章節':href(n).startsWith('#')?'跳到這個節點':'進入節點'}</a>`:'';
+ panel.innerHTML=`<div class="k k-${n.kind}">${KIND[n.kind]}</div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><div class="atl-acts">${go}${ask}</div><div class="askbox" hidden></div>
+<ul>${ns.map(x=>`<li><button type="button" data-to="${x.id}"><b>${esc(byId[x.id].title)}</b>　${esc(x.why)}</button></li>`).join('')}</ul>
+<div class="atl-legend"><span><i style="background:var(--ochre)"></i>考綱原點</span><span><i style="background:var(--teal)"></i>已展開節點</span><span><i style="border:1.5px dashed var(--mute)"></i>地平線</span><span>共 ${ns.length} 個相鄰概念</span></div>`;
+}
+function sel(id){if(!byId[id])return;cur=id;draw();showPanel()}
+function card(n){
+ const h=href(n);
+ return `<div class="atl-card${n.kind==='horizon'?' hz':''}">${h?`<a class="t" href="${esc(h)}">${esc(n.title)}</a>`:`<b>${esc(n.title)}</b>`}<p>${esc(n.text)}</p>
+<div class="tg">${n.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button type="button" data-to="${n.id}" data-scroll="1">在星圖上看</button></div>`;
+}
+function showCat(){
+ if(!cat)return;
+ const f=filtering(),groups=D.batches.map(b=>({k:b.id,t:'第 '+(D.batches.indexOf(b)+1)+' 圈：'+b.title,sub:b.blurb,url:b.url,items:D.nodes.filter(n=>n.batch===b.id)}));
+ groups.push({k:'hz',t:'地平線',sub:'只標名字和一句話，等待展開的概念',items:D.nodes.filter(n=>n.kind==='horizon')});
+ groups.push({k:'exam',t:'考綱原點',sub:'星圖上發亮的考綱章節',items:D.nodes.filter(n=>n.kind==='exam')});
+ let total=0;
+ const html=groups.map((g,i)=>{
+  const items=g.items.filter(match);total+=items.length;
+  if(f&&!items.length)return '';
+  const open=f?true:(g.k in openG?openG[g.k]:false);
+  return `<details data-g="${g.k}"${open?' open':''}><summary>${esc(g.t)}<small>${items.length} 個・${esc(g.sub)}</small>${g.url?`<a href="${esc(g.url)}">進入這一圈</a>`:''}</summary><div class="atl-grid">${items.map(card).join('')}</div></details>`;
+ }).join('');
+ cat.innerHTML=html||'';
+ if(!total)cat.innerHTML='<p class="atl-empty">沒有符合的節點。試試別的關鍵字，或取消標籤篩選。</p>';
+}
+function refresh(){draw();showCat()}
+if(tagBox)tagBox.innerHTML=D.tags.map(t=>`<button type="button" aria-pressed="false" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
+svg.addEventListener('click',e=>{if(moved)return;const g=e.target.closest('.nd');if(g)sel(g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel(g.dataset.id);const k=svg.querySelector(`.nd[data-id="${cur}"]`);if(k)k.focus()}});
+document.getElementById('atlas').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.to){sel(t.dataset.to);if(t.dataset.scroll)svg.scrollIntoView({block:'center',behavior:'smooth'});return}
+ if(t.dataset.view){view=t.dataset.view;try{localStorage.setItem('aiap-atlas-view',view)}catch(err){}draw();return}
+ if(t.dataset.z){const z=+t.dataset.z;if(z){zoom=Math.min(4,Math.max(1,zoom*z))}else{zoom=1;pan=[0,0]}draw();return}
+ if(t.dataset.tag){const v=t.dataset.tag;if(tags.has(v))tags.delete(v);else tags.add(v);t.setAttribute('aria-pressed',tags.has(v));refresh();return}
+});
+if(cat)cat.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g&&!filtering())openG[d.dataset.g]=d.open},true);
+if(q){
+ q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();refresh()});
+ q.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const m=D.nodes.filter(match).sort((a,b)=>ORD[a.kind]-ORD[b.kind])[0];if(m)sel(m.id)});
+}
+let drag=null,moved=false;
+svg.addEventListener('pointerdown',e=>{moved=false;if(view!=='full'||zoom===1||e.target.closest('.nd'))return;drag=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const k=1000/zoom/svg.clientWidth;pan[0]-=(e.clientX-drag[0])*k;pan[1]-=(e.clientY-drag[1])*k;drag=[e.clientX,e.clientY];moved=true;applyZoom()});
+svg.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>{moved=false},0)});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-ask]');if(!b)return;
+ const n=byId[b.dataset.id],tpl=D.ask[b.dataset.ask==='horizon'?'horizon':'node'];if(!n||!tpl)return;
+ const text=tpl.replace(/\{title\}/g,n.title).replace(/\{id\}/g,n.id);
+ const box=b.closest('section,.atl-panel').querySelector('.askbox');
+ let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(err){}
+ box.hidden=false;
+ box.innerHTML=`<p class="askmsg">${ok?'已複製下面這段提問，貼到和 Claude 的對話裡就能開始。':'瀏覽器不允許自動複製，請選取下面這段文字後複製。'}</p><textarea class="asktxt" readonly rows="4" aria-label="提問文字"></textarea>`;
+ const t=box.querySelector('textarea');t.value=text;if(!ok){t.focus();t.select()}
+});
+sel(cur);showCat();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});document.querySelectorAll('.stack td').forEach(c=>{c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent})</script>
+</body>
+</html>

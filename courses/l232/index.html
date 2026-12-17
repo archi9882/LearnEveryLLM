@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機器學習與深度學習</title>
+<meta name="claude:search" content="iPAS AI 應用規劃師中級科目三 L232 的線上課程頁，分三章講機器學習原理（監督、非監督、半監督、強化學習、偏差變異權衡）、常見演算法（線性與邏輯迴歸、決策樹、隨機森林、梯度提升、SVM、KNN、K-means、生成式模型）與深度學習（MLP、CNN、RNN、LSTM、Transformer、PyTorch 與 TensorFlow）。附程式範例、考點速記與練習題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5ed,#16160f);--card:light-dark(#ffffff,#22221a);--ink:light-dark(#1b1b16,#efefe4);--mute:light-dark(#5d5d52,#b0b0a2);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#ec6b93);--line:light-dark(#dcdccd,#3a3a2e);--tealbg:light-dark(#d9eeee,#173a3c);--clbg:light-dark(#f4dbe3,#4a1d2c);--warn:light-dark(#fff1c2,#4a3d12);--ochre:light-dark(#8a5a00,#e0b24f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font:900 clamp(32px,5vw,52px)/1.08 "Noto Sans TC","Libre Franklin",sans-serif;margin:6px 0 12px}
+h2{font:900 clamp(26px,3.4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 8px}
+h3{font:700 21px/1.35 "Noto Sans TC",sans-serif;margin:30px 0 10px}
+h4{font:700 16.5px/1.4 "Noto Sans TC",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+header.top .brand{font:900 19px "Noto Sans TC",sans-serif;color:var(--ink);text-decoration:none}
+header.top .lk{display:flex;gap:4px;flex-wrap:wrap}
+header.top .lk a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+header.top .lk a:hover,header.top .lk a:focus-visible{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:14px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:800 14px "Libre Franklin","Noto Sans TC";color:var(--claret)}
+.lede{font-size:18px;max-width:54ch}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 34px/1 "Libre Franklin",sans-serif;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--claret);width:0;transition:width .3s}
+.chmap{display:grid;gap:10px;counter-reset:c}
+.chmap a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);border-inline-start:6px solid var(--teal)}
+.chmap a:nth-child(2n){border-inline-start-color:var(--claret)}
+.chmap a:hover,.chmap a:focus-visible{background:var(--tealbg)}
+.chmap .no{font:800 30px/1 "Libre Franklin";color:var(--teal)}
+.chmap a:nth-child(2n) .no{color:var(--claret)}
+.chmap b{display:block;font:700 18px/1.3 "Noto Sans TC"}
+.chmap small{color:var(--mute);font-size:13.5px}
+.chmap .ck{font-size:13px;font-weight:700;color:var(--mute)}
+.chmap .ck.on{color:var(--teal)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tealbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section.ch{padding:48px 0;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-bottom:16px}
+.chhead .code{font:800 14px "Libre Franklin";color:var(--claret)}
+.chhead .bk{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.goals{background:var(--tealbg);border-radius:10px;padding:14px 18px;margin:8px 0 6px;max-width:900px}
+.goals h4{color:var(--teal)}
+.goals ul{margin:0;padding-inline-start:20px}
+.body{max-width:900px}
+.body ul,.body ol{padding-inline-start:22px;margin:0 0 14px;max-width:72ch}
+.body li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;margin:6px 0 16px}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:8px 0 16px;counter-reset:s;max-width:none}
+.steps div{background:var(--card);border-radius:10px;padding:14px;border-top:4px solid var(--teal);font-size:15px}
+.steps div h4::before{counter-increment:s;content:counter(s) "　";color:var(--claret);font-family:"Libre Franklin"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.cards div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.cards h4{color:var(--teal)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.vs div{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;border-top:4px solid var(--teal)}
+.vs div+div{border-top-color:var(--claret)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:15.5px;margin:6px 0 16px;max-width:900px}
+.tip b:first-child{color:var(--ochre)}
+.mmref{background:var(--clbg);border-radius:10px;padding:12px 16px;font-size:15px;margin:6px 0 16px;max-width:900px}
+.keys{background:var(--card);border-radius:12px;padding:18px 20px;margin:26px 0 10px;border:2px solid var(--claret);max-width:900px}
+.keys h4{color:var(--claret);font-size:18px;margin-bottom:8px}
+.keys ul{margin:0;padding-inline-start:20px}
+.quiz{margin-top:24px;max-width:900px}
+.quiz>h4{font-size:18px;margin-bottom:10px}
+.q{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15.5px}
+.q label:hover{background:var(--bg)}
+.q input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.q label.right{background:var(--tealbg)}
+.q label.wrong{background:var(--clbg)}
+.q .ex{display:none;margin-top:8px;padding:10px 12px;border-inline-start:4px solid var(--teal);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.q.done .ex{display:block}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:900px}
+.done{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--claret)}
+.score{font-size:14px;color:var(--mute)}
+pre.code{background:light-dark(#1b1b16,#0c0c08);color:#efefe4;border-radius:10px;padding:14px 16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 16px;max-width:900px;overflow-x:auto}
+pre.code code{overflow-wrap:normal;white-space:pre}
+.src{font-size:14px;padding-inline-start:20px}
+.src li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+.next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body data-course="L232">
+<header class="top"><a class="brand" href="../../">AI 應用規劃師・中級課程</a>
+<nav class="lk" aria-label="主要"><a href="../../">課程總覽</a><a href="#top">本課章節</a><a href="#sources">來源</a></nav></header>
+<div class="w hero" id="top">
+<div>
+<div class="crumb">科目三 機器學習技術與應用・L232</div>
+<h1>機器學習與深度學習</h1>
+<p class="lede">從機器學習的學習方式與基本原理，到常見演算法的運作與適用情境，再到深度學習的網路架構與框架。三章對應官方評鑑內容 L23201 到 L23203。</p>
+<div class="kpis"><div><b>3</b>章</div><div><b>12</b>個小節</div><div><b>12</b>題情境練習</div><div><b id="kdone">0</b>章已讀完</div></div>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+</div>
+<div class="chmap"><a href="#ml"><span class="no">1</span><span><b>機器學習原理與技術</b><small>L23201・課本 篇2 第4章</small></span><span class="ck">未讀</span></a><a href="#algo"><span class="no">2</span><span><b>常見機器學習演算法</b><small>L23202・課本 篇2 第5章</small></span><span class="ck">未讀</span></a><a href="#dl"><span class="no">3</span><span><b>深度學習原理與框架</b><small>L23203・課本 篇2 第6章</small></span><span class="ck">未讀</span></a></div>
+</div>
+<nav class="scroll" aria-label="章節"><a href="#ml">L23201 機器學習原理</a><a href="#algo">L23202 常見演算法</a><a href="#dl">L23203 深度學習</a><a href="#sources">來源</a></nav>
+<section class="ch" id="ml"><div class="w">
+<div class="chhead"><div><div class="code">L23201・第 1 章</div><h2>機器學習原理與技術</h2></div><span class="bk">對照課本 篇2 第4章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>分辨監督、非監督、半監督、自監督與強化學習</li><li>說明訓練、驗證、測試集的角色</li><li>解釋過擬合、欠擬合與偏差變異權衡</li><li>說出常見的正則化方法</li></ul></div>
+<div class="body"><h3>機器學習是什麼</h3><p>傳統程式是「人寫規則＋資料 → 答案」；機器學習是「資料＋答案 → 模型自己學出規則」。Tom Mitchell 的定義：程式在任務 T 上，隨著經驗 E 增加，以指標 P 衡量的表現變好，就叫做學習。</p><h3>學習方式</h3><div class="scroll"><table><thead><tr><th>類型</th><th>資料</th><th>典型任務</th><th>例子</th></tr></thead><tbody><tr><td>監督式學習</td><td>有標籤</td><td>分類、迴歸</td><td>垃圾郵件判斷、房價預測</td></tr><tr><td>非監督式學習</td><td>無標籤</td><td>分群、降維、異常偵測</td><td>客戶分群、PCA</td></tr><tr><td>半監督式學習</td><td>少量有標籤＋大量無標籤</td><td>分類</td><td>少量人工標註的影像辨識</td></tr><tr><td>自監督學習</td><td>從資料本身產生標籤</td><td>預訓練</td><td>LLM 預測下一個詞、遮字預測</td></tr><tr><td>強化學習</td><td>與環境互動得到獎勵</td><td>序列決策</td><td>遊戲 AI、機器人控制、RLHF</td></tr></tbody></table></div><p>強化學習的要素：<b>代理人（Agent）</b>在<b>環境</b>中依<b>狀態</b>採取<b>動作</b>，得到<b>獎勵</b>，目標是學出讓長期累積獎勵最大的<b>策略</b>。常見取捨是<b>探索</b>（試新動作）與<b>利用</b>（用已知最好的動作）。</p><h3>資料切分與泛化</h3><div class="cards"><div><h4>訓練集</h4>用來學習模型參數。</div><div><h4>驗證集</h4>用來調整超參數、選模型、決定何時停止訓練。</div><div><h4>測試集</h4>最後只用一次，評估模型在新資料上的表現。</div></div><p>常見切法 70／15／15 或 80／10／10。資料少時可用 <b>K 折交叉驗證</b>：資料分 K 份，輪流當驗證集，取平均表現。時間序列資料要依時間切分，不能隨機打散。</p><div class="vs"><div><h4>欠擬合（Underfitting）</h4>訓練與測試表現都差。模型太簡單、高<b>偏差</b>。對策：更複雜的模型、更多特徵、訓練更久。</div><div><h4>過擬合（Overfitting）</h4>訓練表現很好、測試很差。模型記住雜訊、高<b>變異</b>。對策：更多資料、正則化、Dropout、提早停止、簡化模型。</div></div><div class="tip"><b>考點提醒　</b><b>偏差變異權衡</b>：模型越複雜，偏差越低、變異越高。目標是找到讓總誤差（偏差²＋變異＋無法消除的雜訊）最小的平衡點。</div><h3>正則化</h3><div class="scroll"><table><thead><tr><th>方法</th><th>做法</th><th>效果</th></tr></thead><tbody><tr><td>L1 正則化（Lasso）</td><td>損失加上權重絕對值和</td><td>讓部分權重變 0，有特徵選擇效果</td></tr><tr><td>L2 正則化（Ridge）</td><td>損失加上權重平方和</td><td>權重整體變小但不為 0</td></tr><tr><td>Elastic Net</td><td>L1 與 L2 混合</td><td>兼具兩者</td></tr><tr><td>Dropout</td><td>訓練時隨機關閉部分神經元</td><td>減少神經元互相依賴</td></tr><tr><td>提早停止</td><td>驗證損失不再下降就停止</td><td>避免過度訓練</td></tr><tr><td>資料增強</td><td>翻轉、裁切、加雜訊產生新樣本</td><td>增加資料多樣性</td></tr></tbody></table></div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>監督有標籤、非監督無標籤、強化學習靠獎勵。</li><li>LLM 預訓練屬於自監督學習。</li><li>驗證集調超參數，測試集只在最後用一次。</li><li>時間序列要依時間切分。</li><li>過擬合＝訓練好測試差（高變異）；欠擬合＝都差（高偏差）。</li><li>L1 讓權重變 0 可選特徵；L2 讓權重變小。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 某模型訓練準確率 99%、測試準確率 70%，最可能的情況與對策是？</p><label><input type="radio" name="mlq0">A. 欠擬合，增加模型複雜度</label><label><input type="radio" name="mlq0">B. 過擬合，加入正則化或增加資料</label><label><input type="radio" name="mlq0">C. 資料洩漏，刪除測試集</label><label><input type="radio" name="mlq0">D. 正常，不需處理</label><div class="ex"><b>答案 B</b>　訓練表現遠好於測試，是過擬合，應正則化、增加資料或簡化模型。</div></div><div class="q" data-a="1"><p>2. 電商想把客戶依購買行為分成幾群，但沒有任何標籤，屬於？</p><label><input type="radio" name="mlq1">A. 監督式分類</label><label><input type="radio" name="mlq1">B. 非監督式分群</label><label><input type="radio" name="mlq1">C. 強化學習</label><label><input type="radio" name="mlq1">D. 迴歸</label><div class="ex"><b>答案 B</b>　沒有標籤、找出相似群體，是非監督式分群。</div></div><div class="q" data-a="0"><p>3. 想讓模型自動排除不重要的特徵，較適合的正則化是？</p><label><input type="radio" name="mlq2">A. L1</label><label><input type="radio" name="mlq2">B. L2</label><label><input type="radio" name="mlq2">C. Dropout</label><label><input type="radio" name="mlq2">D. 資料增強</label><div class="ex"><b>答案 A</b>　L1 正則化會把部分權重壓到 0，達到特徵選擇效果。</div></div><div class="q" data-a="1"><p>4. 用來調整超參數、決定提早停止時機的資料集是？</p><label><input type="radio" name="mlq3">A. 訓練集</label><label><input type="radio" name="mlq3">B. 驗證集</label><label><input type="radio" name="mlq3">C. 測試集</label><label><input type="radio" name="mlq3">D. 全部資料</label><div class="ex"><b>答案 B</b>　驗證集用於模型選擇與超參數調整，測試集保留到最後評估。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#algo">下一章：常見機器學習演算法</a></div>
+</div></section><section class="ch" id="algo"><div class="w">
+<div class="chhead"><div><div class="code">L23202・第 2 章</div><h2>常見機器學習演算法</h2></div><span class="bk">對照課本 篇2 第5章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明各常見演算法的原理與適用情境</li><li>分辨 Bagging 與 Boosting</li><li>比較鑑別式與生成式模型</li><li>依資料與需求選擇演算法</li></ul></div>
+<div class="body"><h3>鑑別式演算法</h3><div class="scroll"><table><thead><tr><th>演算法</th><th>原理</th><th>優點</th><th>注意</th></tr></thead><tbody><tr><td>線性迴歸</td><td>找最符合資料的直線或平面</td><td>簡單、可解釋</td><td>只能抓線性關係</td></tr><tr><td>邏輯迴歸</td><td>線性組合＋sigmoid 輸出機率</td><td>可解釋、輸出機率</td><td>非線性需自行做特徵</td></tr><tr><td>決策樹</td><td>依特徵一路切分，以資訊增益或吉尼不純度選切點</td><td>直觀易解釋</td><td>容易過擬合</td></tr><tr><td>隨機森林</td><td>多棵樹（Bagging＋隨機特徵）投票</td><td>穩定、抗過擬合</td><td>解釋性下降</td></tr><tr><td>梯度提升（XGBoost、LightGBM）</td><td>一棵接一棵修正前面的錯誤（Boosting）</td><td>表格資料常勝軍</td><td>需調參、可能過擬合</td></tr><tr><td>支援向量機（SVM）</td><td>找出間隔最大的分隔超平面，核函數處理非線性</td><td>小資料、高維效果好</td><td>大資料訓練慢</td></tr><tr><td>K 近鄰（KNN）</td><td>看最近的 K 個鄰居投票</td><td>不需訓練</td><td>預測慢、需特徵縮放</td></tr><tr><td>單純貝氏</td><td>用貝氏定理，假設特徵彼此獨立</td><td>快、適合文字分類</td><td>獨立假設常不成立</td></tr></tbody></table></div><div class="vs"><div><h4>Bagging</h4><b>平行</b>訓練多個模型，各用不同的抽樣資料，最後投票或平均。主要<b>降低變異</b>。代表：隨機森林。</div><div><h4>Boosting</h4><b>依序</b>訓練，後一個模型專注修正前一個的錯誤。主要<b>降低偏差</b>。代表：AdaBoost、梯度提升、XGBoost。</div></div><h3>非監督式演算法</h3><div class="cards"><div><h4>K-means</h4>先定 K 個中心，反覆把點分給最近中心、再重算中心。要事先決定 K，可用手肘法或輪廓係數。</div><div><h4>階層式分群</h4>由下而上逐步合併最近的群，可畫成樹狀圖。</div><div><h4>DBSCAN</h4>依密度分群，可找出任意形狀的群並標出雜訊點，不需事先給 K。</div><div><h4>PCA</h4>把高維資料投影到變異最大的方向來降維。</div><div><h4>異常偵測</h4>孤立森林等方法找出和多數資料不同的點，用於詐欺、設備故障。</div><div><h4>關聯規則</h4>Apriori 找出「買 A 的人也常買 B」，指標有支持度、信賴度、提升度。</div></div><h3>生成式演算法</h3><div class="scroll"><table><thead><tr><th>模型</th><th>概念</th></tr></thead><tbody><tr><td>單純貝氏、高斯混合模型</td><td>學習資料的機率分布，屬傳統生成式模型</td></tr><tr><td>VAE（變分自編碼器）</td><td>把資料編碼成機率分布的潛在空間，再解碼生成</td></tr><tr><td>GAN（生成對抗網路）</td><td>生成器與判別器對抗訓練</td></tr><tr><td>擴散模型</td><td>學會逐步去雜訊來生成</td></tr><tr><td>自迴歸 Transformer</td><td>一次預測一個 token，例如 GPT</td></tr></tbody></table></div><p><b>鑑別式模型</b>學 P(y|x)，直接學分類邊界；<b>生成式模型</b>學 P(x) 或 P(x,y)，能產生新樣本。</p><h3>如何選演算法</h3><div class="scroll"><table><thead><tr><th>情境</th><th>建議起點</th></tr></thead><tbody><tr><td>表格資料、要求高準確率</td><td>梯度提升（XGBoost、LightGBM）</td></tr><tr><td>需要向主管或法規解釋</td><td>邏輯迴歸、決策樹</td></tr><tr><td>影像、語音、文字</td><td>深度學習（CNN、Transformer）</td></tr><tr><td>沒有標籤、想找族群</td><td>K-means、DBSCAN</td></tr><tr><td>資料很少、特徵很多</td><td>SVM、正則化線性模型</td></tr></tbody></table></div><pre class="code"><code>from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.datasets import load_iris
+
+X, y = load_iris(return_X_y=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
+clf = RandomForestClassifier(n_estimators=100, random_state=42)
+clf.fit(X_tr, y_tr)              # 訓練
+print(clf.score(X_te, y_te))     # 測試集準確率</code></pre><div class="tip"><b>考點提醒　</b>scikit-learn 的共同介面：<b>fit()</b> 訓練、<b>predict()</b> 預測、<b>score()</b> 評分、<b>transform()</b> 轉換資料。</div></div>
+<div class="keys"><h4>考點速記</h4><ul><li>決策樹用資訊增益或吉尼不純度選切點，易過擬合。</li><li>Bagging 平行、降變異（隨機森林）；Boosting 依序、降偏差（XGBoost）。</li><li>SVM 找最大間隔，核函數處理非線性。</li><li>KNN 與 K-means 不同：KNN 是監督分類，K-means 是非監督分群。</li><li>K-means 要先定 K；DBSCAN 依密度、可找雜訊。</li><li>鑑別式學 P(y|x)，生成式學 P(x) 或 P(x,y)。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 隨機森林主要屬於哪種集成方法、主要降低什麼？</p><label><input type="radio" name="algoq0">A. Boosting，降低偏差</label><label><input type="radio" name="algoq0">B. Bagging，降低變異</label><label><input type="radio" name="algoq0">C. Stacking，降低雜訊</label><label><input type="radio" name="algoq0">D. Boosting，降低變異</label><div class="ex"><b>答案 B</b>　隨機森林以 Bagging 平行訓練多棵樹並投票，主要降低變異。</div></div><div class="q" data-a="2"><p>2. 下列何者為監督式學習演算法？</p><label><input type="radio" name="algoq1">A. K-means</label><label><input type="radio" name="algoq1">B. DBSCAN</label><label><input type="radio" name="algoq1">C. KNN</label><label><input type="radio" name="algoq1">D. PCA</label><div class="ex"><b>答案 C</b>　KNN 用已標記的鄰居投票分類，是監督式；其他三者為非監督。</div></div><div class="q" data-a="1"><p>3. 信用卡公司要找出少數異常交易，但幾乎沒有詐欺標籤，較適合？</p><label><input type="radio" name="algoq2">A. 線性迴歸</label><label><input type="radio" name="algoq2">B. 孤立森林等異常偵測</label><label><input type="radio" name="algoq2">C. 邏輯迴歸</label><label><input type="radio" name="algoq2">D. 單純貝氏</label><div class="ex"><b>答案 B</b>　缺少標籤時，用非監督的異常偵測找出與大多數資料不同的交易。</div></div><div class="q" data-a="1"><p>4. scikit-learn 中用來訓練模型的方法是？</p><label><input type="radio" name="algoq3">A. predict()</label><label><input type="radio" name="algoq3">B. fit()</label><label><input type="radio" name="algoq3">C. score()</label><label><input type="radio" name="algoq3">D. transform()</label><div class="ex"><b>答案 B</b>　fit() 用訓練資料學習參數。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="#dl">下一章：深度學習原理與框架</a></div>
+</div></section><section class="ch" id="dl"><div class="w">
+<div class="chhead"><div><div class="code">L23203・第 3 章</div><h2>深度學習原理與框架</h2></div><span class="bk">對照課本 篇2 第6章</span></div>
+<div class="goals"><h4>學完這章你能</h4><ul><li>說明神經元、啟動函數與多層感知器</li><li>比較 CNN、RNN／LSTM、Transformer 的適用資料</li><li>認識 PyTorch 與 TensorFlow 的基本寫法</li><li>說出遷移學習與預訓練模型的價值</li></ul></div>
+<div class="body"><h3>介紹深度學習</h3><p>深度學習是使用<b>多層神經網路</b>的機器學習。每個神經元計算 輸出＝啟動函數（Σ 權重×輸入＋偏差）。多層堆疊後，前面的層學簡單特徵，後面的層組合成複雜概念，模型可以<b>自動學習特徵</b>，不必人工設計。</p><div class="scroll"><table><thead><tr><th>啟動函數</th><th>輸出範圍</th><th>用途與特性</th></tr></thead><tbody><tr><td>ReLU</td><td>max(0, x)</td><td>隱藏層預設，計算快、緩解梯度消失</td></tr><tr><td>Sigmoid</td><td>0～1</td><td>二元分類輸出層；深層時易梯度消失</td></tr><tr><td>Tanh</td><td>−1～1</td><td>以 0 為中心，RNN 常用</td></tr><tr><td>Softmax</td><td>各類機率總和為 1</td><td>多類分類輸出層</td></tr><tr><td>GELU、Leaky ReLU</td><td>—</td><td>Transformer 常用 GELU；Leaky ReLU 避免神經元死亡</td></tr></tbody></table></div><div class="tip"><b>考點提醒　</b>沒有非線性啟動函數，疊再多層也等於一層線性模型。</div><h3>主要網路架構</h3><div class="scroll"><table><thead><tr><th>架構</th><th>擅長資料</th><th>關鍵機制</th></tr></thead><tbody><tr><td>MLP（多層感知器）</td><td>表格資料</td><td>全連接層</td></tr><tr><td>CNN（卷積神經網路）</td><td>影像</td><td>卷積、池化、參數共享</td></tr><tr><td>RNN</td><td>序列、時間序列</td><td>隱藏狀態把前一步資訊帶到下一步</td></tr><tr><td>LSTM、GRU</td><td>較長的序列</td><td>閘門機制（遺忘、輸入、輸出）緩解梯度消失</td></tr><tr><td>Transformer</td><td>文字、影像、多模態</td><td>自注意力、位置編碼、可平行運算</td></tr><tr><td>自編碼器（Autoencoder）</td><td>降維、異常偵測</td><td>壓縮再還原，重建誤差大即異常</td></tr></tbody></table></div><p>訓練深度網路常用的技巧：<b>批次正規化（Batch Normalization）</b>穩定訓練；<b>Dropout</b> 防止過擬合；<b>殘差連接</b>讓很深的網路也能訓練；適當的權重初始化（Xavier、He）。</p><h3>深度學習框架</h3><div class="vs"><div><h4>PyTorch</h4>動態計算圖，寫起來像一般 Python，除錯直觀。學術研究與大型語言模型生態的主流。</div><div><h4>TensorFlow／Keras</h4>Keras 提供高階 API，幾行就能搭模型；TensorFlow 生態有完整的部署工具（TF Serving、TF Lite）。</div></div><pre class="code"><code>import torch
+import torch.nn as nn
+
+model = nn.Sequential(
+    nn.Linear(4, 16), nn.ReLU(),
+    nn.Linear(16, 3)            # 3 類，交叉熵內含 softmax
+)
+loss_fn = nn.CrossEntropyLoss()
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+for X, y in loader:            # loader 為 DataLoader，逐批提供資料
+    opt.zero_grad()            # 1. 清掉上一批的梯度
+    loss = loss_fn(model(X), y)# 2. 前向傳播算損失
+    loss.backward()            # 3. 反向傳播算梯度
+    opt.step()                 # 4. 優化器更新參數</code></pre><div class="tip"><b>考點提醒　</b>PyTorch 訓練迴圈四步驟常考順序：<b>zero_grad → 前向算 loss → backward → step</b>。忘了 zero_grad，梯度會一直累加。</div><h3>遷移學習與預訓練模型</h3><p><b>遷移學習</b>：把在大型資料集訓練好的模型（例如在 ImageNet 上訓練的 ResNet），拿來當新任務的起點。常見做法是<b>凍結</b>前面的特徵萃取層，只重新訓練最後的分類層；資料較多時再<b>微調</b>更多層。資料少、預算有限時特別有效。</p></div>
+<div class="keys"><h4>考點速記</h4><ul><li>深度學習＝多層神經網路，自動學特徵。</li><li>隱藏層用 ReLU；二元輸出 sigmoid；多類輸出 softmax。</li><li>沒有非線性啟動，多層等於一層。</li><li>CNN 看影像、RNN／LSTM 看序列、Transformer 用自注意力。</li><li>LSTM 的閘門機制緩解梯度消失。</li><li>PyTorch 迴圈：zero_grad → forward → backward → step。</li><li>遷移學習：凍結前層、重訓分類層，資料少時好用。</li></ul></div>
+<div class="quiz"><h4>情境練習題</h4><div class="q" data-a="1"><p>1. 分析股價、感測器等時間序列並需要記住較長的歷史，傳統上較適合哪種架構？</p><label><input type="radio" name="dlq0">A. CNN</label><label><input type="radio" name="dlq0">B. LSTM</label><label><input type="radio" name="dlq0">C. K-means</label><label><input type="radio" name="dlq0">D. 決策樹</label><div class="ex"><b>答案 B</b>　LSTM 以閘門機制保留長期資訊，適合序列資料。</div></div><div class="q" data-a="1"><p>2. 在 PyTorch 訓練迴圈中，用來計算梯度的是？</p><label><input type="radio" name="dlq1">A. opt.step()</label><label><input type="radio" name="dlq1">B. loss.backward()</label><label><input type="radio" name="dlq1">C. opt.zero_grad()</label><label><input type="radio" name="dlq1">D. model.eval()</label><div class="ex"><b>答案 B</b>　backward() 執行反向傳播計算梯度；step() 才更新參數。</div></div><div class="q" data-a="1"><p>3. 只有 500 張自家產品照片，要做分類模型，最有效率的做法是？</p><label><input type="radio" name="dlq2">A. 從零訓練大型 CNN</label><label><input type="radio" name="dlq2">B. 使用預訓練模型做遷移學習</label><label><input type="radio" name="dlq2">C. 改用 K-means</label><label><input type="radio" name="dlq2">D. 改用線性迴歸</label><div class="ex"><b>答案 B</b>　資料少時，以預訓練模型為起點、只訓練最後幾層，可得到好效果。</div></div><div class="q" data-a="2"><p>4. 神經網路隱藏層最常用的預設啟動函數是？</p><label><input type="radio" name="dlq3">A. Sigmoid</label><label><input type="radio" name="dlq3">B. Softmax</label><label><input type="radio" name="dlq3">C. ReLU</label><label><input type="radio" name="dlq3">D. 線性函數</label><div class="ex"><b>答案 C</b>　ReLU 計算簡單，且能緩解梯度消失，是隱藏層的常見預設。</div></div><div class="chfoot"><span class="score"></span><button type="button" class="reset" style="font:600 15px 'Noto Sans TC';min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer">重做本章練習</button></div></div>
+<div class="chfoot"><label class="done"><input type="checkbox">本章已讀完</label><a class="next" href="../../">回課程總覽</a></div>
+</div></section>
+<section id="sources" style="padding:44px 0"><div class="w">
+<h2>來源</h2>
+<ol class="src"><li>經濟部產業發展署，〈115 年度 AI 應用規劃師能力鑑定簡章〉，評鑑內容 L23201～L23203。<a href="https://web.ckgsh.ntpc.edu.tw/uploads/17677785483394igUDPoN.pdf">簡章 PDF</a></li><li>scikit-learn User Guide。<a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn.org</a></li><li>PyTorch Tutorials: Optimizing Model Parameters。<a href="https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">pytorch.org</a></li><li>Goodfellow, Bengio & Courville, Deep Learning, MIT Press, 2016。<a href="https://www.deeplearningbook.org/">線上版</a></li><li>Hochreiter & Schmidhuber, 1997, Long Short-Term Memory, Neural Computation 9(8)。</li><li>Chen & Guestrin, 2016, XGBoost。<a href="https://arxiv.org/abs/1603.02754">arXiv</a></li></ol>
+</div></section>
+<footer><div class="w">本課程為讀書筆記與教學整理，非官方教材；評鑑範圍以 iPAS 官方最新簡章為準。<a href="../../">回課程總覽</a></div></footer>
+<script>
+{
+const KEY='aiap-mid-ch-'+document.body.dataset.course;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const chs=[...document.querySelectorAll('section.ch')];
+function upd(){
+ let n=0;
+ chs.forEach(c=>{const on=!!st[c.id];if(on)n++;
+  const cb=c.querySelector('.done input');if(cb)cb.checked=on;
+  const m=document.querySelector('.chmap a[href="#'+c.id+'"] .ck');if(m){m.textContent=on?'已讀完':'未讀';m.classList.toggle('on',on)}});
+ document.getElementById('kdone').textContent=n;
+ document.getElementById('pbar').style.width=(100*n/chs.length)+'%';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.done input')){const id=t.closest('section.ch').id;if(t.checked)st[id]=1;else delete st[id];save();upd();return}
+ if(t.matches('.q input')){
+  const q=t.closest('.q');if(q.classList.contains('done'))return;
+  q.classList.add('done');
+  const ok=+q.dataset.a;
+  q.querySelectorAll('label').forEach((l,i)=>{if(i===ok)l.classList.add('right');else if(l.contains(t))l.classList.add('wrong');l.querySelector('input').disabled=true});
+  const sec=q.closest('section.ch'),qs=[...sec.querySelectorAll('.q')],dn=qs.filter(x=>x.classList.contains('done'));
+  const right=dn.filter(x=>x.querySelector('label.right input').checked).length;
+  sec.querySelector('.score').textContent=`本章練習：答對 ${right}／${qs.length} 題`+(dn.length<qs.length?`（尚有 ${qs.length-dn.length} 題）`:'');
+ }
+});
+document.querySelectorAll('.reset').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section.ch');
+ sec.querySelectorAll('.q').forEach(q=>{q.classList.remove('done');q.querySelectorAll('label').forEach(l=>{l.classList.remove('right','wrong');const i=l.querySelector('input');i.disabled=false;i.checked=false})});
+ sec.querySelector('.score').textContent='';
+}));
+upd();
+}
+</script>
+</body>
+</html>
