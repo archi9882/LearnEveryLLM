@@ -57,6 +57,7 @@ for k, b in enumerate(A['BATCHES']):
     topics += (f'<article class="course tcard" style="--c:{cols[k % len(cols)]}"><div class="band"><div class="k">第 {k + 1} 圈・漣漪專題</div><h3>{_h.escape(b["title"])}</h3></div>'
                f'<div class="body"><p>{_h.escape(b["blurb"])}</p><div class="meta">{len(ns)} 個節點・{nq} 題程式練習</div>'
                f'<div class="nodes">{"、".join(_h.escape(n["short"]) for n in ns)}</div>'
+               f'<div class="vl"><a href="{b["url"]}#view-ripple">漣漪</a><a href="{b["url"]}#view-dig">地鼠</a><a href="{b["url"]}#view-collide">碰撞</a></div>'
                f'<div class="foot"><a class="go" href="{b["url"]}">進入專題</a></div></div></article>')
 for k, v in {'@TOPICS@': topics, '@ATLAS_CSS@': w['css'], '@ATLAS_HTML@': w['html'], '@ATLAS_JS@': w['js'], '@NODES@': str(nn), '@HZ@': str(nh)}.items():
     assert k in tpl, k

@@ -111,6 +111,14 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .tl li.hit .mk{background:var(--clbg);color:var(--claret)}
 .tl li.root .mk{background:var(--warn);color:var(--ochre)}
 @media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+.vtabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+.vtabs a{flex:1 1 200px;min-height:56px;display:flex;flex-direction:column;justify-content:center;padding:8px 16px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font:800 17px "Noto Sans TC",sans-serif}
+.vtabs a small{font:500 13px "Noto Sans TC",sans-serif;color:var(--mute)}
+.vtabs a[aria-selected=true]{background:var(--teal);color:light-dark(#fff,#16160f)}
+.vtabs a[aria-selected=true] small{color:inherit;opacity:.85}
+.vsec{background:var(--card);border-radius:14px;padding:16px 20px;margin:0 0 14px;max-width:1000px}
+.vsec h3{margin:0 0 8px;font-size:18px}
+.vsec h3 a{color:var(--ink);text-decoration:none}.vsec h3 a:hover{color:var(--teal)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px;font-weight:700}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}}
 """
 
@@ -172,6 +180,11 @@ upd();
 }
 """
 
+VJS = r"""
+function showView(){var h=location.hash.slice(1),ok={'view-ripple':1,'view-dig':1,'view-collide':1},v=ok[h]?h:'view-ripple';document.querySelectorAll('.view').forEach(function(e){e.hidden=e.id!==v});document.querySelectorAll('.vtabs a').forEach(function(a){a.setAttribute('aria-selected',String(a.getAttribute('href')==='#'+v))});var el=h&&document.getElementById(h);if(!ok[h]&&el)el.scrollIntoView();else if(ok[h]){var t=document.querySelector('.vtabs');if(t)window.scrollTo(0,t.getBoundingClientRect().top+scrollY-8)}}
+addEventListener('hashchange',showView);showView();
+"""
+
 def esc(s): return html.escape(s, quote=True)
 
 def conf_cls(t):
@@ -179,6 +192,7 @@ def conf_cls(t):
 
 def render(NODES, HZ, MAPJS, B, k, REF=None):
     REF = REF or {}
+    DIGS, COLS = {}, {}
     ids = {n['id'] for n in NODES}
     hzd = {h[0]: h for h in HZ}
     nq = sum(len(n['exercises']) for n in NODES)
@@ -253,6 +267,8 @@ def render(NODES, HZ, MAPJS, B, k, REF=None):
             tl = ''.join(f'<li class="{cls.get(m, "")}"><span class="yr">{y}</span><span>{ev}</span>' + (f'<span class="mk">{m}</span>' if m else '<span></span>') + '</li>' for y, ev, m in c['line'])
             col = (f'<h3>碰撞：它為什麼會出現</h3><div class="need"><b>缺口　</b>{c["need"]}</div>'
                    f'<ol class="tl">{tl}</ol><p>{c["now"]}</p>')
+        DIGS[n['id']] = dig
+        COLS[n['id']] = col
         nxt = f'<a class="next" href="#{NODES[i+1]["id"]}">下一個節點：{NODES[i+1]["title"]}</a>' if i + 1 < len(NODES) else f'<a class="next" href="{PORTAL}">回課程總覽</a>'
         secs.append(f'''<section class="ch" id="{n["id"]}"><div class="w">
 <div class="ring">第 {k} 圈・節點 {i+1}</div><h2>{n["title"]}</h2><p class="tagline">{n["tag"]}</p>
@@ -267,6 +283,22 @@ def render(NODES, HZ, MAPJS, B, k, REF=None):
 <details><summary>本節來源</summary><ol class="src">{src}</ol></details></div>
 <div class="chfoot"><button type="button" class="b" data-ask="node" data-id="{n["id"]}">我想往這裡拓展</button>{nxt}</div><div class="askbox" hidden></div>
 </div></section>''')
+    dv, cv = '', ''
+    for n in NODES:
+        if DIGS.get(n['id']):
+            body = re.sub(r'^.*?(?=<ol class="dig")', '', DIGS[n['id']], flags=re.S)
+            dv += f'<section class="vsec"><h3><a href="#{n["id"]}">{n["title"]}</a></h3>{body}</section>'
+        if COLS.get(n['id']):
+            body = re.sub(r'<h3>[^<]*</h3>', '', COLS[n['id']])
+            cv += f'<section class="vsec"><h3><a href="#{n["id"]}">{n["title"]}</a></h3>{body}</section>'
+    tabs = ('<nav class="vtabs" aria-label="視角">'
+            '<a href="#view-ripple" aria-selected="true">漣漪<small>逐節點動手玩，橫向擴散</small></a>'
+            '<a href="#view-dig" aria-selected="false">地鼠<small>每個節點往下挖到地基</small></a>'
+            '<a href="#view-collide" aria-selected="false">碰撞<small>每個概念為什麼出現</small></a></nav>')
+    views = (f'<div class="view" id="view-dig" hidden><div class="w" style="padding-top:28px"><h2>地鼠模型：往下挖到地基</h2>'
+             f'<p class="tagline">每個節點往下逆推它站在哪些基礎上。讀不懂上一層時，就從下一層補起。點節點名稱回到它的漣漪頁面。</p>{dv}</div></div>'
+             f'<div class="view" id="view-collide" hidden><div class="w" style="padding-top:28px"><h2>碰撞模型：為什麼會出現</h2>'
+             f'<p class="tagline">每個概念都是因為它做到了其他方法做不到的事。看缺口、看時間軸上它撞開了什麼、又被誰撞回去。</p>{cv}</div></div>')
     return f'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -292,8 +324,10 @@ def render(NODES, HZ, MAPJS, B, k, REF=None):
 </div>
 <div>{MAPJS["html"]}</div>
 </div>
-<nav class="scroll" aria-label="節點">{nav}</nav>
-{''.join(secs)}
+{tabs}
+<div class="view" id="view-ripple"><nav class="scroll" aria-label="節點">{nav}</nav>
+{''.join(secs)}</div>
+{views}
 <section id="sources" style="padding:44px 0"><div class="w">
 <h2>來源與執行環境</h2>
 <p>每個節點的來源列在該節最後。範例與練習的輸出都在 Python 3.13 實際執行取得；網頁內執行使用 Pyodide 0.28.3（瀏覽器內的 Python 3.13）。{B.get("env", "程式只用標準函式庫，貼到 Colab 也能直接執行。")}</p>
@@ -301,6 +335,7 @@ def render(NODES, HZ, MAPJS, B, k, REF=None):
 </div></section>
 <footer><div class="w">本頁為延伸學習內容，超出 iPAS 評鑑範圍；與考綱的對應僅供連結記憶。<a href="{PORTAL}">回課程總覽</a></div></footer>
 <script>{JS.replace("__PYODIDE__", PYODIDE)}</script>
+<script>{VJS}</script>
 <script>{MAPJS["js"]}</script>
 <script>new MutationObserver(()=>{{for(const c of document.querySelectorAll('.stack td:not([data-l])')){{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}}}).observe(document.body,{{childList:true,subtree:true}});document.querySelectorAll('.stack td').forEach(c=>{{c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent}})</script>
 </body>
